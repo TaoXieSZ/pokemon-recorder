@@ -271,16 +271,10 @@ def test_extract_turns_weather_terrain_events(
     assert t.actor_pokemon == "沙奈朵", f"actor_pokemon: {t.actor_pokemon}"
 
 
-def test_extract_turns_single_frame_move_filtered(
+def test_extract_turns_single_frame_move_filtered_when_visible_in_panel(
     monkeypatch: pytest.MonkeyPatch, tmp_path: Path
 ) -> None:
-    """v0.6.1: a move/pokemon appearing in only ONE dense frame must be filtered.
-
-    v0.6 dropped the 2-frame minimum, but the turn_banner anchor geometry overlaps
-    with move_panel_edge — during move-selection screens OCR captures the player's
-    full 4-move list as exact-match tokens.  Re-adding the 2-frame minimum
-    (v0.6.1) restores the noise filter.
-    """
+    """A single-frame move must be filtered when it is also visible in the panel."""
     import pokemon_recorder.pipeline.ingest as ingest_mod
 
     segment = BattleSegment(start_frame=20, end_frame=60, team_preview_frames=[])
@@ -296,10 +290,11 @@ def test_extract_turns_single_frame_move_filtered(
     monkeypatch.setattr(ingest_mod, "iter_window", _fake_ingest_frames(dense_frames))
 
     tokens_sequence = [
-        [_make_token("近身战", 0.9)],   # turn_banner: move name (single frame)
-        [_make_token("沙奈朵", 0.9)],   # hp_row p1
-        [_make_token("班基拉斯", 0.9)], # hp_row p2
-        [],                             # result_banner
+        [_make_token("近身战", 0.9)],    # turn_banner: move name (single frame)
+        [_make_token("沙奈朵", 0.9)],    # hp_row p1
+        [_make_token("班基拉斯", 0.9)],  # hp_row p2
+        [],                              # result_banner
+        [_make_token("近身战", 0.9)],    # move_panel: same move, so filter it
     ]
     fake_ocr = _make_fake_ocr(tokens_sequence * 20)
 
@@ -311,11 +306,47 @@ def test_extract_turns_single_frame_move_filtered(
         ocr=fake_ocr,
     )
 
-    # With ≥2-frame minimum and only ONE dense frame, all classified tokens are
-    # filtered out and the all-empty guard skips the window entirely.
     assert len(turns) == 0, (
-        f"Single-frame move/pokemon must be filtered in v0.6.1; got {len(turns)} turn(s)"
+        f"Panel-visible single-frame move must be filtered; got {len(turns)} turn(s)"
     )
+
+
+def test_extract_turns_accepts_single_frame_move_when_panel_empty(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    """A one-frame banner move is accepted when not visible in the move panel."""
+    import pokemon_recorder.pipeline.ingest as ingest_mod
+
+    segment = BattleSegment(start_frame=20, end_frame=60, team_preview_frames=[])
+
+    battle_frames = [
+        (20 + i, float(i) * 0.25, np.zeros((1080, 1920, 3), dtype=np.uint8))
+        for i in range(9)
+    ]
+
+    dense_bgr = np.zeros((1080, 1920, 3), dtype=np.uint8)
+    dense_frames = [(25, 0.75, dense_bgr)]
+    monkeypatch.setattr(ingest_mod, "iter_window", _fake_ingest_frames(dense_frames))
+
+    tokens_sequence = [
+        [_make_token("近身战", 0.9)],    # turn_banner: move name (single frame)
+        [_make_token("沙奈朵", 0.9)],    # hp_row p1
+        [_make_token("班基拉斯", 0.9)],  # hp_row p2
+        [],                              # result_banner
+        [],                              # move_panel: empty, so move remains eligible
+    ]
+    fake_ocr = _make_fake_ocr(tokens_sequence * 20)
+
+    turns = extract_turns(
+        segment=segment,
+        frame_iter=iter(battle_frames),
+        video_path=tmp_path / "fake.mp4",
+        fps=4.0,
+        ocr=fake_ocr,
+    )
+
+    assert len(turns) == 1
+    assert turns[0].move == "近身战"
 
 
 def test_extract_team_rosters_v05_rejects_timer_and_hp_tokens() -> None:
@@ -371,6 +402,34 @@ def test_extract_team_rosters_v05_rejects_timer_and_hp_tokens() -> None:
     assert "100%" not in all_names, "hp_percent token must not become a Pokemon"
     assert "54" not in all_names, "number token must not become a Pokemon"
     assert "好胜" not in all_names, "short junk token must not become a Pokemon"
+
+
+def test_extract_team_rosters_rejects_low_confidence_pokemon_matches() -> None:
+    """Low-confidence fuzzy Pokemon matches must not enter rosters."""
+    frames = [
+        (i, float(i), np.zeros((480, 852, 3), dtype=np.uint8))
+        for i in range(2)
+    ]
+
+    tokens_sequence = [
+        [_make_token("波波", 0.71)],
+        [_make_token("铝钢桥龙", 0.99)],
+        [_make_token("波加曼", 0.51)],
+        [_make_token("袋兽", 0.99)],
+    ]
+    fake_ocr = _make_fake_ocr(tokens_sequence * 4)
+
+    teams = extract_team_rosters(
+        battle_turn_frames=iter(frames),
+        ocr=fake_ocr,
+        sample_every_n=1,
+    )
+
+    all_names = {pokemon.name for team in teams for pokemon in team.pokemon}
+    assert "铝钢桥龙" in all_names
+    assert "袋兽" in all_names
+    assert "波波" not in all_names
+    assert "波加曼" not in all_names
 
 
 def test_extract_turns_populates_actor_target_with_fuzzy_pokemon_names(

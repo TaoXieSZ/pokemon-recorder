@@ -251,6 +251,7 @@ def main(argv: list[str] | None = None) -> int:
             rosters = extract_team_rosters(
                 iter(battle_turn_frames),
                 ocr,
+                sample_every_n=5,
             )
             turns = extract_turns(
                 segment,

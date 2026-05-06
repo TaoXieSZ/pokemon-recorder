@@ -83,6 +83,25 @@ _DAMAGE_MAX = 999
 # classify_token rejected ~92% of in-battle name reads (truncated rec output).
 _POKEMON_FUZZY_THRESHOLD = 0.85
 
+# Fuzzy-match threshold for move name classification. Looser than Pokemon
+# (0.85) because post-attack banner glyphs render at lower OCR confidence
+# (0.78–0.84) — the stricter 0.85 default dropped real moves to "unknown"
+# and capped move-fill at ~24% in smoke runs.
+_MOVE_FUZZY_THRESHOLD = 0.80
+
+# Minimum number of distinct sampled frames a name must appear in before it
+# is admitted to a team roster.  At sample_every_n=30 with ~7 sample points
+# per battle, requiring ≥2 hits dropped real switch-in names that only
+# appeared in 1 sample (active slot at that moment).  Floor=1 trusts the
+# fuzzy-match canonical to be authoritative.
+_ROSTER_MIN_FRAMES = 1
+
+# Roster extraction sees persistent HUD text, not transient banner text.  Use
+# a token-confidence floor to reject low-confidence fuzzy matches such as
+# 波波/波加曼 produced from OCR garbage in smoke #9, while keeping move/banner
+# recall tuning separate.
+_ROSTER_TOKEN_CONFIDENCE_FLOOR = 0.80
+
 
 # ---------------------------------------------------------------------------
 # Helpers
@@ -290,7 +309,11 @@ def extract_turns(
                 # moves can be subtracted from banner-detected moves below.
                 frame_panel = ocr_engine.recognize(crop_move_panel(bgr))
                 for tok in frame_panel:
-                    kind, canonical, _score = classify_token(tok.text, pokemon_threshold=_POKEMON_FUZZY_THRESHOLD)
+                    kind, canonical, _score = classify_token(
+                        tok.text,
+                        pokemon_threshold=_POKEMON_FUZZY_THRESHOLD,
+                        move_threshold=_MOVE_FUZZY_THRESHOLD,
+                    )
                     if kind == "move" and canonical:
                         panel_moves.add(canonical)
 
@@ -300,7 +323,11 @@ def extract_turns(
 
                 # --- Classify and route banner tokens ---
                 for tok in frame_banner:
-                    kind, canonical, _score = classify_token(tok.text, pokemon_threshold=_POKEMON_FUZZY_THRESHOLD)
+                    kind, canonical, _score = classify_token(
+                        tok.text,
+                        pokemon_threshold=_POKEMON_FUZZY_THRESHOLD,
+                        move_threshold=_MOVE_FUZZY_THRESHOLD,
+                    )
                     if kind == "move" and canonical:
                         move_frames.setdefault(canonical, set()).add(frame_seq)
                     elif kind == "pokemon" and canonical:
@@ -356,16 +383,16 @@ def extract_turns(
                 frame_seq += 1
 
             # --- Aggregate ---
-            # Move: most frequent canonical, requires ≥2 dense-frame appearances
+            # Move: most frequent canonical, requires ≥1 dense-frame appearance
             # AND not present in the move-selection panel within this window
-            # (v0.6.2: panel-filter replaces v0.6.1's crop trim — preserves real
-            # banner text that may extend past x=485 while still rejecting moves
-            # leaked from move_panel_edge geometry overlap).
+            # (panel-filter rejects moves leaked from move_panel_edge geometry
+            # overlap; 1-frame floor accommodates 2 fps sampling where ~0.5 s
+            # banners often land in only one sample).
             move_name: str | None = None
             if move_frames:
                 eligible_moves = {
                     k: v for k, v in move_frames.items()
-                    if len(v) >= 2 and k not in panel_moves
+                    if len(v) >= 1 and k not in panel_moves
                 }
                 if eligible_moves:
                     move_name = max(eligible_moves, key=lambda k: len(eligible_moves[k]))
@@ -476,6 +503,8 @@ def extract_team_rosters(
                     crop_pokemon_name(bgr, side, slot)  # type: ignore[arg-type]
                 )
                 for tok in tokens:
+                    if tok.confidence < _ROSTER_TOKEN_CONFIDENCE_FLOOR:
+                        continue
                     kind, canonical, score = classify_token(
                         tok.text, pokemon_threshold=_POKEMON_FUZZY_THRESHOLD
                     )
@@ -487,13 +516,17 @@ def extract_team_rosters(
         if not store:
             return None
 
-        # Sort by frequency × max_confidence descending; take top 4
+        # Sort by frequency × max_confidence descending; take up to 6
+        # (VGC doubles: bring 6, select 4 — but switches gradually reveal
+        # all 4 selected, occasionally with mid-battle Pokemon shown via
+        # animation overlays).  Min-frames floor filters one-shot noise.
         scored = [
             (name, len(confs), max(confs), sum(confs) / len(confs))
             for name, confs in store.items()
+            if len(confs) >= _ROSTER_MIN_FRAMES
         ]
         scored.sort(key=lambda x: (x[1] * x[2]), reverse=True)
-        top4 = scored[:4]
+        top_pokemon = scored[:6]
 
         pokemon: list[Pokemon] = [
             Pokemon(
@@ -502,11 +535,16 @@ def extract_team_rosters(
                 confidence=avg_conf,
                 uncertain=avg_conf < 0.9,
             )
-            for name, _freq, _max_conf, avg_conf in top4
+            for name, _freq, _max_conf, avg_conf in top_pokemon
         ]
 
         uncertain = len(pokemon) < 2
-        selected = list(range(len(pokemon)))
+        # selected_indices is the 4 fielded Pokemon (VGC doubles pick 4 of 6).
+        # Without TEAM_PREVIEW slot OCR we can't distinguish brought-vs-fielded;
+        # take the top-ranked indices as a proxy (most-frequent OCR hits ≈ most
+        # time on field).  Cap at 4 to satisfy the model's selected_indices
+        # constraint.
+        selected = list(range(min(4, len(pokemon))))
         return Team(
             label=label,
             pokemon=pokemon,
