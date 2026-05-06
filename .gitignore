@@ -1,0 +1,49 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+*.egg
+dist/
+build/
+.eggs/
+*.pyo
+
+# Virtual environments
+.venv/
+venv/
+env/
+.env/
+
+# Testing / tooling
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Project-specific data (workspace-local, not committed)
+data/raw/
+data/reports/
+
+# ML model weights
+*.onnx
+
+# Anchor PNGs are outputs of scripts/extract_anchors.py — workspace-local
+src/pokemon_recorder/pipeline/_anchors/*.png
+
+# Node (defensive)
+node_modules/
+
+# Workspace-local agent state
+.omc/
+.claude/
+
+# Accidental absolute-path artifacts
+/Users/

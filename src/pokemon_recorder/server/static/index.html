@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>pokemon-recorder dashboard</title>
+<style>
+  body { font: 14px/1.4 -apple-system, system-ui, "Helvetica Neue", sans-serif;
+         margin: 0; background: #0e1116; color: #e6edf3; }
+  header { padding: 16px 24px; border-bottom: 1px solid #30363d; background: #161b22; }
+  header h1 { margin: 0; font-size: 18px; font-weight: 600; }
+  header .meta { color: #8b949e; font-size: 12px; margin-top: 4px; }
+  main { padding: 16px 24px; max-width: 1200px; margin: 0 auto; }
+  table { border-collapse: collapse; width: 100%; margin-top: 8px; }
+  th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid #21262d; vertical-align: top; }
+  th { color: #8b949e; font-weight: 500; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; }
+  tr.row { cursor: pointer; }
+  tr.row:hover { background: #161b22; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 12px; font-size: 11px;
+           background: #1f6feb33; color: #79c0ff; margin-right: 4px; }
+  .badge.warn { background: #d2992233; color: #e3b341; }
+  .badge.bad { background: #f8514933; color: #ff7b72; }
+  .pill { display: inline-block; padding: 1px 8px; margin: 1px;
+          border-radius: 999px; background: #30363d; color: #c9d1d9; font-size: 12px; }
+  .empty { color: #8b949e; font-style: italic; }
+  #detail { display: none; }
+  #detail.active { display: block; }
+  #list.hidden { display: none; }
+  button.back { background: none; border: 1px solid #30363d; color: #c9d1d9;
+                padding: 6px 12px; border-radius: 6px; cursor: pointer; margin-bottom: 12px; }
+  button.back:hover { border-color: #58a6ff; color: #58a6ff; }
+  h2 { margin-top: 24px; font-size: 15px; color: #c9d1d9; border-bottom: 1px solid #21262d; padding-bottom: 4px; }
+  .turns-table td { font-size: 13px; }
+  .uncertain { opacity: 0.6; }
+  code { background: #161b22; padding: 2px 6px; border-radius: 4px; color: #79c0ff; }
+</style>
+</head>
+<body>
+<header>
+  <h1>pokemon-recorder dashboard</h1>
+  <div class="meta" id="header-meta">loading…</div>
+</header>
+<main>
+  <section id="list"></section>
+  <section id="detail"></section>
+</main>
+
+<script>
+const $ = (sel) => document.querySelector(sel);
+const fmt = (v) => v === null || v === undefined ? '<span class="empty">—</span>' : String(v);
+
+async function loadList() {
+  const res = await fetch('/api/battles');
+  const data = await res.json();
+  $('#header-meta').textContent =
+    `${data.battles.length} report(s) in ${data.reports_dir}`;
+  if (data.battles.length === 0) {
+    $('#list').innerHTML = '<p class="empty">No reports yet. Run the pipeline first.</p>';
+    return;
+  }
+  const rows = data.battles.map(b => {
+    const winnerBadge = b.winner
+      ? `<span class="badge">${b.winner}</span>`
+      : `<span class="badge warn">unknown</span>`;
+    const teamCells = b.teams.map(t =>
+      `<div class="${t.uncertain ? 'uncertain' : ''}">${t.label}: ${
+        t.pokemon.map(p => `<span class="pill">${p}</span>`).join(' ') || '<span class="empty">—</span>'
+      }</div>`
+    ).join('');
+    return `<tr class="row" data-id="${b.id}">
+      <td><code>${b.id}</code></td>
+      <td>${b.start_frame}–${b.end_frame}</td>
+      <td>${b.turn_count}</td>
+      <td>${winnerBadge}</td>
+      <td>${teamCells || '<span class="empty">no roster</span>'}</td>
+    </tr>`;
+  }).join('');
+  $('#list').innerHTML = `
+    <table>
+      <thead>
+        <tr><th>Battle</th><th>Frames</th><th>Turns</th><th>Winner</th><th>Teams</th></tr>
+      </thead>
+      <tbody>${rows}</tbody>
+    </table>
+  `;
+  document.querySelectorAll('tr.row').forEach(tr => {
+    tr.addEventListener('click', () => loadDetail(tr.dataset.id));
+  });
+}
+
+async function loadDetail(id) {
+  const res = await fetch(`/api/battles/${encodeURIComponent(id)}`);
+  if (!res.ok) {
+    alert('Failed to load: ' + res.statusText);
+    return;
+  }
+  const b = await res.json();
+  const teamsHtml = (b.teams || []).map(t => `
+    <h2>${t.label}${t.uncertain ? ' <span class="badge warn">uncertain</span>' : ''}</h2>
+    <div>${(t.pokemon || []).map(p =>
+      `<span class="pill ${p.uncertain ? 'uncertain' : ''}">${p.name}${
+        p.confidence ? ` <small>(${p.confidence.toFixed(2)})</small>` : ''
+      }</span>`
+    ).join(' ')}</div>
+  `).join('');
+  const turnRows = (b.turns || []).map(t => {
+    const flags = [
+      t.crit_flag ? '<span class="badge">crit</span>' : '',
+      t.miss_flag ? '<span class="badge bad">miss</span>' : '',
+      t.faint_event ? `<span class="badge bad">faint: ${t.faint_event}</span>` : '',
+      t.uncertain ? '<span class="badge warn">uncertain</span>' : '',
+    ].filter(Boolean).join(' ');
+    const events = [...(t.weather_events||[]), ...(t.terrain_events||[]), ...(t.narrative_events||[])]
+      .map(e => `<span class="pill">${e}</span>`).join(' ');
+    return `<tr class="${t.uncertain ? 'uncertain' : ''}">
+      <td>${t.index}</td>
+      <td>${fmt(t.actor_pokemon)}</td>
+      <td>${fmt(t.move)}</td>
+      <td>${fmt(t.target_pokemon)}</td>
+      <td>${fmt(t.damage)}</td>
+      <td>${flags}</td>
+      <td>${events || ''}</td>
+    </tr>`;
+  }).join('');
+  $('#detail').innerHTML = `
+    <button class="back">← back</button>
+    <h1 style="margin:0 0 4px">${b.id}</h1>
+    <div class="meta">
+      Frames ${b.start_frame}–${b.end_frame} ·
+      Winner: ${b.winner || '<span class="empty">unknown</span>'} ·
+      ${b.turns ? b.turns.length : 0} turns
+    </div>
+    ${teamsHtml}
+    <h2>Turns</h2>
+    <table class="turns-table">
+      <thead><tr>
+        <th>#</th><th>Actor</th><th>Move</th><th>Target</th><th>Damage</th>
+        <th>Flags</th><th>Events</th>
+      </tr></thead>
+      <tbody>${turnRows || '<tr><td colspan="7" class="empty">no turns</td></tr>'}</tbody>
+    </table>
+  `;
+  $('#list').classList.add('hidden');
+  $('#detail').classList.add('active');
+  document.querySelector('button.back').addEventListener('click', () => {
+    $('#detail').classList.remove('active');
+    $('#list').classList.remove('hidden');
+  });
+  window.scrollTo(0, 0);
+}
+
+loadList().catch(err => {
+  $('#list').innerHTML = `<p class="empty">Error: ${err.message}</p>`;
+});
+</script>
+</body>
+</html>

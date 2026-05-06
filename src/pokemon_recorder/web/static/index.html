@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pokemon Recorder Dashboard</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header>
+    <h1>Pokemon Recorder Dashboard</h1>
+  </header>
+  <main class="layout">
+    <aside class="sidebar">
+      <h2>Battles</h2>
+      <ul id="battle-list"></ul>
+    </aside>
+    <section class="detail">
+      <div class="video-pane">
+        <video id="player" controls preload="metadata"></video>
+      </div>
+      <div class="turns-pane">
+        <h2 id="turns-heading">Turns</h2>
+        <table id="turns">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Actor</th>
+              <th>Move</th>
+              <th>Target</th>
+              <th>Damage</th>
+              <th>Crit</th>
+              <th>Miss</th>
+              <th>Faint</th>
+              <th>Seek</th>
+            </tr>
+          </thead>
+          <tbody id="turns-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>

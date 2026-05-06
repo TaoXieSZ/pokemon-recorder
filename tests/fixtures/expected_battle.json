@@ -1,0 +1,14 @@
+{
+  "video_basename": "reference_clip",
+  "start_frame": 100,
+  "end_frame": 400,
+  "teams": [
+    {"label": "player1", "pokemon": ["Pikachu", "Charizard", "Garchomp", "Blissey", "Heatran", "Dragonite"]},
+    {"label": "player2", "pokemon": ["Tyranitar", "Salamence", "Metagross", "Gengar", "Toxapex", "Greninja"]}
+  ],
+  "turns": [
+    {"index": 0, "actor": "Pikachu", "move": "Thunderbolt", "damage": 142, "crit": false, "miss": false, "faint": null},
+    {"index": 1, "actor": "Tyranitar", "move": "Stone Edge", "damage": 108, "crit": true, "miss": false, "faint": null},
+    {"index": 2, "actor": "Pikachu", "move": "Thunderbolt", "damage": 0, "crit": false, "miss": true, "faint": null}
+  ]
+}

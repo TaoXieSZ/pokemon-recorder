@@ -1,0 +1,94 @@
+# Manual prerequisite — see Step 5.5 in consensus plan
+#
+# Real anchors must be authored against BV12YowBoEnk after download.
+# Run:  python scripts/extract_anchors.py --config scripts/anchors.toml <video>
+#
+# Each [[anchors]] entry describes one template PNG to extract:
+#   label       - output filename stem (saved to _anchors/<label>.png)
+#   frame_index - source frame number (0-based) in the reference video
+#   bbox        - [x, y, w, h] crop rectangle in 1920x1080 pixel space
+
+[[anchors]]
+# Example only — coordinates are illustrative placeholders for a 1080p source.
+# Replace frame_index and bbox with values observed in BV12YowBoEnk.
+label = "turn_banner"
+frame_index = 100
+bbox = [0, 800, 1920, 200]
+
+# Captured 2026-04-26T13:04:48
+[[anchors]]
+label = "hp_bar_player1"
+frame_index = 6300
+bbox = [10, 348, 311, 80]
+
+# Captured 2026-04-26T13:05:01
+[[anchors]]
+label = "hp_bar_player2"
+frame_index = 6300
+bbox = [396, 36, 308, 77]
+
+# Captured 2026-04-26T13:06:12
+[[anchors]]
+label = "turn_banner"
+frame_index = 5190
+bbox = [84, 305, 553, 81]
+
+# Captured 2026-04-26T13:06:47
+[[anchors]]
+label = "move_panel_edge"
+frame_index = 6000
+bbox = [485, 228, 218, 194]
+
+# Captured 2026-04-26T13:08:16
+[[anchors]]
+label = "team_preview_lineup"
+frame_index = 1680
+bbox = [29, 59, 668, 343]
+
+# Captured 2026-04-26T13:09:06
+[[anchors]]
+label = "result_win"
+frame_index = 14520
+bbox = [44, 50, 651, 371]
+
+# Captured 2026-04-26T13:12:37
+[[anchors]]
+label = "result_lose"
+frame_index = 30300
+bbox = [17, 42, 695, 390]
+
+# Captured 2026-04-27T16:41:04
+[[anchors]]
+label = "result_win"
+frame_index = 14520
+bbox = [11, 37, 343, 393]
+
+# Captured 2026-04-27T16:41:50
+[[anchors]]
+label = "result_lose"
+frame_index = 30270
+bbox = [9, 38, 347, 392]
+
+# Captured 2026-05-02T19:37:58
+[[anchors]]
+label = "pokemon_name_player1_active"
+frame_index = 3390
+bbox = [36, 375, 113, 21]
+
+# Captured 2026-05-02T19:38:11
+[[anchors]]
+label = "pokemon_name_player1_ally"
+frame_index = 3390
+bbox = [181, 375, 116, 25]
+
+# Captured 2026-05-02T19:38:25
+[[anchors]]
+label = "pokemon_name_player2_active"
+frame_index = 3390
+bbox = [441, 52, 93, 22]
+
+# Captured 2026-05-02T19:38:36
+[[anchors]]
+label = "pokemon_name_player2_ally"
+frame_index = 3390
+bbox = [588, 53, 88, 22]

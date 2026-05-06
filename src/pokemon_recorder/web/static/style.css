@@ -1,0 +1,151 @@
+/* Pokemon Recorder Dashboard — minimal styles */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, sans-serif;
+  background: #1a1a2e;
+  color: #eaeaea;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+header {
+  background: #16213e;
+  padding: 1rem 1.5rem;
+  border-bottom: 2px solid #0f3460;
+}
+
+header h1 {
+  font-size: 1.4rem;
+  color: #e94560;
+}
+
+.layout {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+.sidebar {
+  width: 260px;
+  min-width: 200px;
+  background: #16213e;
+  padding: 1rem;
+  overflow-y: auto;
+  border-right: 1px solid #0f3460;
+}
+
+.sidebar h2 {
+  font-size: 1rem;
+  color: #e94560;
+  margin-bottom: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+#battle-list {
+  list-style: none;
+}
+
+#battle-list li {
+  padding: 0.5rem 0.75rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  margin-bottom: 0.25rem;
+  border: 1px solid transparent;
+  word-break: break-all;
+}
+
+#battle-list li:hover {
+  background: #0f3460;
+  border-color: #e94560;
+}
+
+#battle-list li.selected {
+  background: #0f3460;
+  border-color: #e94560;
+  color: #ffffff;
+}
+
+.detail {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 1rem;
+  gap: 1rem;
+  overflow: hidden;
+}
+
+.video-pane {
+  background: #000;
+  border-radius: 6px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#player {
+  width: 100%;
+  max-height: 380px;
+  outline: none;
+}
+
+.turns-pane {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.turns-pane h2 {
+  font-size: 1rem;
+  color: #e94560;
+  margin-bottom: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+#turns {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+}
+
+#turns th,
+#turns td {
+  padding: 0.4rem 0.6rem;
+  text-align: left;
+  border-bottom: 1px solid #0f3460;
+}
+
+#turns th {
+  background: #0f3460;
+  color: #e94560;
+  font-weight: 600;
+  position: sticky;
+  top: 0;
+}
+
+#turns tr:hover td {
+  background: #16213e;
+}
+
+#turns .seek-btn {
+  background: #e94560;
+  color: #fff;
+  border: none;
+  border-radius: 3px;
+  padding: 0.2rem 0.5rem;
+  cursor: pointer;
+  font-size: 0.78rem;
+}
+
+#turns .seek-btn:hover {
+  background: #c73652;
+}

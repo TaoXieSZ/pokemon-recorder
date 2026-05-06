@@ -1,0 +1,80 @@
+# Anchor regions for the *pure-game* (capture-card) profile @ 1920x1080.
+#
+# Backup of the 852x480 livestream profile is kept at:
+#   scripts/anchors.livestream.toml
+#   src/pokemon_recorder/pipeline/_anchors_archive_livestream/
+# To return to the livestream profile, copy those back over the active files.
+#
+# Re-author with:
+#   python scripts/extract_anchors.py --interactive <pure_video.mp4>
+#
+# Each [[anchors]] entry:
+#   label       - output filename stem (saved to _anchors/<label>.png)
+#   frame_index - source frame number (0-based)
+#   bbox        - [x, y, w, h] crop rectangle in source pixel space (1920x1080)
+
+# Captured 2026-05-05T13:06:05
+[[anchors]]
+label = "hp_bar_player1"
+frame_index = 4500
+bbox = [7, 895, 848, 168]
+
+# Captured 2026-05-05T13:06:21
+[[anchors]]
+label = "hp_bar_player2"
+frame_index = 4500
+bbox = [1081, 17, 801, 160]
+
+# Captured 2026-05-05T13:06:46
+[[anchors]]
+label = "turn_banner"
+frame_index = 5460
+bbox = [231, 766, 1283, 157]
+
+# Captured 2026-05-05T13:28:01
+[[anchors]]
+label = "move_panel_edge"
+frame_index = 4980
+bbox = [1351, 532, 549, 512]
+
+# Captured 2026-05-05T17:42:36
+[[anchors]]
+label = "team_preview_lineup"
+frame_index = 1380
+bbox = [64, 146, 1810, 774]
+
+# Captured 2026-05-05T17:56:45
+[[anchors]]
+label = "pokemon_name_player1_active"
+frame_index = 4500
+bbox = [141, 925, 246, 56]
+
+# Captured 2026-05-05T17:56:57
+[[anchors]]
+label = "pokemon_name_player1_ally"
+frame_index = 4500
+bbox = [554, 925, 224, 56]
+
+# Captured 2026-05-05T17:57:13
+[[anchors]]
+label = "pokemon_name_player2_active"
+frame_index = 4500
+bbox = [1193, 42, 234, 58]
+
+# Captured 2026-05-05T17:57:24
+[[anchors]]
+label = "pokemon_name_player2_ally"
+frame_index = 4500
+bbox = [1592, 42, 224, 59]
+
+# Captured 2026-05-05T19:34:47
+[[anchors]]
+label = "result_win"
+frame_index = 18210
+bbox = [200, 526, 545, 402]
+
+# Captured 2026-05-05T19:35:02
+[[anchors]]
+label = "result_lose"
+frame_index = 18210
+bbox = [1234, 660, 411, 144]
