@@ -194,8 +194,8 @@ def test_turn_narrative_events_round_trip() -> None:
     assert reloaded.narrative_events == ["AASO派出了班基拉斯", "效果绝佳！"]
 
 
-def test_turn_weather_terrain_events_default_empty() -> None:
-    """weather_events and terrain_events default to empty lists."""
+def test_turn_weather_terrain_mega_events_default_empty() -> None:
+    """weather_events, terrain_events, and mega_events default to empty lists."""
     turn = Turn(
         index=0,
         actor_pokemon=None,
@@ -206,10 +206,11 @@ def test_turn_weather_terrain_events_default_empty() -> None:
     )
     assert turn.weather_events == []
     assert turn.terrain_events == []
+    assert turn.mega_events == []
 
 
-def test_turn_weather_terrain_events_round_trip() -> None:
-    """weather_events and terrain_events survive JSON round-trip."""
+def test_turn_weather_terrain_mega_events_round_trip() -> None:
+    """weather_events, terrain_events, and mega_events survive JSON round-trip."""
     turn = Turn(
         index=0,
         actor_pokemon="沙奈朵",
@@ -219,27 +220,33 @@ def test_turn_weather_terrain_events_round_trip() -> None:
         frame_range=(0, 10),
         weather_events=["沙尘暴正在咆哮！"],
         terrain_events=["脚下出现了精神场地！"],
+        mega_events=["喷火龙进行了超级进化！"],
     )
     json_str = turn.model_dump_json()
     reloaded = Turn.model_validate_json(json_str)
     assert reloaded.weather_events == ["沙尘暴正在咆哮！"]
     assert reloaded.terrain_events == ["脚下出现了精神场地！"]
+    assert reloaded.mega_events == ["喷火龙进行了超级进化！"]
 
 
-def test_battle_record_all_weather_terrain_round_trip() -> None:
-    """BattleRecord.all_weather_events and all_terrain_events survive JSON round-trip."""
+def test_battle_record_all_weather_terrain_mega_round_trip() -> None:
+    """BattleRecord event rollups survive JSON round-trip."""
     record = _make_record()
     data = record.model_dump()
     data["all_weather_events"] = ["沙尘暴正在咆哮！"]
     data["all_terrain_events"] = ["脚下出现了精神场地！"]
+    data["all_mega_events"] = ["喷火龙进行了超级进化！"]
     # Must also supply the new Turn fields (default empty lists are fine)
     for turn in data["turns"]:
         turn.setdefault("weather_events", [])
         turn.setdefault("terrain_events", [])
+        turn.setdefault("mega_events", [])
     loaded = BattleRecord.model_validate(data)
     assert loaded.all_weather_events == ["沙尘暴正在咆哮！"]
     assert loaded.all_terrain_events == ["脚下出现了精神场地！"]
+    assert loaded.all_mega_events == ["喷火龙进行了超级进化！"]
     json_str = loaded.model_dump_json()
     reloaded = BattleRecord.model_validate_json(json_str)
     assert reloaded.all_weather_events == ["沙尘暴正在咆哮！"]
     assert reloaded.all_terrain_events == ["脚下出现了精神场地！"]
+    assert reloaded.all_mega_events == ["喷火龙进行了超级进化！"]

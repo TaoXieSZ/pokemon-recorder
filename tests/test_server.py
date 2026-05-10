@@ -39,11 +39,13 @@ def reports_dir(tmp_path: Path) -> Path:
              "target_pokemon": None, "damage": None, "crit_flag": False,
              "miss_flag": False, "faint_event": None,
              "narrative_events": [], "weather_events": ["沙尘暴"], "terrain_events": [],
+             "mega_events": ["喷火龙进行了超级进化！"],
              "frame_range": [100, 110], "confidence": 0.9, "uncertain": False},
         ],
         "winner": "player1",
         "all_weather_events": ["沙尘暴"],
         "all_terrain_events": [],
+        "all_mega_events": ["喷火龙进行了超级进化！"],
         "generated_at": "2026-04-27T00:00:00Z",
     }
     (d / "sample-00000100.json").write_text(json.dumps(sample, ensure_ascii=False))
@@ -66,6 +68,7 @@ def test_list_battles_returns_summary(client: TestClient, reports_dir: Path) -> 
     assert b["turn_count"] == 1
     assert b["winner"] == "player1"
     assert b["teams"][0]["pokemon"] == ["美纳斯"]
+    assert b["mega_events"] == ["喷火龙进行了超级进化！"]
 
 
 def test_list_battles_empty_dir(tmp_path: Path) -> None:

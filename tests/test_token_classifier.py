@@ -278,6 +278,21 @@ def test_terrain_priority_over_pokemon() -> None:
     )
 
 
+def test_mega_evolution_event() -> None:
+    """Mega Evolution banners are structured events, not Pokemon fuzzy matches."""
+    kind, canonical, score = classify_token("喷火龙进行了超级进化！")
+    assert kind == "mega_evolution"
+    assert canonical is None
+    assert score == 1.0
+
+
+def test_mega_evolution_event_english() -> None:
+    kind, canonical, score = classify_token("Charizard mega evolved!")
+    assert kind == "mega_evolution"
+    assert canonical is None
+    assert score == 1.0
+
+
 def test_weather_priority_over_move() -> None:
     """沙尘暴 must resolve to weather_event, not the move 沙暴."""
     kind, canonical, score = classify_token("沙尘暴")

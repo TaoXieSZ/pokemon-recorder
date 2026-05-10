@@ -166,6 +166,8 @@ class Turn(BaseModel):
     """Weather state announcements seen in the turn banner (e.g. 沙尘暴正在咆哮！)."""
     terrain_events: list[str] = Field(default_factory=list)
     """Terrain state announcements seen in the turn banner (e.g. 脚下出现了精神场地！)."""
+    mega_events: list[str] = Field(default_factory=list)
+    """Mega Evolution announcements seen during the turn."""
     frame_range: tuple[int, int]
     confidence: float = 1.0
     uncertain: bool = False
@@ -187,4 +189,6 @@ class BattleRecord(BaseModel):
     """Union of weather_events across all turns, deduplicated and sorted."""
     all_terrain_events: list[str] = Field(default_factory=list)
     """Union of terrain_events across all turns, deduplicated and sorted."""
+    all_mega_events: list[str] = Field(default_factory=list)
+    """Union of mega_events across all turns, deduplicated and sorted."""
     generated_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))

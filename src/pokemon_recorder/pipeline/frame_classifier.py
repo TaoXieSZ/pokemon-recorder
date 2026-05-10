@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import functools
 import logging
+import os
 from pathlib import Path
 from typing import Literal
 
@@ -27,7 +28,26 @@ log = logging.getLogger(__name__)
 
 FrameClass = Literal["IDLE", "TEAM_PREVIEW", "BATTLE_TURN", "BATTLE_RESULT", "OTHER"]
 
-_ANCHORS_DIR = Path(__file__).parent / "_anchors"
+_ANCHORS_PROFILE_ENV = "POKEMON_RECORDER_ANCHORS_PROFILE"
+_DEFAULT_ANCHORS_DIR = Path(__file__).parent / "_anchors"
+
+
+def _anchors_dir() -> Path:
+    """Return the anchor-PNG directory honoring ``POKEMON_RECORDER_ANCHORS_PROFILE``.
+
+    Default profile uses ``_anchors/``.  Setting the env var to ``livestream``
+    (or any other suffix) selects ``_anchors_archive_<profile>/`` so users can
+    swap between the 1920×1080 capture-card and 852×480 livestream profiles
+    without overwriting active files.
+    """
+    profile = os.environ.get(_ANCHORS_PROFILE_ENV, "").strip()
+    if not profile:
+        return _DEFAULT_ANCHORS_DIR
+    return Path(__file__).parent / f"_anchors_archive_{profile}"
+
+
+# Back-compat alias for tests / external callers reading the constant.
+_ANCHORS_DIR = _DEFAULT_ANCHORS_DIR
 
 # Mapping from anchor label (PNG stem) to FrameClass.
 _LABEL_TO_CLASS: dict[str, FrameClass] = {
@@ -63,9 +83,10 @@ def _load_anchors() -> dict[str, np.ndarray]:
     The result is cached for the lifetime of the process.
     """
     anchors: dict[str, np.ndarray] = {}
-    if not _ANCHORS_DIR.exists():
+    anchors_dir = _anchors_dir()
+    if not anchors_dir.exists():
         return anchors
-    for png in sorted(_ANCHORS_DIR.glob("*.png")):
+    for png in sorted(anchors_dir.glob("*.png")):
         img = cv2.imread(str(png), cv2.IMREAD_GRAYSCALE)
         if img is not None:
             anchors[png.stem] = img

@@ -85,6 +85,14 @@ def test_markdown_contains_all_turns(tmp_path: Path) -> None:
     assert "Total turns: 1" in content
 
 
+def test_markdown_contains_mega_events(tmp_path: Path) -> None:
+    record = _make_record()
+    record.turns[0].mega_events.append("喷火龙进行了超级进化！")
+    _, md_path = save_battle(record, tmp_path)
+    content = md_path.read_text(encoding="utf-8")
+    assert "mega:喷火龙进行了超级进化！" in content
+
+
 def test_list_battles_sort_order(tmp_path: Path) -> None:
     earlier = _make_record(
         battle_id="early-00000100",

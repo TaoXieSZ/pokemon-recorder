@@ -78,3 +78,9 @@ bbox = [200, 526, 545, 402]
 label = "result_lose"
 frame_index = 18210
 bbox = [1234, 660, 411, 144]
+
+# Captured 2026-05-08T20:03:35
+[[anchors]]
+label = "weather_hud"
+frame_index = 4410
+bbox = [11, 439, 724, 434]

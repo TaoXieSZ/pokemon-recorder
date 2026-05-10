@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>Battle Replay · pokemon-recorder</title>
+<style>
+  :root {
+    --bg: #0e1116;
+    --panel: #161b22;
+    --border: #21262d;
+    --border-strong: #30363d;
+    --text: #e6edf3;
+    --muted: #8b949e;
+    --accent: #58a6ff;
+    --accent-soft: #1f6feb33;
+    --p1: #79c0ff;
+    --p2: #ff7b72;
+    --crit: #f85149;
+    --weather: #d29922;
+    --mega: #d2a8ff;
+    --terrain: #56d364;
+    --log-bg: #161b22;
+    --turn-marker-bg: #1f6feb33;
+    --turn-marker-fg: #79c0ff;
+    --font-log: 'Helvetica Neue', system-ui, -apple-system, sans-serif;
+  }
+  body.theme-classic {
+    --bg: #f4f4ec;
+    --panel: #ffffff;
+    --border: #c9c1a4;
+    --border-strong: #a89e7d;
+    --text: #1d1c14;
+    --muted: #5c5746;
+    --accent: #2a4d8a;
+    --accent-soft: #2a4d8a22;
+    --p1: #2a4d8a;
+    --p2: #a93232;
+    --crit: #c41e1e;
+    --weather: #8a6a18;
+    --mega: #6e3a8a;
+    --terrain: #2e7a36;
+    --log-bg: #fbf9ec;
+    --turn-marker-bg: #d4d0b8;
+    --turn-marker-fg: #1d1c14;
+    --font-log: 'Verdana', 'Helvetica Neue', sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 14px/1.5 var(--font-log); }
+  header { display: flex; align-items: center; justify-content: space-between;
+           padding: 12px 24px; border-bottom: 1px solid var(--border-strong);
+           background: var(--panel); }
+  header h1 { margin: 0; font-size: 16px; font-weight: 600; }
+  header .meta { color: var(--muted); font-size: 12px; }
+  header a { color: var(--accent); text-decoration: none; margin-right: 16px; }
+  header a:hover { text-decoration: underline; }
+  .toggle { display: inline-flex; align-items: center; gap: 6px;
+            padding: 4px 10px; border: 1px solid var(--border-strong);
+            border-radius: 999px; cursor: pointer; user-select: none;
+            background: transparent; color: var(--text); font: inherit; }
+  .toggle:hover { border-color: var(--accent); color: var(--accent); }
+
+  main { max-width: 760px; margin: 0 auto; padding: 24px 16px 80px; }
+
+  .summary { background: var(--panel); border: 1px solid var(--border);
+             border-radius: 8px; padding: 16px 20px; margin-bottom: 16px; }
+  .summary h2 { margin: 0 0 8px; font-size: 15px; font-weight: 600; }
+  .summary .row { display: flex; gap: 12px; flex-wrap: wrap;
+                  font-size: 13px; color: var(--muted); margin-top: 4px; }
+  .summary .winner { color: var(--p1); font-weight: 600; }
+  .summary .loser { color: var(--p2); font-weight: 600; }
+
+  .teams { display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+           margin-bottom: 16px; }
+  .team { background: var(--panel); border: 1px solid var(--border);
+          border-radius: 8px; padding: 12px 16px; }
+  .team .label { font-size: 12px; color: var(--muted); text-transform: uppercase;
+                 letter-spacing: 0.05em; margin-bottom: 6px; }
+  .team.p1 .label { color: var(--p1); }
+  .team.p2 .label { color: var(--p2); }
+  .team .pokemon { display: flex; flex-wrap: wrap; gap: 6px; }
+  .team .pill { padding: 2px 10px; border-radius: 999px; background: var(--accent-soft);
+                font-size: 12px; }
+
+  .events-bar { background: var(--panel); border: 1px solid var(--border);
+                border-radius: 8px; padding: 8px 16px; margin-bottom: 16px;
+                font-size: 12px; color: var(--muted); }
+  .events-bar .tag { display: inline-block; padding: 1px 8px; border-radius: 4px;
+                     margin: 2px; font-weight: 600; }
+  .events-bar .tag.weather { background: rgba(210, 153, 34, 0.18); color: var(--weather); }
+  .events-bar .tag.mega    { background: rgba(210, 168, 255, 0.18); color: var(--mega); }
+  .events-bar .tag.terrain { background: rgba(86, 211, 100, 0.18); color: var(--terrain); }
+
+  .log { background: var(--log-bg); border: 1px solid var(--border);
+         border-radius: 8px; padding: 16px 24px; }
+
+  .turn { padding: 10px 0; border-bottom: 1px dashed var(--border); }
+  .turn:last-child { border-bottom: none; }
+  .turn-marker { display: inline-block; padding: 2px 12px; margin-bottom: 6px;
+                 border-radius: 4px; background: var(--turn-marker-bg);
+                 color: var(--turn-marker-fg); font-weight: 700; font-size: 13px; }
+  .turn-marker .frames { color: var(--muted); font-weight: 400; margin-left: 8px; font-size: 11px; }
+  .line { margin: 2px 0; }
+  .line .actor { font-weight: 600; }
+  .line .actor.p1 { color: var(--p1); }
+  .line .actor.p2 { color: var(--p2); }
+  .line .move  { font-weight: 600; }
+  .line .target { font-weight: 600; }
+  .line .target.p1 { color: var(--p1); }
+  .line .target.p2 { color: var(--p2); }
+  .line .damage { color: var(--muted); font-style: italic; }
+  .line.crit { color: var(--crit); font-weight: 600; }
+  .line.miss { color: var(--muted); font-style: italic; }
+  .line.faint { color: var(--p2); font-weight: 600; }
+  .line.weather { color: var(--weather); }
+  .line.terrain { color: var(--terrain); }
+  .line.mega { color: var(--mega); font-weight: 600; }
+  .line.narrative { color: var(--muted); font-style: italic; }
+  .conclusion { margin-top: 24px; text-align: center; padding: 16px;
+                border-top: 2px solid var(--border-strong);
+                font-size: 16px; font-weight: 700; }
+
+  .empty { padding: 24px; text-align: center; color: var(--muted); }
+  .err { color: var(--crit); padding: 16px; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <a href="/">← Dashboard</a>
+    <strong id="title">Battle Replay</strong>
+  </div>
+  <button class="toggle" id="theme-toggle" title="Toggle PS classic theme">
+    <span id="theme-label">PS classic</span>
+  </button>
+</header>
+<main>
+  <section id="summary"></section>
+  <section id="teams"></section>
+  <section id="events"></section>
+  <section id="log" class="log"><div class="empty">Loading…</div></section>
+</main>
+
+<script>
+'use strict';
+const $ = (sel) => document.querySelector(sel);
+
+// Theme toggle: persist in localStorage.
+function applyTheme(t) {
+  document.body.classList.toggle('theme-classic', t === 'classic');
+  $('#theme-label').textContent = t === 'classic' ? 'Dark' : 'PS classic';
+}
+const savedTheme = localStorage.getItem('replayTheme') || 'dark';
+applyTheme(savedTheme);
+$('#theme-toggle').addEventListener('click', () => {
+  const next = document.body.classList.contains('theme-classic') ? 'dark' : 'classic';
+  localStorage.setItem('replayTheme', next);
+  applyTheme(next);
+});
+
+// Battle id is the path tail after /replay/.
+const battleId = decodeURIComponent(location.pathname.replace(/^\/replay\//, ''));
+
+function escapeHtml(s) {
+  return String(s == null ? '' : s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+
+// Decide which side a Pokemon is on by checking team rosters.
+function buildPokemonSideMap(record) {
+  const map = new Map();
+  for (const team of record.teams || []) {
+    const side = team.label === 'player1' ? 'p1' : 'p2';
+    for (const p of team.pokemon || []) {
+      if (p.name) map.set(p.name, side);
+    }
+  }
+  return map;
+}
+
+// Render a single turn block in PS-style.
+// Each event becomes its own line; visual hierarchy via color + boldness.
+function renderTurn(turn, sideMap) {
+  const lines = [];
+  const sideOf = (name) => name && sideMap.get(name);
+
+  // Primary action line: <actor> used <move> on <target> (damage)
+  if (turn.actor_pokemon || turn.move) {
+    const parts = [];
+    if (turn.actor_pokemon) {
+      const side = sideOf(turn.actor_pokemon) || '';
+      parts.push(`<span class="actor ${side}">${escapeHtml(turn.actor_pokemon)}</span>`);
+    } else {
+      parts.push('<span class="actor">?</span>');
+    }
+    parts.push('使出了');
+    if (turn.move) parts.push(`<span class="move">${escapeHtml(turn.move)}</span>！`);
+    else parts.push('<span class="move">(招式未识别)</span>');
+    if (turn.target_pokemon) {
+      const tside = sideOf(turn.target_pokemon) || '';
+      parts.push(`对 <span class="target ${tside}">${escapeHtml(turn.target_pokemon)}</span>`);
+    }
+    if (turn.damage != null) {
+      parts.push(`<span class="damage">(造成 ${turn.damage} 伤害)</span>`);
+    }
+    lines.push(`<div class="line">${parts.join(' ')}</div>`);
+  }
+
+  if (turn.crit_flag)  lines.push('<div class="line crit">命中要害！</div>');
+  if (turn.miss_flag)  lines.push('<div class="line miss">招式未命中。</div>');
+  if (turn.faint_event) {
+    const fside = sideOf(turn.faint_event) || '';
+    lines.push(`<div class="line faint">${escapeHtml(turn.faint_event)} 倒下了！</div>`);
+  }
+  for (const w of turn.weather_events || [])
+    lines.push(`<div class="line weather">☁ ${escapeHtml(w)}</div>`);
+  for (const t of turn.terrain_events || [])
+    lines.push(`<div class="line terrain">▓ ${escapeHtml(t)}</div>`);
+  for (const m of turn.mega_events || [])
+    lines.push(`<div class="line mega">✦ ${escapeHtml(m)}</div>`);
+  for (const n of turn.narrative_events || [])
+    lines.push(`<div class="line narrative">${escapeHtml(n)}</div>`);
+
+  if (lines.length === 0) {
+    lines.push('<div class="line narrative">(空回合 — OCR 未捕获)</div>');
+  }
+
+  const fr = turn.frame_range ? `frames ${turn.frame_range[0]}–${turn.frame_range[1]}` : '';
+  return `
+    <div class="turn">
+      <div class="turn-marker">Turn ${turn.index + 1}<span class="frames">${escapeHtml(fr)}</span></div>
+      ${lines.join('\n')}
+    </div>`;
+}
+
+function renderSummary(record) {
+  const winnerLabel = record.winner === 'player1' ? 'player1' : record.winner === 'player2' ? 'player2' : 'unknown';
+  const winnerCls = record.winner === 'player1' ? 'winner' : record.winner === 'player2' ? 'winner' : '';
+  const fr = `frames ${record.start_frame}–${record.end_frame}`;
+  const dur = record.video?.duration_seconds != null ? `${record.video.duration_seconds.toFixed(1)}s` : '';
+  $('#title').textContent = `Battle ${record.id}`;
+  $('#summary').innerHTML = `
+    <div class="summary">
+      <h2>${escapeHtml(record.id)}</h2>
+      <div class="row">
+        <span>${escapeHtml(fr)}</span>
+        <span>${escapeHtml(dur)}</span>
+        <span>胜方: <span class="${winnerCls}">${escapeHtml(winnerLabel)}</span></span>
+        <span>${(record.turns || []).length} turns</span>
+      </div>
+    </div>`;
+}
+
+function renderTeams(record) {
+  const teams = record.teams || [];
+  if (!teams.length) { $('#teams').innerHTML = ''; return; }
+  $('#teams').innerHTML = `<div class="teams">${teams.map(t => `
+    <div class="team ${t.label === 'player1' ? 'p1' : 'p2'}">
+      <div class="label">${escapeHtml(t.label)}</div>
+      <div class="pokemon">${
+        (t.pokemon || []).map(p => `<span class="pill">${escapeHtml(p.name)}</span>`).join('')
+        || '<span class="empty">(no roster)</span>'
+      }</div>
+    </div>`).join('')}</div>`;
+}
+
+function renderEventsBar(record) {
+  const w = record.all_weather_events || [];
+  const t = record.all_terrain_events || [];
+  const m = record.all_mega_events || [];
+  if (!w.length && !t.length && !m.length) { $('#events').innerHTML = ''; return; }
+  const tags = [];
+  for (const x of w) tags.push(`<span class="tag weather">☁ ${escapeHtml(x)}</span>`);
+  for (const x of t) tags.push(`<span class="tag terrain">▓ ${escapeHtml(x)}</span>`);
+  for (const x of m) tags.push(`<span class="tag mega">✦ ${escapeHtml(x)}</span>`);
+  $('#events').innerHTML = `<div class="events-bar"><strong>Battle Events:</strong> ${tags.join(' ')}</div>`;
+}
+
+function renderLog(record) {
+  const sideMap = buildPokemonSideMap(record);
+  const turns = record.turns || [];
+  if (!turns.length) {
+    $('#log').innerHTML = '<div class="empty">No turns extracted.</div>';
+    return;
+  }
+  const winner = record.winner;
+  const conclusion = winner
+    ? `<div class="conclusion">${winner === 'player1' ? 'Player 1 胜利！' : winner === 'player2' ? 'Player 2 胜利！' : '结果未知'}</div>`
+    : '';
+  $('#log').innerHTML = turns.map(t => renderTurn(t, sideMap)).join('') + conclusion;
+}
+
+async function load() {
+  try {
+    const res = await fetch(`/api/battles/${encodeURIComponent(battleId)}`);
+    if (!res.ok) {
+      $('#log').innerHTML = `<div class="err">Failed: ${res.status} ${escapeHtml(res.statusText)}</div>`;
+      return;
+    }
+    const record = await res.json();
+    renderSummary(record);
+    renderTeams(record);
+    renderEventsBar(record);
+    renderLog(record);
+  } catch (e) {
+    $('#log').innerHTML = `<div class="err">Error: ${escapeHtml(e.message)}</div>`;
+  }
+}
+load();
+</script>
+</body>
+</html>

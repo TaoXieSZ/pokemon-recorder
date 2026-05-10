@@ -32,8 +32,31 @@ def _find_project_root(start: Path) -> Path:
     return current
 
 
+_ANCHORS_PROFILE_ENV = "POKEMON_RECORDER_ANCHORS_PROFILE"
+
+
 def _default_toml_path() -> Path:
-    return _find_project_root(Path(__file__)) / "scripts" / "anchors.toml"
+    """Resolve the active ``anchors*.toml`` honoring the profile env var.
+
+    Default → ``scripts/anchors.toml``.  ``POKEMON_RECORDER_ANCHORS_PROFILE=livestream``
+    → ``scripts/anchors.livestream.toml`` (any suffix works as long as the file
+    exists).  Falls back to the default toml if the profile-specific file is
+    missing, so unset/typo env values do not break the loader silently.
+    """
+    import os
+
+    project_root = _find_project_root(Path(__file__))
+    profile = os.environ.get(_ANCHORS_PROFILE_ENV, "").strip()
+    if profile:
+        candidate = project_root / "scripts" / f"anchors.{profile}.toml"
+        if candidate.exists():
+            return candidate
+        log.warning(
+            "POKEMON_RECORDER_ANCHORS_PROFILE=%s but %s not found; falling back to anchors.toml",
+            profile,
+            candidate,
+        )
+    return project_root / "scripts" / "anchors.toml"
 
 
 @functools.lru_cache(maxsize=1)

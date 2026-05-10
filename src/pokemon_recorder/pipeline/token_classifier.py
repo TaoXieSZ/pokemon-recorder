@@ -49,6 +49,7 @@ TokenKind = Literal[
     "send_out_announcement",
     "weather_event",
     "terrain_event",
+    "mega_evolution",
     "noise",
 ]
 
@@ -96,6 +97,16 @@ _TERRAIN_KEYWORDS = {
     "青草场地",     # Grassy Terrain
     "草地场地",     # Grassy Terrain (alt)
     "场地",         # generic terrain — covers all four ("脚下出现了精神场地！")
+}
+
+# Mega Evolution event keywords. Checked before pokemon/move fuzzy matching so
+# event banners containing Pokemon names remain structured battle events.
+_MEGA_EVOLUTION_KEYWORDS = {
+    "超级进化",
+    "mega evolution",
+    "mega evolved",
+    "mega-evolved",
+    "mega进化",
 }
 
 
@@ -160,7 +171,13 @@ def classify_token(
         if kw in stripped:
             return ("terrain_event", None, 1.0)
 
-    # Rule 10: Pokemon fuzzy match
+    # Rule 10: Mega Evolution event (checked before pokemon/move fuzzy match).
+    lowered = stripped.lower()
+    for kw in _MEGA_EVOLUTION_KEYWORDS:
+        if kw in stripped or kw in lowered:
+            return ("mega_evolution", None, 1.0)
+
+    # Rule 11: Pokemon fuzzy match
     canonical_pokemon, score_pokemon = pokedex.normalize_pokemon(stripped)
     # Accept if score >= threshold AND it is a genuine match (canonical differs
     # from input, OR it is an exact canonical entry with score 1.0).
@@ -171,7 +188,7 @@ def classify_token(
         if score_pokemon == 1.0 or canonical_pokemon != stripped:
             return ("pokemon", canonical_pokemon, score_pokemon)
 
-    # Rule 11: Move fuzzy match
+    # Rule 12: Move fuzzy match
     canonical_move, score_move = pokedex.normalize_move(stripped)
     if score_move >= move_threshold and (
         canonical_move != stripped or score_move == 1.0
@@ -179,7 +196,7 @@ def classify_token(
         if score_move == 1.0 or canonical_move != stripped:
             return ("move", canonical_move, score_move)
 
-    # Rule 12: fallback
+    # Rule 13: fallback
     return ("noise", None, 0.0)
 
 

@@ -24,7 +24,14 @@ from fastapi.staticfiles import StaticFiles
 __all__ = ["create_app"]
 
 _STATIC_DIR = Path(__file__).resolve().parent / "static"
-_ID_RE = re.compile(r"^[A-Za-z0-9_\-一-鿿]+-\d{8}$")
+_ID_RE = re.compile(
+    r"^[^/\\\x00]+-\d{8}$"
+)
+# Defense in depth: rejects path separators and NUL.  The route handler
+# additionally resolves the target path and re-checks that it lives under
+# `reports_path` after symlink expansion (see `get_battle`), so we can be
+# permissive about CJK / punctuation that legitimately appears in video
+# filenames (e.g. "【】!#" or full-width brackets).
 
 
 def _load_report(path: Path) -> dict[str, Any]:
@@ -51,6 +58,7 @@ def _summarize(report: dict[str, Any]) -> dict[str, Any]:
         ],
         "weather_events": report.get("all_weather_events") or [],
         "terrain_events": report.get("all_terrain_events") or [],
+        "mega_events": report.get("all_mega_events") or [],
         "video_path": (report.get("video") or {}).get("path"),
         "generated_at": report.get("generated_at"),
     }
@@ -97,6 +105,12 @@ def create_app(reports_dir: Path | str = "data/reports") -> FastAPI:
     @app.get("/")
     def index() -> FileResponse:
         return FileResponse(_STATIC_DIR / "index.html")
+
+    @app.get("/replay/{battle_id}")
+    def replay(battle_id: str) -> FileResponse:
+        # battle_id validation happens client-side when fetching the JSON via
+        # /api/battles/{id}; this route just serves the static page shell.
+        return FileResponse(_STATIC_DIR / "replay.html")
 
     if _STATIC_DIR.is_dir():
         app.mount("/static", StaticFiles(directory=_STATIC_DIR), name="static")

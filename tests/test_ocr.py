@@ -250,3 +250,283 @@ def test_recognize_batch() -> None:
     assert len(results) == 3
     for res in results:
         assert isinstance(res, list)
+
+
+def test_recognize_batch_validates_kinds_length() -> None:
+    """recognize_batch rejects kind lists that don't align with crop count."""
+    import pokemon_recorder.pipeline.ocr as ocr_mod
+
+    ocr_mod._engine_singleton = None
+    engine = ocr_mod.OcrEngine()
+
+    crops = [np.zeros((80, 600, 3), dtype=np.uint8)]
+    with pytest.raises(ValueError, match="kinds length"):
+        engine.recognize_batch(crops, kinds=["pokemon_name", "move_panel"])
+
+
+def test_coreml_backend_routes_only_eligible_kinds(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """coreml-rec defaults to the benchmark-approved pokemon_name crop kind."""
+    import pokemon_recorder.pipeline.ocr as ocr_mod
+
+    ocr_mod._engine_singleton = None
+    monkeypatch.setenv("POKEMON_RECORDER_OCR_BACKEND", "coreml-rec")
+    engine = ocr_mod.OcrEngine()
+    crop = np.zeros((12, 34, 3), dtype=np.uint8)
+    cpu_token = ocr_mod.OcrToken("cpu", 0.8, (1, 2, 3, 4))
+    coreml_token = ocr_mod.OcrToken("coreml", 0.9, (0, 0, 34, 12))
+
+    calls: list[str] = []
+
+    class _FakeCoreMl:
+        def recognize(self, crop):
+            calls.append("coreml")
+            return [coreml_token]
+
+    monkeypatch.setattr(engine, "_coreml_backend", _FakeCoreMl())
+    monkeypatch.setattr(engine, "_recognize_cpu", lambda crop: [cpu_token])
+
+    assert engine.recognize(crop, kind="pokemon_name") == [coreml_token]
+    assert engine.recognize(crop, kind="turn_banner") == [cpu_token]
+    assert engine.recognize(crop, kind="move_panel") == [cpu_token]
+    assert engine.recognize(crop, kind="result_banner") == [cpu_token]
+    assert engine.recognize(crop, kind="generic") == [cpu_token]
+    assert calls == ["coreml"]
+
+
+def test_coreml_backend_can_enable_all_eligible_kinds(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Explicit env configuration can route all eligible crop kinds to CoreML."""
+    import pokemon_recorder.pipeline.ocr as ocr_mod
+
+    ocr_mod._engine_singleton = None
+    monkeypatch.setenv("POKEMON_RECORDER_OCR_BACKEND", "coreml-rec")
+    monkeypatch.setenv("POKEMON_RECORDER_OCR_COREML_KINDS", "all")
+    engine = ocr_mod.OcrEngine()
+    crop = np.zeros((12, 34, 3), dtype=np.uint8)
+    cpu_token = ocr_mod.OcrToken("cpu", 0.8, (1, 2, 3, 4))
+    coreml_token = ocr_mod.OcrToken("coreml", 0.9, (0, 0, 34, 12))
+
+    calls: list[str] = []
+
+    class _FakeCoreMl:
+        def recognize(self, crop):
+            calls.append("coreml")
+            return [coreml_token]
+
+    monkeypatch.setattr(engine, "_coreml_backend", _FakeCoreMl())
+    monkeypatch.setattr(engine, "_recognize_cpu", lambda crop: [cpu_token])
+
+    assert engine.recognize(crop, kind="pokemon_name") == [coreml_token]
+    assert engine.recognize(crop, kind="turn_banner") == [coreml_token]
+    assert engine.recognize(crop, kind="move_panel") == [coreml_token]
+    assert engine.recognize(crop, kind="result_banner") == [cpu_token]
+    assert engine.recognize(crop, kind="generic") == [cpu_token]
+    assert calls == ["coreml", "coreml", "coreml"]
+
+
+def test_coreml_backend_fallback_is_cpu_and_observable(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """CoreML unavailability falls back to CPU and records the reason."""
+    import pokemon_recorder.pipeline.ocr as ocr_mod
+
+    ocr_mod._engine_singleton = None
+    monkeypatch.setenv("POKEMON_RECORDER_OCR_BACKEND", "coreml-rec")
+    engine = ocr_mod.OcrEngine()
+    crop = np.zeros((12, 34, 3), dtype=np.uint8)
+    cpu_token = ocr_mod.OcrToken("cpu", 0.8, (1, 2, 3, 4))
+
+    class _FakeCoreMl:
+        def recognize(self, crop):
+            raise ocr_mod.OcrBackendUnavailable("fixture missing")
+
+    monkeypatch.setattr(engine, "_coreml_backend", _FakeCoreMl())
+    monkeypatch.setattr(engine, "_recognize_cpu", lambda crop: [cpu_token])
+
+    assert engine.recognize(crop, kind="pokemon_name") == [cpu_token]
+    assert engine._coreml_fallback_reasons["fixture missing"] == 1
+
+
+def test_coreml_backend_strict_mode_does_not_fallback(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Strict CoreML mode surfaces backend failures instead of substituting CPU."""
+    import pokemon_recorder.pipeline.ocr as ocr_mod
+
+    ocr_mod._engine_singleton = None
+    monkeypatch.setenv("POKEMON_RECORDER_OCR_BACKEND", "coreml-rec")
+    monkeypatch.setenv("POKEMON_RECORDER_OCR_COREML_STRICT", "1")
+    engine = ocr_mod.OcrEngine()
+    crop = np.zeros((12, 34, 3), dtype=np.uint8)
+
+    class _FakeCoreMl:
+        def recognize(self, crop):
+            raise ocr_mod.OcrBackendUnavailable("fixture missing")
+
+    monkeypatch.setattr(engine, "_coreml_backend", _FakeCoreMl())
+    monkeypatch.setattr(engine, "_recognize_cpu", lambda crop: pytest.fail("CPU fallback used"))
+
+    with pytest.raises(ocr_mod.OcrBackendUnavailable, match="fixture missing"):
+        engine.recognize(crop, kind="pokemon_name")
+
+
+def test_coreml_provider_config_strict_mode_excludes_cpu(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Strict provider config requests CoreML without an explicit CPU provider."""
+    from pokemon_recorder.pipeline.ocr import CoreMlRecBackend
+
+    monkeypatch.setenv("POKEMON_RECORDER_OCR_COREML_STRICT", "1")
+    config = CoreMlRecBackend.provider_config()
+
+    assert config["strict"] is True
+    assert config["disable_cpu_ep_fallback"] is True
+    assert config["providers"] == [
+        ("CoreMLExecutionProvider", CoreMlRecBackend.provider_options)
+    ]
+
+
+def test_preprocess_rec_crop_fixed_shape() -> None:
+    """CoreML rec preprocessing emits [1, 3, 48, 320]."""
+    from pokemon_recorder.pipeline.ocr import _preprocess_rec_crop
+
+    crop = np.zeros((24, 80, 3), dtype=np.uint8)
+    tensor = _preprocess_rec_crop(crop)
+    assert tensor.shape == (1, 3, 48, 320)
+    assert tensor.dtype == np.float32
+
+
+def test_decode_ctc_output_collapses_blanks_and_repeats() -> None:
+    """CTC decode collapses repeated labels and removes blank index 0."""
+    from pokemon_recorder.pipeline.ocr import _decode_ctc_output
+
+    characters = ["blank", "皮", "卡", "丘"]
+    preds = np.zeros((1, 6, len(characters)), dtype=np.float32)
+    sequence = [1, 1, 0, 2, 2, 3]
+    for pos, idx in enumerate(sequence):
+        preds[0, pos, idx] = 0.9
+
+    text, confidence = _decode_ctc_output(preds, characters)
+    assert text == "皮卡丘"
+    assert confidence == pytest.approx(0.9)
+
+
+def test_coreml_backend_returns_whole_crop_bbox() -> None:
+    """Recognition-only CoreML tokens use the whole crop as bbox."""
+    from pokemon_recorder.pipeline.ocr import CoreMlRecBackend
+
+    class _Input:
+        name = "x"
+        shape = [1, 3, 48, 320]
+
+    class _Session:
+        def get_inputs(self):
+            return [_Input()]
+
+        def run(self, output_names, feed):
+            preds = np.zeros((1, 2, 3), dtype=np.float32)
+            preds[0, 0, 1] = 0.9
+            preds[0, 1, 2] = 0.8
+            return [preds]
+
+    backend = CoreMlRecBackend(
+        session=_Session(),
+        input_name="x",
+        characters=["blank", "A", "B"],
+    )
+    crop = np.zeros((11, 22, 3), dtype=np.uint8)
+    tokens = backend.recognize(crop)
+    assert tokens == [("AB", pytest.approx(0.85), (0, 0, 22, 11))]
+
+
+def test_coreml_backend_rejects_incompatible_input_shape() -> None:
+    """Backend load rejects clear input-shape mismatches."""
+    from pokemon_recorder.pipeline.ocr import CoreMlRecBackend, OcrBackendUnavailable
+
+    class _Input:
+        name = "x"
+        shape = [1, 3, 32, 320]
+
+    class _Session:
+        def get_inputs(self):
+            return [_Input()]
+
+    with pytest.raises(OcrBackendUnavailable, match="incompatible"):
+        CoreMlRecBackend(
+            session=_Session(),
+            input_name="x",
+            characters=["blank", "A"],
+        )
+
+
+@pytest.mark.parametrize(
+    "shape",
+    [
+        [2, 3, 48, 320],
+        [1, 3, 48, 640],
+    ],
+)
+def test_coreml_backend_rejects_concrete_batch_or_width_mismatch(
+    shape: list[int],
+) -> None:
+    """Backend load rejects concrete batch/width mismatches."""
+    from pokemon_recorder.pipeline.ocr import CoreMlRecBackend, OcrBackendUnavailable
+
+    class _Input:
+        name = "x"
+
+    _Input.shape = shape
+
+    class _Session:
+        def get_inputs(self):
+            return [_Input()]
+
+    with pytest.raises(OcrBackendUnavailable, match="incompatible"):
+        CoreMlRecBackend(
+            session=_Session(),
+            input_name="x",
+            characters=["blank", "A"],
+        )
+
+
+def test_coreml_backend_allows_dynamic_batch_and_width() -> None:
+    """Backend load allows symbolic batch/width while fixed runtime input is used."""
+    from pokemon_recorder.pipeline.ocr import CoreMlRecBackend
+
+    class _Input:
+        name = "x"
+        shape = ["DynamicDimension.0", 3, 48, "DynamicDimension.1"]
+
+    class _Session:
+        def get_inputs(self):
+            return [_Input()]
+
+    backend = CoreMlRecBackend(
+        session=_Session(),
+        input_name="x",
+        characters=["blank", "A"],
+    )
+    assert backend.input_name == "x"
+
+
+def test_coreml_backend_rejects_dynamic_channel_or_height() -> None:
+    """Backend load rejects symbolic or unknown channel/height dimensions."""
+    from pokemon_recorder.pipeline.ocr import CoreMlRecBackend, OcrBackendUnavailable
+
+    class _Input:
+        name = "x"
+        shape = [1, 3, "DynamicDimension.0", 320]
+
+    class _Session:
+        def get_inputs(self):
+            return [_Input()]
+
+    with pytest.raises(OcrBackendUnavailable, match="incompatible"):
+        CoreMlRecBackend(
+            session=_Session(),
+            input_name="x",
+            characters=["blank", "A"],
+        )

@@ -109,7 +109,12 @@ async function loadDetail(id) {
       t.faint_event ? `<span class="badge bad">faint: ${t.faint_event}</span>` : '',
       t.uncertain ? '<span class="badge warn">uncertain</span>' : '',
     ].filter(Boolean).join(' ');
-    const events = [...(t.weather_events||[]), ...(t.terrain_events||[]), ...(t.narrative_events||[])]
+    const events = [
+      ...(t.mega_events||[]),
+      ...(t.weather_events||[]),
+      ...(t.terrain_events||[]),
+      ...(t.narrative_events||[])
+    ]
       .map(e => `<span class="pill">${e}</span>`).join(' ');
     return `<tr class="${t.uncertain ? 'uncertain' : ''}">
       <td>${t.index}</td>
@@ -127,7 +132,9 @@ async function loadDetail(id) {
     <div class="meta">
       Frames ${b.start_frame}–${b.end_frame} ·
       Winner: ${b.winner || '<span class="empty">unknown</span>'} ·
-      ${b.turns ? b.turns.length : 0} turns
+      ${b.turns ? b.turns.length : 0} turns ·
+      <a href="/replay/${encodeURIComponent(b.id)}" target="_blank"
+         style="color:#58a6ff;text-decoration:none">▶ View as PS replay</a>
     </div>
     ${teamsHtml}
     <h2>Turns</h2>

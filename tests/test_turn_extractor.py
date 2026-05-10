@@ -25,18 +25,28 @@ def _make_token(text: str, conf: float = 0.9) -> OcrToken:
     return OcrToken(text=text, confidence=conf, bbox=(0, 0, 100, 20))
 
 
-def _make_fake_ocr(tokens_by_call: list[list[OcrToken]]):
-    """Return a fake OcrEngine whose recognize() returns tokens in order."""
+def _make_fake_ocr(
+    tokens_by_call: list[list[OcrToken]],
+    weather_hud_tokens: list[OcrToken] | None = None,
+):
+    """Return a fake OcrEngine whose recognize() returns tokens in order.
+
+    *weather_hud_tokens*, if provided, is returned for every ``kind="weather_hud"``
+    call; otherwise weather_hud calls return ``[]`` so legacy 5-call tests
+    stay round-robin-aligned.
+    """
 
     call_idx = [0]
 
     class _FakeEngine:
-        def recognize(self, crop):
+        def recognize(self, crop, *args, **kwargs):
+            if kwargs.get("kind") == "weather_hud":
+                return list(weather_hud_tokens) if weather_hud_tokens else []
             idx = call_idx[0] % len(tokens_by_call)
             call_idx[0] += 1
             return tokens_by_call[idx]
 
-        def recognize_batch(self, crops):
+        def recognize_batch(self, crops, *args, **kwargs):
             return [self.recognize(c) for c in crops]
 
     return _FakeEngine()
@@ -100,6 +110,225 @@ def test_extract_turns_basic(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) ->
     t = turns[0]
     assert t.index == 0
     assert t.frame_range[0] >= 20
+
+
+def test_extract_turns_passes_ocr_crop_kinds(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    """Production turn extraction labels OCR crops for opt-in backend routing."""
+    import pokemon_recorder.pipeline.ingest as ingest_mod
+
+    segment = BattleSegment(start_frame=20, end_frame=24, team_preview_frames=[])
+    frame = np.zeros((1080, 1920, 3), dtype=np.uint8)
+    battle_frames = [(20, 0.0, frame), (24, 1.0, frame)]
+    monkeypatch.setattr(ingest_mod, "iter_window", _fake_ingest_frames([(22, 0.5, frame)]))
+
+    kinds: list[str] = []
+
+    class _KindRecordingOcr:
+        def recognize(self, crop, kind="generic"):
+            kinds.append(kind)
+            return []
+
+    extract_turns(
+        segment=segment,
+        frame_iter=iter(battle_frames),
+        video_path=tmp_path / "fake.mp4",
+        fps=4.0,
+        ocr=_KindRecordingOcr(),
+    )
+
+    assert kinds[:5] == [
+        "turn_banner",
+        "pokemon_name",
+        "pokemon_name",
+        "result_banner",
+        "move_panel",
+    ]
+
+
+def test_extract_turns_uses_configurable_dense_ocr_fps(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    """Dense OCR sampling rate is configurable without changing the default."""
+    import pokemon_recorder.pipeline.ingest as ingest_mod
+
+    segment = BattleSegment(start_frame=20, end_frame=24, team_preview_frames=[])
+    frame = np.zeros((1080, 1920, 3), dtype=np.uint8)
+    battle_frames = [(20, 0.0, frame), (24, 1.0, frame)]
+    target_fps_values: list[float | None] = []
+
+    def _iter_window(path, start_ts, end_ts, target_fps=None):
+        target_fps_values.append(target_fps)
+        yield 22, 0.5, frame
+
+    class _EmptyOcr:
+        def recognize(self, crop, kind="generic"):
+            return []
+
+    monkeypatch.setattr(ingest_mod, "iter_window", _iter_window)
+
+    extract_turns(
+        segment=segment,
+        frame_iter=iter(battle_frames),
+        video_path=tmp_path / "fake.mp4",
+        fps=4.0,
+        ocr=_EmptyOcr(),
+    )
+    extract_turns(
+        segment=segment,
+        frame_iter=iter(battle_frames),
+        video_path=tmp_path / "fake.mp4",
+        fps=4.0,
+        ocr=_EmptyOcr(),
+        dense_ocr_fps=2.0,
+    )
+
+    assert target_fps_values == [4.0, 2.0]
+
+
+def test_extract_turns_rejects_unsupported_dense_ocr_fps(tmp_path: Path) -> None:
+    """Dense OCR rates below one sample per recovery window are rejected."""
+    frame = np.zeros((1080, 1920, 3), dtype=np.uint8)
+
+    with pytest.raises(ValueError, match="dense_ocr_fps"):
+        extract_turns(
+            segment=BattleSegment(start_frame=20, end_frame=24, team_preview_frames=[]),
+            frame_iter=iter([(20, 0.0, frame)]),
+            video_path=tmp_path / "fake.mp4",
+            fps=4.0,
+            ocr=_make_fake_ocr([[]]),
+            dense_ocr_fps=0.5,
+        )
+
+
+def test_extract_turns_single_dense_stream_covers_multiple_windows(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    """Single-stream dense decoding still feeds adjacent turn windows."""
+    import pokemon_recorder.pipeline.ingest as ingest_mod
+
+    frame = np.zeros((1080, 1920, 3), dtype=np.uint8)
+    segment = BattleSegment(start_frame=20, end_frame=50, team_preview_frames=[])
+    battle_frames = [
+        (20, 0.0, frame),
+        (25, 1.0, frame),
+        (40, 2.0, frame),
+        (50, 3.0, frame),
+    ]
+    iter_window_calls: list[tuple[float, float, float | None]] = []
+    dense_frames = [(21, 0.5, frame), (22, 1.0, frame), (41, 2.5, frame), (42, 3.0, frame)]
+
+    def _iter_window(path, start_ts, end_ts, target_fps=None):
+        iter_window_calls.append((start_ts, end_ts, target_fps))
+        for dense_frame in dense_frames:
+            yield dense_frame
+
+    fake_ocr = _make_fake_ocr(
+        [
+            [_make_token("Flamethrower", 0.9)],
+            [_make_token("Charizard", 0.9)],
+            [_make_token("Blastoise", 0.9)],
+            [],
+            [],
+            [_make_token("Thunderbolt", 0.9)],
+            [_make_token("Pikachu", 0.9)],
+            [_make_token("Eevee", 0.9)],
+            [],
+            [],
+        ]
+    )
+
+    monkeypatch.setattr(ingest_mod, "iter_window", _iter_window)
+
+    turns = extract_turns(
+        segment=segment,
+        frame_iter=iter(battle_frames),
+        video_path=tmp_path / "fake.mp4",
+        fps=4.0,
+        ocr=fake_ocr,
+        dense_ocr_fps=2.0,
+    )
+
+    assert iter_window_calls == [(0.5, 3.5, 2.0)]
+    assert [turn.index for turn in turns] == [0, 1]
+
+
+def test_extract_turns_accepts_single_actor_frame_at_min_dense_fps(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    """The documented 1 FPS speed mode still extracts actor/target names."""
+    import pokemon_recorder.pipeline.ingest as ingest_mod
+
+    frame = np.zeros((1080, 1920, 3), dtype=np.uint8)
+    segment = BattleSegment(start_frame=20, end_frame=24, team_preview_frames=[])
+    battle_frames = [(20, 0.0, frame), (24, 1.0, frame)]
+    iter_window_calls: list[tuple[float, float, float | None]] = []
+
+    def _iter_window(path, start_ts, end_ts, target_fps=None):
+        iter_window_calls.append((start_ts, end_ts, target_fps))
+        yield 22, 0.5, frame
+
+    fake_ocr = _make_fake_ocr(
+        [
+            [_make_token("喷射火焰", 0.9), _make_token("喷火龙", 0.9)],
+            [_make_token("喷火龙", 0.9)],
+            [_make_token("水箭龟", 0.9)],
+            [],
+            [],
+        ]
+    )
+
+    monkeypatch.setattr(ingest_mod, "iter_window", _iter_window)
+
+    turns = extract_turns(
+        segment=segment,
+        frame_iter=iter(battle_frames),
+        video_path=tmp_path / "fake.mp4",
+        fps=4.0,
+        ocr=fake_ocr,
+        dense_ocr_fps=1.0,
+    )
+
+    assert iter_window_calls == [(0.5, 1.5, 1.0)]
+    assert len(turns) == 1
+    assert turns[0].actor_pokemon == "喷火龙"
+    assert turns[0].target_pokemon == "水箭龟"
+    assert turns[0].move == "喷射火焰"
+
+
+def test_extract_turns_indexes_only_emitted_turns(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    """Skipped empty windows do not consume Turn.index parity."""
+    import pokemon_recorder.pipeline.ingest as ingest_mod
+
+    frame = np.zeros((1080, 1920, 3), dtype=np.uint8)
+    segment = BattleSegment(start_frame=20, end_frame=35, team_preview_frames=[])
+    battle_frames = [(20, 0.0, frame), (25, 2.0, frame), (35, 3.0, frame)]
+    dense_frames = [(30, 2.75, frame)]
+    monkeypatch.setattr(ingest_mod, "iter_window", _fake_ingest_frames(dense_frames))
+
+    fake_ocr = _make_fake_ocr(
+        [
+            [_make_token("Flamethrower", 0.9)],
+            [_make_token("Charizard", 0.9)],
+            [_make_token("Blastoise", 0.9)],
+            [],
+            [],
+        ]
+    )
+
+    turns = extract_turns(
+        segment=segment,
+        frame_iter=iter(battle_frames),
+        video_path=tmp_path / "fake.mp4",
+        fps=4.0,
+        ocr=fake_ocr,
+    )
+
+    assert len(turns) == 1
+    assert turns[0].index == 0
 
 
 def test_extract_turns_crit_from_dense_window(
@@ -269,6 +498,44 @@ def test_extract_turns_weather_terrain_events(
     assert t.move == "精神强念", f"Expected 精神强念, got {t.move}"
     assert "沙尘暴正在咆哮！" in t.weather_events, f"weather_events: {t.weather_events}"
     assert t.actor_pokemon == "沙奈朵", f"actor_pokemon: {t.actor_pokemon}"
+
+
+def test_extract_turns_mega_evolution_events(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    """Mega Evolution banners populate Turn.mega_events."""
+    import pokemon_recorder.pipeline.ingest as ingest_mod
+
+    segment = BattleSegment(start_frame=20, end_frame=60, team_preview_frames=[])
+    battle_frames = [
+        (20 + i, float(i) * 0.25, np.zeros((1080, 1920, 3), dtype=np.uint8))
+        for i in range(9)
+    ]
+    dense_bgr = np.zeros((1080, 1920, 3), dtype=np.uint8)
+    dense_frames = [(25, 0.6, dense_bgr), (26, 0.9, dense_bgr)]
+    monkeypatch.setattr(ingest_mod, "iter_window", _fake_ingest_frames(dense_frames))
+
+    fake_ocr = _make_fake_ocr(
+        [
+            [_make_token("喷火龙进行了超级进化！", 0.95)],
+            [_make_token("喷火龙", 0.95)],
+            [_make_token("水箭龟", 0.95)],
+            [],
+            [],
+        ]
+        * 10
+    )
+
+    turns = extract_turns(
+        segment=segment,
+        frame_iter=iter(battle_frames),
+        video_path=tmp_path / "fake.mp4",
+        fps=4.0,
+        ocr=fake_ocr,
+    )
+
+    assert len(turns) >= 1
+    assert turns[0].mega_events == ["喷火龙进行了超级进化！"]
 
 
 def test_extract_turns_single_frame_move_filtered_when_visible_in_panel(
@@ -481,4 +748,103 @@ def test_extract_turns_populates_actor_target_with_fuzzy_pokemon_names(
     )
     assert t.target_pokemon == "美纳斯", (
         f"target must resolve via fuzzy match to canonical 美纳斯, got {t.target_pokemon!r}"
+    )
+
+
+def test_extract_turns_weather_hud_attribution(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    """weather_hud overlay populates Turn.weather_events with actor attribution.
+
+    When the transient weather-trigger crop yields BOTH a possessive token
+    ("大嘴鸥的") and an effect announcement ("开始下雨了！"), the pipeline
+    composes "大嘴鸥→开始下雨了！" and drops the bare effect (with half/full-
+    width punctuation tolerance) so consumers see one canonical event.
+    """
+    import pokemon_recorder.pipeline.ingest as ingest_mod
+
+    segment = BattleSegment(start_frame=20, end_frame=60, team_preview_frames=[10])
+
+    battle_frames = [
+        (20 + i, float(i) * 0.25, np.zeros((1080, 1920, 3), dtype=np.uint8))
+        for i in range(9)
+    ]
+    dense_bgr = np.zeros((1080, 1920, 3), dtype=np.uint8)
+    dense_frames = [(25, 0.6, dense_bgr), (26, 0.9, dense_bgr), (27, 1.2, dense_bgr)]
+
+    monkeypatch.setattr(ingest_mod, "iter_window", _fake_ingest_frames(dense_frames))
+
+    # turn_banner emits the half-width punctuation variant of the same effect
+    # so the dedup path is exercised.  hp_row / result / panel are empty.
+    per_frame_tokens = [
+        [_make_token("开始下雨了!", 0.92)],   # 0: turn_banner — half-width !
+        [],                                   # 1: hp_p1
+        [],                                   # 2: hp_p2
+        [],                                   # 3: result_banner
+        [],                                   # 4: move_panel
+    ]
+    weather_hud_tokens = [
+        _make_token("大嘴鸥的", 0.998),         # actor chip
+        _make_token("降雨", 1.0),               # ability label (kept as noise)
+        _make_token("开始下雨了！", 0.95),       # full-width effect
+    ]
+    fake_ocr = _make_fake_ocr(per_frame_tokens, weather_hud_tokens=weather_hud_tokens)
+
+    turns = extract_turns(
+        segment=segment,
+        frame_iter=iter(battle_frames),
+        video_path=tmp_path / "fake.mp4",
+        fps=4.0,
+        ocr=fake_ocr,
+    )
+
+    assert len(turns) >= 1, "expected at least one turn"
+    weather = turns[0].weather_events
+    assert weather == ["大嘴鸥→开始下雨了！"], (
+        f"expected single attributed event, got {weather!r}"
+    )
+
+
+def test_extract_turns_collapses_prefix_growth_variants(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    """OCR growth variants of the same banner collapse to the longest read.
+
+    "对手的狠辣椒超级进化成" is the frame-N OCR; "对手的狠辣椒超级进化成了"
+    is frame-N+1 (one extra glyph).  Both classify as ``mega_evolution`` so
+    they hit ``mega_set``; the shorter is a strict prefix of the longer.
+    Pipeline must keep only the longer.
+    """
+    import pokemon_recorder.pipeline.ingest as ingest_mod
+
+    segment = BattleSegment(start_frame=20, end_frame=60, team_preview_frames=[10])
+    battle_frames = [
+        (20 + i, float(i) * 0.25, np.zeros((1080, 1920, 3), dtype=np.uint8))
+        for i in range(9)
+    ]
+    dense_bgr = np.zeros((1080, 1920, 3), dtype=np.uint8)
+    dense_frames = [(25, 0.6, dense_bgr), (26, 0.9, dense_bgr), (27, 1.2, dense_bgr)]
+    monkeypatch.setattr(ingest_mod, "iter_window", _fake_ingest_frames(dense_frames))
+
+    # Two mega tokens — earlier (truncated) and later (complete) reads of the
+    # same banner.  Tokens enter via turn_banner so they bypass weather_hud
+    # attribution and end up in mega_set as raw strings.
+    per_frame_tokens = [
+        [_make_token("对手的狠辣椒超级进化成", 0.95)],   # frame 0 banner — short
+        [],
+        [],
+        [_make_token("对手的狠辣椒超级进化成了", 0.96)], # frame 0 result_banner — long
+        [],
+    ]
+    fake_ocr = _make_fake_ocr(per_frame_tokens)
+
+    turns = extract_turns(
+        segment=segment,
+        frame_iter=iter(battle_frames),
+        video_path=tmp_path / "fake.mp4",
+        fps=4.0,
+        ocr=fake_ocr,
+        prebattle_lookback_seconds=0.0,
+    )
+
+    assert len(turns) >= 1, "expected at least one turn"
+    mega = turns[0].mega_events
+    assert mega == ["对手的狠辣椒超级进化成了"], (
+        f"expected only the longer growth-variant to survive, got {mega!r}"
     )

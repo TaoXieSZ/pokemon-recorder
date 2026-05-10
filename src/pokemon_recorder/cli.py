@@ -77,12 +77,29 @@ def main(argv: list[str] | None = None) -> int:
         help="Time window in seconds used to group actions into game turns (default: 2.0).",
     )
     parser.add_argument(
+        "--ocr-dense-fps",
+        type=float,
+        default=4.0,
+        metavar="FPS",
+        help="Dense OCR sampling rate inside detected turn windows; must be >= 1.0 "
+        "(default: 4.0). "
+        "Lower values improve speed at possible recall cost.",
+    )
+    parser.add_argument(
         "--end-seconds",
         type=float,
         default=None,
         metavar="SECS",
         help="Stop processing after this many seconds of video (Pass 1 ends early). "
         "Useful for iterative debugging on long inputs.",
+    )
+    parser.add_argument(
+        "--debug-ocr-crops",
+        default=None,
+        metavar="DIR",
+        help="Dump OCR crops (turn_banner, result_banner, pokemon_name, "
+        "move_panel) plus per-frame OCR JSON under DIR/<battle-id>/turn_<N>/. "
+        "Use to calibrate Mega Evolution / move keywords against real frames.",
     )
     parser.add_argument(
         "--verbose",
@@ -101,7 +118,12 @@ def main(argv: list[str] | None = None) -> int:
     video_path = Path(args.video)
     out_dir = Path(args.out)
     target_fps: float = args.target_fps
+    dense_ocr_fps: float = args.ocr_dense_fps
     max_duration: int = args.max_duration_seconds
+
+    if dense_ocr_fps < 1.0:
+        log.error("--ocr-dense-fps must be at least 1.0.")
+        return 1
 
     # Parse optional viewport override
     viewport_override: tuple[int, int, int, int] | None = None
@@ -196,6 +218,11 @@ def main(argv: list[str] | None = None) -> int:
         ocr = OcrEngine()
         out_dir.mkdir(parents=True, exist_ok=True)
 
+        video_basename = Path(video_source.path).name
+        debug_crops_root: Path | None = (
+            Path(args.debug_ocr_crops) if args.debug_ocr_crops else None
+        )
+
         for i, segment in enumerate(segments):
             log.info(
                 "Processing segment %d/%d (frames %d–%d)...",
@@ -203,6 +230,11 @@ def main(argv: list[str] | None = None) -> int:
                 len(segments),
                 segment.start_frame,
                 segment.end_frame,
+            )
+
+            segment_battle_id = deterministic_id(video_basename, segment.start_frame)
+            segment_debug_dir: Path | None = (
+                debug_crops_root / segment_battle_id if debug_crops_root else None
             )
 
             # Re-decode segment frames; keep only BATTLE_TURN for turn extraction
@@ -259,6 +291,8 @@ def main(argv: list[str] | None = None) -> int:
                 video_path,
                 video_source.fps,
                 ocr,
+                dense_ocr_fps=dense_ocr_fps,
+                debug_crops_dir=segment_debug_dir,
             )
 
             # Assign game_turn: MVP grouping — up to 4 actions per game turn
@@ -315,11 +349,11 @@ def main(argv: list[str] | None = None) -> int:
                     winner = "player1" if p1_votes > p2_votes else "player2"
                     log.info("Winner: %s (votes p1=%d p2=%d)", winner, p1_votes, p2_votes)
 
-            video_basename = Path(video_source.path).name
-            battle_id = deterministic_id(video_basename, segment.start_frame)
+            battle_id = segment_battle_id
 
             all_weather = sorted({we for t in turns for we in t.weather_events})
             all_terrain = sorted({te for t in turns for te in t.terrain_events})
+            all_mega = sorted({me for t in turns for me in t.mega_events})
 
             record = BattleRecord(
                 id=battle_id,
@@ -331,6 +365,7 @@ def main(argv: list[str] | None = None) -> int:
                 winner=winner,
                 all_weather_events=all_weather,
                 all_terrain_events=all_terrain,
+                all_mega_events=all_mega,
             )
 
             json_path, md_path = repository.save_battle(record, out_dir)

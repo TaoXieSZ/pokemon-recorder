@@ -102,6 +102,23 @@ def _render_markdown(record: BattleRecord) -> str:
         lines.append(f"- **{team.label}:** {names}")
     lines.append("")
 
+    # Battle-level events — surfaces aggregated weather/terrain/mega
+    # transitions so the reviewer can scan at a glance without grepping JSON.
+    if (
+        record.all_weather_events
+        or record.all_terrain_events
+        or record.all_mega_events
+    ):
+        lines.append("## Battle Events")
+        lines.append("")
+        if record.all_weather_events:
+            lines.append(f"- **weather:** {', '.join(record.all_weather_events)}")
+        if record.all_terrain_events:
+            lines.append(f"- **terrain:** {', '.join(record.all_terrain_events)}")
+        if record.all_mega_events:
+            lines.append(f"- **mega:** {', '.join(record.all_mega_events)}")
+        lines.append("")
+
     # Turns table
     lines.append("## Turns")
     lines.append("")
@@ -117,6 +134,12 @@ def _render_markdown(record: BattleRecord) -> str:
             flags.append("miss")
         if turn.faint_event:
             flags.append(f"faint:{turn.faint_event}")
+        for event in turn.weather_events:
+            flags.append(f"weather:{event}")
+        for event in turn.terrain_events:
+            flags.append(f"terrain:{event}")
+        for event in turn.mega_events:
+            flags.append(f"mega:{event}")
         lines.append(
             f"| {turn.index} "
             f"| {turn.actor_pokemon or ''} "

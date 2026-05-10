@@ -21,6 +21,7 @@ from __future__ import annotations
 import logging
 import os
 import sys as _sys
+from pathlib import Path
 from typing import Literal, NamedTuple
 
 import numpy as np
@@ -31,6 +32,9 @@ assert "paddleocr" not in _sys.modules, "paddleocr must not be imported in ocr.p
 
 __all__ = [
     "OcrToken",
+    "OcrCropKind",
+    "OcrBackendUnavailable",
+    "CoreMlRecBackend",
     "OcrEngine",
     "UI_LAYOUT",
     "crop_hp_bar",
@@ -40,12 +44,35 @@ __all__ = [
     "crop_result_banner",
     "crop_turn_banner",
     "crop_move_panel",
+    "crop_weather_hud",
     "crop_combined_hp",
     "crop_hp_row",
     "crop_pokemon_name",
 ]
 
 log = logging.getLogger(__name__)
+
+OcrCropKind = Literal[
+    "generic",
+    "pokemon_name",
+    "turn_banner",
+    "move_panel",
+    "result_banner",
+    "weather_hud",
+]
+
+_COREML_BACKEND_ENV = "POKEMON_RECORDER_OCR_BACKEND"
+_COREML_BACKEND_VALUE = "coreml-rec"
+_COREML_KINDS_ENV = "POKEMON_RECORDER_OCR_COREML_KINDS"
+_COREML_STRICT_ENV = "POKEMON_RECORDER_OCR_COREML_STRICT"
+_COREML_ELIGIBLE_KINDS: set[OcrCropKind] = {
+    "pokemon_name",
+    "turn_banner",
+    "move_panel",
+}
+_COREML_DEFAULT_KINDS: set[OcrCropKind] = {"pokemon_name"}
+_COREML_INPUT_SHAPE = (1, 3, 48, 320)
+_COREML_CACHE_DIR = Path(".omc/coreml-cache")
 
 # ---------------------------------------------------------------------------
 # Token type
@@ -59,6 +86,263 @@ OcrToken = NamedTuple(
         ("bbox", tuple[int, int, int, int]),  # x, y, w, h
     ],
 )
+
+
+class OcrBackendUnavailable(RuntimeError):
+    """Raised when an optional OCR backend cannot produce trustworthy output."""
+
+
+class CoreMlRecBackend:
+    """Recognition-only ONNX Runtime/CoreML backend for pre-cropped text regions.
+
+    This backend intentionally does not run OCR detection or classification. It
+    accepts one already-isolated crop and returns one token whose bbox is the
+    whole crop. It is opt-in and used only for eligible anchor-crop kinds.
+    """
+
+    provider_options = {
+        "ModelFormat": "MLProgram",
+        "MLComputeUnits": "ALL",
+        "RequireStaticInputShapes": "1",
+        "ModelCacheDirectory": str(_COREML_CACHE_DIR),
+    }
+
+    def __init__(
+        self,
+        model_path: str | Path | None = None,
+        keys_path: str | Path | None = None,
+        *,
+        session=None,
+        input_name: str | None = None,
+        characters: list[str] | None = None,
+    ) -> None:
+        self.model_path = Path(model_path) if model_path is not None else _find_coreml_rec_model()
+        self.keys_path = Path(keys_path) if keys_path is not None else _find_coreml_rec_keys()
+        self.session = session
+        self.input_name = input_name
+        self.characters = characters
+
+        if self.session is None:
+            if self.model_path is None:
+                raise OcrBackendUnavailable("CoreML rec model path is unavailable")
+            if not self.model_path.exists():
+                raise OcrBackendUnavailable(f"CoreML rec model not found: {self.model_path}")
+            if self.keys_path is None:
+                raise OcrBackendUnavailable("CoreML rec character dictionary is unavailable")
+            if not self.keys_path.exists():
+                raise OcrBackendUnavailable(f"CoreML rec keys not found: {self.keys_path}")
+            self.characters = _load_ctc_characters(self.keys_path)
+            self.session = self._create_session(self.model_path)
+            self._validate_session_shape()
+            self.input_name = self.session.get_inputs()[0].name
+        else:
+            if self.characters is None:
+                if self.keys_path is None:
+                    raise OcrBackendUnavailable("CoreML rec characters are unavailable")
+                self.characters = _load_ctc_characters(self.keys_path)
+            if self.input_name is None:
+                inputs = self.session.get_inputs()
+                if not inputs:
+                    raise OcrBackendUnavailable("CoreML rec session has no inputs")
+                self.input_name = inputs[0].name
+            self._validate_session_shape()
+
+    @classmethod
+    def artifact_paths(cls) -> dict[str, str | None]:
+        model = _find_coreml_rec_model()
+        keys = _find_coreml_rec_keys()
+        return {
+            "model": str(model) if model is not None else None,
+            "keys": str(keys) if keys is not None else None,
+        }
+
+    @classmethod
+    def provider_config(cls) -> dict[str, object]:
+        providers: list[object] = [("CoreMLExecutionProvider", dict(cls.provider_options))]
+        strict = _coreml_strict_enabled()
+        if not strict:
+            providers.append("CPUExecutionProvider")
+        return {
+            "providers": providers,
+            "input_shape": list(_COREML_INPUT_SHAPE),
+            "strict": strict,
+            "disable_cpu_ep_fallback": strict,
+        }
+
+    def _create_session(self, model_path: Path):
+        try:
+            import onnxruntime as ort
+        except ImportError as exc:
+            raise OcrBackendUnavailable("onnxruntime is not installed") from exc
+
+        available = set(ort.get_available_providers())
+        if "CoreMLExecutionProvider" not in available:
+            raise OcrBackendUnavailable("CoreMLExecutionProvider is not available")
+
+        try:
+            _COREML_CACHE_DIR.mkdir(parents=True, exist_ok=True)
+            session_options = None
+            if _coreml_strict_enabled():
+                session_options = ort.SessionOptions()
+                session_options.add_session_config_entry("session.disable_cpu_ep_fallback", "1")
+            session = ort.InferenceSession(
+                str(model_path),
+                sess_options=session_options,
+                providers=self.provider_config()["providers"],
+            )
+            if _coreml_strict_enabled():
+                session.disable_fallback()
+            return session
+        except Exception as exc:
+            raise OcrBackendUnavailable(f"CoreML rec session creation failed: {exc}") from exc
+
+    def _validate_session_shape(self) -> None:
+        inputs = self.session.get_inputs()
+        if not inputs:
+            raise OcrBackendUnavailable("CoreML rec session has no inputs")
+        shape = list(inputs[0].shape)
+        if len(shape) != 4:
+            raise OcrBackendUnavailable(f"CoreML rec input rank must be 4, got {shape}")
+        expected = _COREML_INPUT_SHAPE
+        # The bundled server-rec ONNX advertises symbolic batch and width dims,
+        # but we still feed a fixed [1, 3, 48, 320] tensor for CoreML caching.
+        for pos, actual_dim in enumerate(shape):
+            expected_dim = expected[pos]
+            try:
+                actual_int = int(actual_dim)
+            except (TypeError, ValueError) as exc:
+                if pos in {0, 3}:
+                    continue
+                raise OcrBackendUnavailable(
+                    f"CoreML rec input shape {shape} is incompatible with {list(expected)}"
+                ) from exc
+            if actual_int != expected_dim:
+                raise OcrBackendUnavailable(
+                    f"CoreML rec input shape {shape} is incompatible with {list(expected)}"
+                )
+
+    def recognize(self, crop: np.ndarray) -> list[OcrToken]:
+        if crop.size == 0:
+            return []
+        h, w = crop.shape[:2]
+        input_tensor = _preprocess_rec_crop(crop)
+        try:
+            outputs = self.session.run(None, {self.input_name: input_tensor})
+        except Exception as exc:
+            raise OcrBackendUnavailable(f"CoreML rec run failed: {exc}") from exc
+        if not outputs:
+            raise OcrBackendUnavailable("CoreML rec returned no outputs")
+
+        text, confidence = _decode_ctc_output(outputs[0], self.characters or [])
+        if not text:
+            return []
+        return [OcrToken(text=text, confidence=confidence, bbox=(0, 0, int(w), int(h)))]
+
+
+def _find_coreml_rec_model() -> Path | None:
+    for key in ("POKEMON_RECORDER_OCR_COREML_REC_MODEL", "POKEMON_RECORDER_OCR_REC_MODEL"):
+        value = os.environ.get(key)
+        if value:
+            return Path(value)
+    fallback = Path(".omc/models/ch_PP-OCRv4_rec_server_infer.onnx")
+    return fallback if fallback.exists() else None
+
+
+def _find_coreml_rec_keys() -> Path | None:
+    for key in ("POKEMON_RECORDER_OCR_COREML_REC_KEYS", "POKEMON_RECORDER_OCR_REC_KEYS"):
+        value = os.environ.get(key)
+        if value:
+            return Path(value)
+    fallback = Path(".omc/models/ch_dict.txt")
+    return fallback if fallback.exists() else None
+
+
+def _load_ctc_characters(path: Path) -> list[str]:
+    if not path.exists():
+        raise OcrBackendUnavailable(f"CoreML rec keys not found: {path}")
+    characters = ["blank"]
+    with path.open("r", encoding="utf-8") as handle:
+        characters.extend(line.rstrip("\r\n") for line in handle)
+    characters.append(" ")
+    return characters
+
+
+def _preprocess_rec_crop(crop: np.ndarray) -> np.ndarray:
+    import cv2
+
+    img_c, img_h, img_w = _COREML_INPUT_SHAPE[1:]
+    if crop.ndim != 3 or crop.shape[2] != img_c:
+        raise OcrBackendUnavailable(f"CoreML rec expects an HxWx{img_c} crop")
+    h, w = crop.shape[:2]
+    if h <= 0 or w <= 0:
+        raise OcrBackendUnavailable("CoreML rec received an empty crop")
+
+    ratio = w / float(h)
+    resized_w = min(img_w, max(1, int(np.ceil(img_h * ratio))))
+    resized = cv2.resize(crop, (resized_w, img_h))
+    resized = resized.astype("float32").transpose((2, 0, 1)) / 255.0
+    resized -= 0.5
+    resized /= 0.5
+
+    padded = np.zeros((img_c, img_h, img_w), dtype=np.float32)
+    padded[:, :, :resized_w] = resized
+    return padded[np.newaxis, :]
+
+
+def _decode_ctc_output(preds: np.ndarray, characters: list[str]) -> tuple[str, float]:
+    if preds.ndim != 3:
+        raise OcrBackendUnavailable(f"CoreML rec output rank must be 3, got {preds.shape}")
+    if not characters:
+        raise OcrBackendUnavailable("CoreML rec character dictionary is empty")
+    if preds.shape[0] < 1:
+        return "", 0.0
+
+    pred = preds[0]
+    indexes = pred.argmax(axis=1)
+    probs = pred.max(axis=1)
+    selected_chars: list[str] = []
+    selected_probs: list[float] = []
+    previous = None
+    for idx, prob in zip(indexes, probs, strict=False):
+        idx_int = int(idx)
+        if idx_int == previous:
+            previous = idx_int
+            continue
+        previous = idx_int
+        if idx_int == 0:
+            continue
+        if idx_int >= len(characters):
+            raise OcrBackendUnavailable(
+                f"CoreML rec class index {idx_int} exceeds dictionary size {len(characters)}"
+            )
+        selected_chars.append(characters[idx_int])
+        selected_probs.append(float(prob))
+    if not selected_chars:
+        return "", 0.0
+    return "".join(selected_chars), float(np.mean(selected_probs))
+
+
+def _enabled_coreml_kinds() -> set[OcrCropKind]:
+    raw = os.environ.get(_COREML_KINDS_ENV)
+    if raw is None:
+        return set(_COREML_DEFAULT_KINDS)
+    if raw.strip().lower() in {"", "none", "off", "0"}:
+        return set()
+    if raw.strip().lower() == "all":
+        return set(_COREML_ELIGIBLE_KINDS)
+
+    enabled: set[OcrCropKind] = set()
+    for value in raw.split(","):
+        kind = value.strip()
+        if kind in _COREML_ELIGIBLE_KINDS:
+            enabled.add(kind)  # type: ignore[arg-type]
+        elif kind:
+            log.warning("Ignoring unsupported CoreML OCR crop kind: %s", kind)
+    return enabled
+
+
+def _coreml_strict_enabled() -> bool:
+    return os.environ.get(_COREML_STRICT_ENV, "").strip().lower() in {"1", "true", "yes", "on"}
 
 # ---------------------------------------------------------------------------
 # UI layout — viewport-relative fractional coordinates (x_frac, y_frac, w_frac, h_frac).
@@ -230,6 +514,8 @@ class OcrEngine:
         if _engine_singleton is None:
             instance = super().__new__(cls)
             instance._model = None
+            instance._coreml_backend = None
+            instance._coreml_fallback_reasons = {}
             _engine_singleton = instance
         return _engine_singleton
 
@@ -252,11 +538,41 @@ class OcrEngine:
             self._model = RapidOCR(**kwargs) if kwargs else RapidOCR()
         return self._model
 
-    def recognize(self, crop: np.ndarray) -> list[OcrToken]:
+    def _load_coreml_backend(self) -> CoreMlRecBackend:
+        if self._coreml_backend is None:
+            self._coreml_backend = CoreMlRecBackend()
+        return self._coreml_backend
+
+    def _warn_coreml_fallback(self, reason: str) -> None:
+        count = self._coreml_fallback_reasons.get(reason, 0) + 1
+        self._coreml_fallback_reasons[reason] = count
+        if count == 1:
+            log.warning("CoreML OCR backend unavailable; falling back to CPU RapidOCR: %s", reason)
+
+    def recognize(
+        self,
+        crop: np.ndarray,
+        kind: OcrCropKind = "generic",
+    ) -> list[OcrToken]:
         """Run OCR on *crop* and return a list of :class:`OcrToken`.
 
         WARNING: Not thread-safe. Call only from the main pipeline thread.
         """
+        if (
+            os.environ.get(_COREML_BACKEND_ENV) == _COREML_BACKEND_VALUE
+            and kind in _enabled_coreml_kinds()
+        ):
+            try:
+                return self._load_coreml_backend().recognize(crop)
+            except OcrBackendUnavailable as exc:
+                if _coreml_strict_enabled():
+                    raise
+                self._warn_coreml_fallback(str(exc))
+
+        return self._recognize_cpu(crop)
+
+    def _recognize_cpu(self, crop: np.ndarray) -> list[OcrToken]:
+        """Run the existing RapidOCR CPU path."""
         # Do NOT use pytesseract or paddleocr here.
         model = self._load_model()
         scale_str = os.environ.get("POKEMON_RECORDER_OCR_UPSAMPLE")
@@ -291,13 +607,21 @@ class OcrEngine:
             )
         return tokens
 
-    def recognize_batch(self, crops: list[np.ndarray]) -> list[list[OcrToken]]:
+    def recognize_batch(
+        self,
+        crops: list[np.ndarray],
+        kinds: list[OcrCropKind] | None = None,
+    ) -> list[list[OcrToken]]:
         """Run OCR on each crop in *crops* and return one list per crop.
 
         RapidOCR's batch API is unstable across versions; serial loop preserves
         correctness.  Optimize if profiling shows a bottleneck.
         """
-        return [self.recognize(crop) for crop in crops]
+        if kinds is None:
+            kinds = ["generic"] * len(crops)
+        if len(kinds) != len(crops):
+            raise ValueError("recognize_batch kinds length must match crops length")
+        return [self.recognize(crop, kind=kind) for crop, kind in zip(crops, kinds, strict=True)]
 
 
 # ---------------------------------------------------------------------------
@@ -425,7 +749,10 @@ def _resolve_bbox(
 
     anchor = get_anchor(label)
     if anchor is not None:
-        return anchor
+        x, y, w, h = anchor
+        fh, fw = frame.shape[:2]
+        if x < fw and y < fh and x + w > 0 and y + h > 0:
+            return anchor
 
     # Viewport-fractional fallback
     # Map result_win / result_lose to legacy result_banner key
@@ -492,6 +819,21 @@ def crop_move_panel(frame: np.ndarray) -> np.ndarray:
     x_new = max(0, x - expand_left)
     w_new = w + (x - x_new)
     return _safe_crop(frame, x_new, y, w_new, h)
+
+
+def crop_weather_hud(frame: np.ndarray) -> np.ndarray:
+    """Crop the weather/terrain/mega trigger overlay region (anchor ``weather_hud``).
+
+    Pokemon Champions renders weather and terrain *change events* — including
+    the attribution chip (e.g. ``大嘴鸥的 / 降雨``) and announcement banner
+    (e.g. ``开始下雨了！``) — in this region for ~1–2 seconds when the state
+    changes.  No-op for frames that aren't transitioning.
+
+    Falls back to a viewport-fractional approximation when the anchor is
+    absent (some legacy profiles will not have authored ``weather_hud``).
+    """
+    x, y, w, h = _resolve_bbox("weather_hud", frame)
+    return _safe_crop(frame, x, y, w, h)
 
 
 def crop_combined_hp(
