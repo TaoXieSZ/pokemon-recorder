@@ -31,6 +31,10 @@ desktop.ini
 # Project-specific data (workspace-local, not committed)
 data/raw/
 data/reports/
+data/ocr-crops*/
+
+# Session-handoff scratch docs (not for repo)
+CLAUDE_CODE_HANDOFF.md
 
 # ML model weights
 *.onnx
