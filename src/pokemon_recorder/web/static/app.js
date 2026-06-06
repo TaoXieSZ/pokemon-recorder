@@ -18,14 +18,14 @@ async function loadBattles() {
     const battles = await res.json();
     renderBattleList(battles);
   } catch (err) {
-    battleList.innerHTML = `<li style="color:#e94560">Failed to load battles: ${err.message}</li>`;
+    battleList.innerHTML = `<li class="error">Failed to load battles: ${err.message}</li>`;
   }
 }
 
 function renderBattleList(battles) {
   battleList.innerHTML = '';
   if (battles.length === 0) {
-    battleList.innerHTML = '<li style="opacity:0.5">No battles recorded yet.</li>';
+    battleList.innerHTML = '<li class="muted">No battles recorded yet.</li>';
     return;
   }
   for (const b of battles) {
@@ -56,7 +56,7 @@ async function selectBattle(id, liEl) {
     currentBattle = battle;
     renderBattle(battle);
   } catch (err) {
-    turnsBody.innerHTML = `<tr><td colspan="9" style="color:#e94560">Failed to load battle: ${err.message}</td></tr>`;
+    turnsBody.innerHTML = `<tr><td colspan="9" class="error">Failed to load battle: ${err.message}</td></tr>`;
   }
 }
 
@@ -72,7 +72,7 @@ function renderBattle(battle) {
   // Render turns table
   turnsBody.innerHTML = '';
   if (battle.turns.length === 0) {
-    turnsBody.innerHTML = '<tr><td colspan="9" style="opacity:0.5">No turns detected.</td></tr>';
+    turnsBody.innerHTML = '<tr><td colspan="9" class="muted">No turns detected.</td></tr>';
     return;
   }
   for (const turn of battle.turns) {

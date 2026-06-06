@@ -1,0 +1,22 @@
+{
+  "0": {
+    "opened": true,
+    "width": 1920,
+    "height": 1080,
+    "fps": 5.0,
+    "read_ok": true,
+    "class": "BATTLE_TURN",
+    "score": 0.5478146076202393,
+    "frame": "/Users/txie/OpenSourceProjects/pokemon-recorder/knowledge/reports/live-capture-diagnostics/assets/capture-device0-latest.jpg"
+  },
+  "1": {
+    "opened": true,
+    "width": 1920,
+    "height": 1080,
+    "fps": 30.0,
+    "read_ok": true,
+    "class": "TEAM_PREVIEW",
+    "score": 0.44006067514419556,
+    "frame": "/Users/txie/OpenSourceProjects/pokemon-recorder/knowledge/reports/live-capture-diagnostics/assets/capture-device1-latest.jpg"
+  }
+}

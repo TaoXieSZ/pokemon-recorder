@@ -31,7 +31,9 @@ def run_live(args: argparse.Namespace) -> int:
     from PyQt6.QtCore import Qt, QThread, QTimer
     from PyQt6.QtWidgets import QApplication
 
-    from pokemon_recorder.live.overlay import ReplayOverlay
+    from pokemon_recorder.live.overlay import CapturePreviewWindow, ReplayOverlay
+    from pokemon_recorder.live.session import LiveSessionRecorder
+    from pokemon_recorder.live.state import LiveBattleStateReducer
     from pokemon_recorder.live.stream_ocr import StreamingTurnExtractor
 
     app = QApplication.instance() or QApplication([])
@@ -46,16 +48,25 @@ def run_live(args: argparse.Namespace) -> int:
     # case OCR briefly outpaces the cap and would otherwise starve).  This
     # keeps the cross-thread queue from accumulating 6 MB BGR ndarrays at
     # source-native fps.
-    capture = CaptureThread(source, emit_fps=max(args.target_fps, args.ocr_fps))
+    capture = CaptureThread(
+        source,
+        emit_fps=max(args.target_fps, args.ocr_fps),
+        preview_fps=args.preview_fps if args.preview else 0.0,
+    )
 
     ocr_thread = QThread()
     ocr_thread.setObjectName("StreamingOCR")
     ocr = StreamingTurnExtractor(ocr_fps=args.ocr_fps)
     ocr.bind_source(capture.take_latest)
     ocr.moveToThread(ocr_thread)
+    session_recorder = LiveSessionRecorder(getattr(args, "live_report_dir", "data/reports/live"))
+    state_reducer = LiveBattleStateReducer()
 
-    overlay = ReplayOverlay(default_size=overlay_pos)
-    overlay.connect_streamer(ocr)
+    overlay = (
+        CapturePreviewWindow(default_size=overlay_pos)
+        if args.preview
+        else ReplayOverlay(default_size=overlay_pos)
+    )
     overlay.show()
 
     counter = {"frames": 0, "turns": 0, "t0": time.monotonic()}
@@ -71,6 +82,36 @@ def run_live(args: argparse.Namespace) -> int:
 
     def _on_turn(_payload: dict) -> None:
         counter["turns"] += 1
+        session_recorder.add_turn(_payload)
+
+    def _on_raw_text(payload: dict) -> None:
+        session_recorder.add_raw_text(payload)
+
+    def _on_semantic_event(payload: dict) -> None:
+        session_recorder.add_semantic_event(payload)
+        link = state_reducer.add_semantic_event(payload)
+        if link is not None:
+            session_recorder.add_damage_link(link.as_payload())
+
+    def _on_battle_started(frame_index: int, ts: float) -> None:
+        saved = session_recorder.start_battle(frame_index, ts)
+        state_reducer.reset()
+        if saved is not None:
+            log.info("saved previous live battle transcript: %s", saved)
+
+    def _on_battle_ended(frame_index: int, ts: float) -> None:
+        saved = session_recorder.end_battle(frame_index, ts)
+        state_reducer.reset()
+        if saved is not None:
+            log.info("saved live battle transcript: %s", saved)
+
+    def _on_hp_batch(payload: dict) -> None:
+        observations = [dict(item) for item in payload.get("observations", []) or []]
+        for observation in observations:
+            session_recorder.add_hp_observation(observation)
+        snapshot = state_reducer.add_hp_observations(observations)
+        session_recorder.add_state_snapshot(snapshot.as_payload())
+        overlay.on_state_snapshot(snapshot.as_payload())
 
     def _on_capture_started(desc: str) -> None:
         log.info("capture started: %s", desc)
@@ -83,9 +124,17 @@ def run_live(args: argparse.Namespace) -> int:
 
     capture.captureStarted.connect(_on_capture_started)
     capture.captureFailed.connect(_on_capture_failed)
+    if args.preview:
+        capture.previewFrameReady.connect(overlay.update_preview_frame)
     capture.frameReady.connect(_on_frame)
     capture.frameReady.connect(ocr.process_frame, Qt.ConnectionType.QueuedConnection)
     ocr.turnReady.connect(_on_turn)
+    ocr.rawTextReady.connect(_on_raw_text)
+    ocr.semanticEventReady.connect(_on_semantic_event)
+    ocr.hpObservationBatchReady.connect(_on_hp_batch)
+    ocr.battleStarted.connect(_on_battle_started)
+    ocr.battleEnded.connect(_on_battle_ended)
+    overlay.connect_streamer(ocr)
     capture.finished.connect(ocr_thread.quit)
     capture.finished.connect(app.quit)
 
@@ -100,13 +149,15 @@ def run_live(args: argparse.Namespace) -> int:
     ocr_thread.start()
     capture.start()
     rc = app.exec()
-
     if capture.isRunning():
         capture.stop()
         capture.wait(2000)
     if ocr_thread.isRunning():
         ocr_thread.quit()
         ocr_thread.wait(2000)
+    saved = session_recorder.save_current(clear=True)
+    if saved is not None:
+        log.info("saved live battle transcript on shutdown: %s", saved)
 
     log.info(
         "Live overlay exited with code %d (frames=%d, turns=%d).",

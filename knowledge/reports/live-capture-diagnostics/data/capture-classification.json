@@ -1,0 +1,14 @@
+{
+  "default": {
+    "class": "OTHER",
+    "score": 0.3148815333843231
+  },
+  "livestream": {
+    "class": "BATTLE_TURN",
+    "score": 0.4736199975013733
+  },
+  "live-1080p": {
+    "class": "OTHER",
+    "score": 0.0
+  }
+}

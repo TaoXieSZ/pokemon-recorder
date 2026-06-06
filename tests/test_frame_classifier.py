@@ -44,6 +44,88 @@ def test_classify_with_matching_anchor(monkeypatch: pytest.MonkeyPatch) -> None:
     assert conf >= 0.6, f"Expected confidence >= 0.6, got {conf}"
 
 
+def test_classify_move_panel_edge_as_action_select(monkeypatch: pytest.MonkeyPatch) -> None:
+    """A move panel edge alone is battle continuity, not a turn OCR trigger."""
+    import cv2
+    import pokemon_recorder.pipeline.frame_classifier as fc
+
+    template = np.zeros((20, 50), dtype=np.uint8)
+    cv2.rectangle(template, (5, 5), (45, 15), 255, -1)
+
+    frame = np.zeros((1080, 1920, 3), dtype=np.uint8)
+    frame[800:820, 1500:1550, :] = 255
+
+    monkeypatch.setattr(fc, "_load_anchors", lambda: {"move_panel_edge": template})
+    if hasattr(fc._load_anchors, "cache_clear"):
+        fc._load_anchors.cache_clear()
+
+    cls, conf = fc.classify(frame)
+    assert cls == "ACTION_SELECT"
+    assert conf >= 0.6
+
+
+def test_classify_command_menu_as_action_select(monkeypatch: pytest.MonkeyPatch) -> None:
+    """The bright lower-right command UI should block turn OCR even when HP bars match."""
+    import cv2
+    import pokemon_recorder.pipeline.frame_classifier as fc
+
+    template = np.zeros((20, 50), dtype=np.uint8)
+    cv2.rectangle(template, (5, 5), (45, 15), 255, -1)
+
+    frame = np.zeros((1080, 1920, 3), dtype=np.uint8)
+    frame[900:920, 100:150, :] = 255
+    frame[650:850, 1500:1800, :] = (0, 255, 180)
+
+    monkeypatch.setattr(fc, "_load_anchors", lambda: {"hp_bar_player1": template})
+    if hasattr(fc._load_anchors, "cache_clear"):
+        fc._load_anchors.cache_clear()
+
+    cls, conf = fc.classify(frame)
+    assert cls == "ACTION_SELECT"
+    assert conf >= fc._CONFIDENCE_THRESHOLD
+
+
+def test_classify_hp_bars_alone_do_not_start_turn_ocr(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Persistent HP bars alone are battle context, not a turn announcement."""
+    import cv2
+    import pokemon_recorder.pipeline.frame_classifier as fc
+
+    template = np.zeros((20, 50), dtype=np.uint8)
+    cv2.rectangle(template, (5, 5), (45, 15), 255, -1)
+
+    frame = np.zeros((1080, 1920, 3), dtype=np.uint8)
+    frame[900:920, 100:150, :] = 255
+
+    monkeypatch.setattr(fc, "_load_anchors", lambda: {"hp_bar_player1": template})
+    if hasattr(fc._load_anchors, "cache_clear"):
+        fc._load_anchors.cache_clear()
+
+    cls, conf = fc.classify(frame)
+    assert cls == "OTHER"
+    assert conf < fc._CONFIDENCE_THRESHOLD
+
+
+def test_classify_turn_banner_overrides_command_menu_color(monkeypatch: pytest.MonkeyPatch) -> None:
+    """A real announcement banner still enters OCR even if action colors remain visible."""
+    import cv2
+    import pokemon_recorder.pipeline.frame_classifier as fc
+
+    template = np.zeros((20, 50), dtype=np.uint8)
+    cv2.rectangle(template, (5, 5), (45, 15), 255, -1)
+
+    frame = np.zeros((1080, 1920, 3), dtype=np.uint8)
+    frame[700:720, 500:550, :] = 255
+    frame[650:850, 1500:1800, :] = (0, 255, 180)
+
+    monkeypatch.setattr(fc, "_load_anchors", lambda: {"turn_banner": template})
+    if hasattr(fc._load_anchors, "cache_clear"):
+        fc._load_anchors.cache_clear()
+
+    cls, conf = fc.classify(frame)
+    assert cls == "BATTLE_TURN"
+    assert conf >= 0.6
+
+
 def test_classify_result_win_anchor(monkeypatch: pytest.MonkeyPatch) -> None:
     """result_win anchor should map to BATTLE_RESULT."""
     import cv2

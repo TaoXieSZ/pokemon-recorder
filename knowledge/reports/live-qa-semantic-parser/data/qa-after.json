@@ -1,0 +1,1379 @@
+{
+  "video": "/Users/txie/Downloads/宝可梦冠军排位/【宝可梦冠军】2310分轻松8连胜达成! 最强配置的雨天螳螂长耳兔  #双打对战01.mp4",
+  "start_frame": 4470,
+  "end_frame": 10770,
+  "duration_seconds": 210,
+  "fps": 30.00000238496537,
+  "sample_step_frames": 15,
+  "processed_samples": 421,
+  "battle_started": [
+    {
+      "frame_index": 5370,
+      "timestamp": 178.99998576970776
+    }
+  ],
+  "battle_ended": [],
+  "status_counts": {
+    "Battle in progress": 1,
+    "Choosing action": 75
+  },
+  "turn_count": 16,
+  "raw_count": 53,
+  "semantic_count": 28,
+  "semantic_kind_counts": {
+    "mega": 1,
+    "move_used": 10,
+    "effect": 12,
+    "stat_change": 4,
+    "flinch": 1
+  },
+  "hp_batch_count": 4,
+  "top_raw_texts": [
+    [
+      "铝钢桥龙的",
+      4
+    ],
+    [
+      "铝钢桥龙使出了",
+      3
+    ],
+    [
+      "电光束！",
+      3
+    ],
+    [
+      "铝钢桥龙",
+      3
+    ],
+    [
+      "吸收了电力！",
+      3
+    ],
+    [
+      "特攻提高了！",
+      3
+    ],
+    [
+      "对手的狠辣椒使出了",
+      3
+    ],
+    [
+      "对手的袋兽使出了",
+      2
+    ],
+    [
+      "愤怒门牙！",
+      2
+    ],
+    [
+      "来悲粗茶",
+      2
+    ],
+    [
+      "对手的狠辣椒超级进化成了",
+      1
+    ],
+    [
+      "超级狠辣椒！",
+      1
+    ],
+    [
+      "击掌奇袭！",
+      1
+    ],
+    [
+      "大嘴鸥",
+      1
+    ],
+    [
+      "畏缩了，无法使出招式！",
+      1
+    ],
+    [
+      "防御提高了!",
+      1
+    ],
+    [
+      "大嘴鸥,",
+      1
+    ],
+    [
+      "回来！",
+      1
+    ],
+    [
+      "电电电",
+      1
+    ],
+    [
+      "上吧！来悲粗茶！",
+      1
+    ],
+    [
+      "铝钢桥龙喝光了",
+      1
+    ],
+    [
+      "来悲粗茶泡的茶！",
+      1
+    ],
+    [
+      "珍藏！",
+      1
+    ],
+    [
+      "对手的袋兽倒下了！",
+      1
+    ],
+    [
+      "没有击中铝钢桥龙！",
+      1
+    ],
+    [
+      "来悲粗茶使出了",
+      1
+    ],
+    [
+      "守住!",
+      1
+    ],
+    [
+      "守住！",
+      1
+    ],
+    [
+      "摆出了防守的架势！",
+      1
+    ],
+    [
+      "愤怒粉！",
+      1
+    ],
+    [
+      "对手的狠辣椒",
+      1
+    ],
+    [
+      "变得万众瞩目了！",
+      1
+    ],
+    [
+      "对手的幽尾玄鱼使出了",
+      1
+    ],
+    [
+      "扫墓！",
+      1
+    ],
+    [
+      "在攻击中守护住了自己！",
+      1
+    ]
+  ],
+  "raw_lines": [
+    {
+      "frame_index": 5370,
+      "timestamp": 178.99998576970776,
+      "text": "对手的狠辣椒超级进化成了"
+    },
+    {
+      "frame_index": 5370,
+      "timestamp": 178.99998576970776,
+      "text": "超级狠辣椒！"
+    },
+    {
+      "frame_index": 5430,
+      "timestamp": 180.99998561071007,
+      "text": "对手的袋兽使出了"
+    },
+    {
+      "frame_index": 5430,
+      "timestamp": 180.99998561071007,
+      "text": "击掌奇袭！"
+    },
+    {
+      "frame_index": 5580,
+      "timestamp": 185.9999852132159,
+      "text": "铝钢桥龙使出了"
+    },
+    {
+      "frame_index": 5580,
+      "timestamp": 185.9999852132159,
+      "text": "电光束！"
+    },
+    {
+      "frame_index": 5760,
+      "timestamp": 191.99998473622284,
+      "text": "铝钢桥龙"
+    },
+    {
+      "frame_index": 5760,
+      "timestamp": 191.99998473622284,
+      "text": "吸收了电力！"
+    },
+    {
+      "frame_index": 5820,
+      "timestamp": 193.99998457722518,
+      "text": "铝钢桥龙的"
+    },
+    {
+      "frame_index": 5820,
+      "timestamp": 193.99998457722518,
+      "text": "特攻提高了！"
+    },
+    {
+      "frame_index": 6090,
+      "timestamp": 202.99998386173561,
+      "text": "大嘴鸥"
+    },
+    {
+      "frame_index": 6090,
+      "timestamp": 202.99998386173561,
+      "text": "畏缩了，无法使出招式！"
+    },
+    {
+      "frame_index": 6150,
+      "timestamp": 204.99998370273792,
+      "text": "对手的狠辣椒使出了"
+    },
+    {
+      "frame_index": 6150,
+      "timestamp": 204.99998370273792,
+      "text": "愤怒门牙！"
+    },
+    {
+      "frame_index": 6270,
+      "timestamp": 208.99998338474256,
+      "text": "铝钢桥龙的"
+    },
+    {
+      "frame_index": 6270,
+      "timestamp": 208.99998338474256,
+      "text": "防御提高了!"
+    },
+    {
+      "frame_index": 7740,
+      "timestamp": 257.99997948929945,
+      "text": "大嘴鸥,"
+    },
+    {
+      "frame_index": 7740,
+      "timestamp": 257.99997948929945,
+      "text": "回来！"
+    },
+    {
+      "frame_index": 7800,
+      "timestamp": 259.99997933030176,
+      "text": "电电电"
+    },
+    {
+      "frame_index": 7860,
+      "timestamp": 261.99997917130406,
+      "text": "上吧！来悲粗茶！"
+    },
+    {
+      "frame_index": 8010,
+      "timestamp": 266.9999787738099,
+      "text": "铝钢桥龙喝光了"
+    },
+    {
+      "frame_index": 8010,
+      "timestamp": 266.9999787738099,
+      "text": "来悲粗茶泡的茶！"
+    },
+    {
+      "frame_index": 8070,
+      "timestamp": 268.9999786148122,
+      "text": "对手的袋兽使出了"
+    },
+    {
+      "frame_index": 8070,
+      "timestamp": 268.9999786148122,
+      "text": "珍藏！"
+    },
+    {
+      "frame_index": 8250,
+      "timestamp": 274.9999781378192,
+      "text": "铝钢桥龙使出了"
+    },
+    {
+      "frame_index": 8250,
+      "timestamp": 274.9999781378192,
+      "text": "电光束！"
+    },
+    {
+      "frame_index": 8460,
+      "timestamp": 281.9999775813273,
+      "text": "铝钢桥龙"
+    },
+    {
+      "frame_index": 8460,
+      "timestamp": 281.9999775813273,
+      "text": "吸收了电力！"
+    },
+    {
+      "frame_index": 8520,
+      "timestamp": 283.9999774223296,
+      "text": "铝钢桥龙的"
+    },
+    {
+      "frame_index": 8520,
+      "timestamp": 283.9999774223296,
+      "text": "特攻提高了！"
+    },
+    {
+      "frame_index": 8730,
+      "timestamp": 290.99997686583777,
+      "text": "对手的袋兽倒下了！"
+    },
+    {
+      "frame_index": 8880,
+      "timestamp": 295.99997646834356,
+      "text": "对手的狠辣椒使出了"
+    },
+    {
+      "frame_index": 8880,
+      "timestamp": 295.99997646834356,
+      "text": "愤怒门牙！"
+    },
+    {
+      "frame_index": 8940,
+      "timestamp": 297.99997630934587,
+      "text": "没有击中铝钢桥龙！"
+    },
+    {
+      "frame_index": 9900,
+      "timestamp": 329.999973765383,
+      "text": "来悲粗茶使出了"
+    },
+    {
+      "frame_index": 9900,
+      "timestamp": 329.999973765383,
+      "text": "守住!"
+    },
+    {
+      "frame_index": 9930,
+      "timestamp": 330.9999736858842,
+      "text": "守住！"
+    },
+    {
+      "frame_index": 9990,
+      "timestamp": 332.9999735268865,
+      "text": "来悲粗茶"
+    },
+    {
+      "frame_index": 9990,
+      "timestamp": 332.9999735268865,
+      "text": "摆出了防守的架势！"
+    },
+    {
+      "frame_index": 10080,
+      "timestamp": 335.99997328839,
+      "text": "对手的狠辣椒使出了"
+    },
+    {
+      "frame_index": 10080,
+      "timestamp": 335.99997328839,
+      "text": "愤怒粉！"
+    },
+    {
+      "frame_index": 10200,
+      "timestamp": 339.9999729703946,
+      "text": "对手的狠辣椒"
+    },
+    {
+      "frame_index": 10200,
+      "timestamp": 339.9999729703946,
+      "text": "变得万众瞩目了！"
+    },
+    {
+      "frame_index": 10260,
+      "timestamp": 341.99997281139696,
+      "text": "对手的幽尾玄鱼使出了"
+    },
+    {
+      "frame_index": 10260,
+      "timestamp": 341.99997281139696,
+      "text": "扫墓！"
+    },
+    {
+      "frame_index": 10350,
+      "timestamp": 344.99997257290045,
+      "text": "来悲粗茶"
+    },
+    {
+      "frame_index": 10350,
+      "timestamp": 344.99997257290045,
+      "text": "在攻击中守护住了自己！"
+    },
+    {
+      "frame_index": 10410,
+      "timestamp": 346.99997241390275,
+      "text": "铝钢桥龙使出了"
+    },
+    {
+      "frame_index": 10410,
+      "timestamp": 346.99997241390275,
+      "text": "电光束！"
+    },
+    {
+      "frame_index": 10590,
+      "timestamp": 352.99997193690973,
+      "text": "铝钢桥龙"
+    },
+    {
+      "frame_index": 10590,
+      "timestamp": 352.99997193690973,
+      "text": "吸收了电力！"
+    },
+    {
+      "frame_index": 10680,
+      "timestamp": 355.9999716984132,
+      "text": "铝钢桥龙的"
+    },
+    {
+      "frame_index": 10680,
+      "timestamp": 355.9999716984132,
+      "text": "特攻提高了！"
+    }
+  ],
+  "semantic_events": [
+    {
+      "kind": "mega",
+      "frame_index": 5370,
+      "timestamp": 178.99998576970776,
+      "raw_text": [
+        "对手的狠辣椒超级进化成了",
+        "超级狠辣椒"
+      ],
+      "actor": null,
+      "move": null,
+      "target": null,
+      "damage": null,
+      "effect": "对手的狠辣椒超级进化成了",
+      "uncertain": false,
+      "confidence": 1.0
+    },
+    {
+      "kind": "move_used",
+      "frame_index": 5430,
+      "timestamp": 180.99998561071007,
+      "raw_text": [
+        "对手的袋兽使出了",
+        "击掌奇袭"
+      ],
+      "actor": "袋兽",
+      "move": "击掌奇袭",
+      "target": null,
+      "damage": null,
+      "effect": null,
+      "uncertain": false,
+      "confidence": 1.0
+    },
+    {
+      "kind": "move_used",
+      "frame_index": 5580,
+      "timestamp": 185.9999852132159,
+      "raw_text": [
+        "铝钢桥龙使出了",
+        "电光束"
+      ],
+      "actor": "铝钢桥龙",
+      "move": "电光束",
+      "target": null,
+      "damage": null,
+      "effect": null,
+      "uncertain": false,
+      "confidence": 1.0
+    },
+    {
+      "kind": "effect",
+      "frame_index": 5760,
+      "timestamp": 191.99998473622284,
+      "raw_text": [
+        "铝钢桥龙",
+        "吸收了电力"
+      ],
+      "actor": "铝钢桥龙",
+      "move": null,
+      "target": null,
+      "damage": null,
+      "effect": "吸收了电力",
+      "uncertain": false,
+      "confidence": 1.0
+    },
+    {
+      "kind": "stat_change",
+      "frame_index": 5820,
+      "timestamp": 193.99998457722518,
+      "raw_text": [
+        "铝钢桥龙的",
+        "特攻提高了"
+      ],
+      "actor": "铝钢桥龙",
+      "move": null,
+      "target": null,
+      "damage": null,
+      "effect": "特攻提高了",
+      "uncertain": false,
+      "confidence": 1.0
+    },
+    {
+      "kind": "flinch",
+      "frame_index": 6090,
+      "timestamp": 202.99998386173561,
+      "raw_text": [
+        "大嘴鸥",
+        "畏缩了，无法使出招式"
+      ],
+      "actor": "大嘴鸥",
+      "move": null,
+      "target": null,
+      "damage": null,
+      "effect": "畏缩了，无法使出招式",
+      "uncertain": false,
+      "confidence": 1.0
+    },
+    {
+      "kind": "move_used",
+      "frame_index": 6150,
+      "timestamp": 204.99998370273792,
+      "raw_text": [
+        "对手的狠辣椒使出了",
+        "愤怒门牙"
+      ],
+      "actor": "狠辣椒",
+      "move": "愤怒门牙",
+      "target": null,
+      "damage": null,
+      "effect": null,
+      "uncertain": false,
+      "confidence": 1.0
+    },
+    {
+      "kind": "stat_change",
+      "frame_index": 6270,
+      "timestamp": 208.99998338474256,
+      "raw_text": [
+        "铝钢桥龙的",
+        "防御提高了"
+      ],
+      "actor": "铝钢桥龙",
+      "move": null,
+      "target": null,
+      "damage": null,
+      "effect": "防御提高了",
+      "uncertain": false,
+      "confidence": 1.0
+    },
+    {
+      "kind": "effect",
+      "frame_index": 7740,
+      "timestamp": 257.99997948929945,
+      "raw_text": [
+        "大嘴鸥",
+        "回来"
+      ],
+      "actor": "大嘴鸥",
+      "move": null,
+      "target": null,
+      "damage": null,
+      "effect": "回来",
+      "uncertain": false,
+      "confidence": 1.0
+    },
+    {
+      "kind": "effect",
+      "frame_index": 7860,
+      "timestamp": 261.99997917130406,
+      "raw_text": [
+        "上吧！来悲粗茶"
+      ],
+      "actor": "来悲粗茶",
+      "move": null,
+      "target": null,
+      "damage": null,
+      "effect": "上吧！来悲粗茶",
+      "uncertain": false,
+      "confidence": 1.0
+    },
+    {
+      "kind": "effect",
+      "frame_index": 8010,
+      "timestamp": 266.9999787738099,
+      "raw_text": [
+        "铝钢桥龙喝光了",
+        "来悲粗茶泡的茶"
+      ],
+      "actor": "铝钢桥龙",
+      "move": null,
+      "target": null,
+      "damage": null,
+      "effect": "铝钢桥龙喝光了",
+      "uncertain": false,
+      "confidence": 1.0
+    },
+    {
+      "kind": "effect",
+      "frame_index": 8010,
+      "timestamp": 266.9999787738099,
+      "raw_text": [
+        "铝钢桥龙喝光了",
+        "来悲粗茶泡的茶"
+      ],
+      "actor": "铝钢桥龙",
+      "move": null,
+      "target": null,
+      "damage": null,
+      "effect": "来悲粗茶泡的茶",
+      "uncertain": false,
+      "confidence": 1.0
+    },
+    {
+      "kind": "move_used",
+      "frame_index": 8070,
+      "timestamp": 268.9999786148122,
+      "raw_text": [
+        "对手的袋兽使出了",
+        "珍藏"
+      ],
+      "actor": "袋兽",
+      "move": "珍藏",
+      "target": null,
+      "damage": null,
+      "effect": null,
+      "uncertain": false,
+      "confidence": 1.0
+    },
+    {
+      "kind": "move_used",
+      "frame_index": 8250,
+      "timestamp": 274.9999781378192,
+      "raw_text": [
+        "铝钢桥龙使出了",
+        "电光束"
+      ],
+      "actor": "铝钢桥龙",
+      "move": "电光束",
+      "target": null,
+      "damage": null,
+      "effect": null,
+      "uncertain": false,
+      "confidence": 1.0
+    },
+    {
+      "kind": "effect",
+      "frame_index": 8460,
+      "timestamp": 281.9999775813273,
+      "raw_text": [
+        "铝钢桥龙",
+        "吸收了电力"
+      ],
+      "actor": "铝钢桥龙",
+      "move": null,
+      "target": null,
+      "damage": null,
+      "effect": "吸收了电力",
+      "uncertain": false,
+      "confidence": 1.0
+    },
+    {
+      "kind": "stat_change",
+      "frame_index": 8520,
+      "timestamp": 283.9999774223296,
+      "raw_text": [
+        "铝钢桥龙的",
+        "特攻提高了"
+      ],
+      "actor": "铝钢桥龙",
+      "move": null,
+      "target": null,
+      "damage": null,
+      "effect": "特攻提高了",
+      "uncertain": false,
+      "confidence": 1.0
+    },
+    {
+      "kind": "effect",
+      "frame_index": 8730,
+      "timestamp": 290.99997686583777,
+      "raw_text": [
+        "对手的袋兽倒下了"
+      ],
+      "actor": "袋兽",
+      "move": null,
+      "target": null,
+      "damage": null,
+      "effect": "对手的袋兽倒下了",
+      "uncertain": false,
+      "confidence": 1.0
+    },
+    {
+      "kind": "move_used",
+      "frame_index": 8880,
+      "timestamp": 295.99997646834356,
+      "raw_text": [
+        "对手的狠辣椒使出了",
+        "愤怒门牙"
+      ],
+      "actor": "狠辣椒",
+      "move": "愤怒门牙",
+      "target": null,
+      "damage": null,
+      "effect": null,
+      "uncertain": false,
+      "confidence": 1.0
+    },
+    {
+      "kind": "effect",
+      "frame_index": 8940,
+      "timestamp": 297.99997630934587,
+      "raw_text": [
+        "没有击中铝钢桥龙"
+      ],
+      "actor": null,
+      "move": null,
+      "target": "铝钢桥龙",
+      "damage": null,
+      "effect": "没有击中铝钢桥龙",
+      "uncertain": true,
+      "confidence": 1.0
+    },
+    {
+      "kind": "move_used",
+      "frame_index": 9900,
+      "timestamp": 329.999973765383,
+      "raw_text": [
+        "来悲粗茶使出了",
+        "守住"
+      ],
+      "actor": "来悲粗茶",
+      "move": "守住",
+      "target": null,
+      "damage": null,
+      "effect": null,
+      "uncertain": false,
+      "confidence": 1.0
+    },
+    {
+      "kind": "effect",
+      "frame_index": 9990,
+      "timestamp": 332.9999735268865,
+      "raw_text": [
+        "来悲粗茶",
+        "摆出了防守的架势"
+      ],
+      "actor": "来悲粗茶",
+      "move": null,
+      "target": null,
+      "damage": null,
+      "effect": "摆出了防守的架势",
+      "uncertain": false,
+      "confidence": 1.0
+    },
+    {
+      "kind": "move_used",
+      "frame_index": 10080,
+      "timestamp": 335.99997328839,
+      "raw_text": [
+        "对手的狠辣椒使出了",
+        "愤怒粉"
+      ],
+      "actor": "狠辣椒",
+      "move": "愤怒粉",
+      "target": null,
+      "damage": null,
+      "effect": null,
+      "uncertain": false,
+      "confidence": 1.0
+    },
+    {
+      "kind": "effect",
+      "frame_index": 10200,
+      "timestamp": 339.9999729703946,
+      "raw_text": [
+        "对手的狠辣椒",
+        "变得万众瞩目了"
+      ],
+      "actor": "狠辣椒",
+      "move": null,
+      "target": null,
+      "damage": null,
+      "effect": "变得万众瞩目了",
+      "uncertain": false,
+      "confidence": 1.0
+    },
+    {
+      "kind": "move_used",
+      "frame_index": 10260,
+      "timestamp": 341.99997281139696,
+      "raw_text": [
+        "对手的幽尾玄鱼使出了",
+        "扫墓"
+      ],
+      "actor": "幽尾玄鱼",
+      "move": "扫墓",
+      "target": null,
+      "damage": null,
+      "effect": null,
+      "uncertain": false,
+      "confidence": 1.0
+    },
+    {
+      "kind": "effect",
+      "frame_index": 10350,
+      "timestamp": 344.99997257290045,
+      "raw_text": [
+        "来悲粗茶",
+        "在攻击中守护住了自己"
+      ],
+      "actor": "来悲粗茶",
+      "move": null,
+      "target": null,
+      "damage": null,
+      "effect": "在攻击中守护住了自己",
+      "uncertain": false,
+      "confidence": 1.0
+    },
+    {
+      "kind": "move_used",
+      "frame_index": 10410,
+      "timestamp": 346.99997241390275,
+      "raw_text": [
+        "铝钢桥龙使出了",
+        "电光束"
+      ],
+      "actor": "铝钢桥龙",
+      "move": "电光束",
+      "target": null,
+      "damage": null,
+      "effect": null,
+      "uncertain": false,
+      "confidence": 1.0
+    },
+    {
+      "kind": "effect",
+      "frame_index": 10590,
+      "timestamp": 352.99997193690973,
+      "raw_text": [
+        "铝钢桥龙",
+        "吸收了电力"
+      ],
+      "actor": "铝钢桥龙",
+      "move": null,
+      "target": null,
+      "damage": null,
+      "effect": "吸收了电力",
+      "uncertain": false,
+      "confidence": 1.0
+    },
+    {
+      "kind": "stat_change",
+      "frame_index": 10680,
+      "timestamp": 355.9999716984132,
+      "raw_text": [
+        "铝钢桥龙的",
+        "特攻提高了"
+      ],
+      "actor": "铝钢桥龙",
+      "move": null,
+      "target": null,
+      "damage": null,
+      "effect": "特攻提高了",
+      "uncertain": false,
+      "confidence": 1.0
+    }
+  ],
+  "unparsed_lines": [
+    {
+      "frame_index": 5370,
+      "timestamp": 178.99998576970776,
+      "text": "超级狠辣椒！"
+    },
+    {
+      "frame_index": 5430,
+      "timestamp": 180.99998561071007,
+      "text": "击掌奇袭！"
+    },
+    {
+      "frame_index": 5580,
+      "timestamp": 185.9999852132159,
+      "text": "电光束！"
+    },
+    {
+      "frame_index": 5760,
+      "timestamp": 191.99998473622284,
+      "text": "吸收了电力！"
+    },
+    {
+      "frame_index": 5820,
+      "timestamp": 193.99998457722518,
+      "text": "特攻提高了！"
+    },
+    {
+      "frame_index": 6090,
+      "timestamp": 202.99998386173561,
+      "text": "畏缩了，无法使出招式！"
+    },
+    {
+      "frame_index": 6150,
+      "timestamp": 204.99998370273792,
+      "text": "愤怒门牙！"
+    },
+    {
+      "frame_index": 6270,
+      "timestamp": 208.99998338474256,
+      "text": "防御提高了!"
+    },
+    {
+      "frame_index": 7740,
+      "timestamp": 257.99997948929945,
+      "text": "大嘴鸥,"
+    },
+    {
+      "frame_index": 7740,
+      "timestamp": 257.99997948929945,
+      "text": "回来！"
+    },
+    {
+      "frame_index": 7800,
+      "timestamp": 259.99997933030176,
+      "text": "电电电"
+    },
+    {
+      "frame_index": 7860,
+      "timestamp": 261.99997917130406,
+      "text": "上吧！来悲粗茶！"
+    },
+    {
+      "frame_index": 8010,
+      "timestamp": 266.9999787738099,
+      "text": "来悲粗茶泡的茶！"
+    },
+    {
+      "frame_index": 8070,
+      "timestamp": 268.9999786148122,
+      "text": "珍藏！"
+    },
+    {
+      "frame_index": 8250,
+      "timestamp": 274.9999781378192,
+      "text": "电光束！"
+    },
+    {
+      "frame_index": 8460,
+      "timestamp": 281.9999775813273,
+      "text": "吸收了电力！"
+    },
+    {
+      "frame_index": 8520,
+      "timestamp": 283.9999774223296,
+      "text": "特攻提高了！"
+    },
+    {
+      "frame_index": 8730,
+      "timestamp": 290.99997686583777,
+      "text": "对手的袋兽倒下了！"
+    },
+    {
+      "frame_index": 8880,
+      "timestamp": 295.99997646834356,
+      "text": "愤怒门牙！"
+    },
+    {
+      "frame_index": 8940,
+      "timestamp": 297.99997630934587,
+      "text": "没有击中铝钢桥龙！"
+    },
+    {
+      "frame_index": 9900,
+      "timestamp": 329.999973765383,
+      "text": "守住!"
+    },
+    {
+      "frame_index": 9930,
+      "timestamp": 330.9999736858842,
+      "text": "守住！"
+    },
+    {
+      "frame_index": 9990,
+      "timestamp": 332.9999735268865,
+      "text": "摆出了防守的架势！"
+    },
+    {
+      "frame_index": 10080,
+      "timestamp": 335.99997328839,
+      "text": "愤怒粉！"
+    },
+    {
+      "frame_index": 10200,
+      "timestamp": 339.9999729703946,
+      "text": "变得万众瞩目了！"
+    },
+    {
+      "frame_index": 10260,
+      "timestamp": 341.99997281139696,
+      "text": "扫墓！"
+    },
+    {
+      "frame_index": 10350,
+      "timestamp": 344.99997257290045,
+      "text": "在攻击中守护住了自己！"
+    },
+    {
+      "frame_index": 10410,
+      "timestamp": 346.99997241390275,
+      "text": "电光束！"
+    },
+    {
+      "frame_index": 10590,
+      "timestamp": 352.99997193690973,
+      "text": "吸收了电力！"
+    },
+    {
+      "frame_index": 10680,
+      "timestamp": 355.9999716984132,
+      "text": "特攻提高了！"
+    }
+  ],
+  "turns": [
+    {
+      "index": 0,
+      "game_turn": 1,
+      "actor_pokemon": "狠辣椒",
+      "move": "击掌奇袭",
+      "target_pokemon": null,
+      "damage": null,
+      "crit_flag": false,
+      "miss_flag": false,
+      "faint_event": null,
+      "narrative_events": [],
+      "weather_events": [],
+      "terrain_events": [],
+      "mega_events": [
+        "对手的狠辣椒超级进化成了"
+      ],
+      "frame_range": [
+        5370,
+        5460
+      ],
+      "confidence": 0.6866619270915786,
+      "uncertain": true
+    },
+    {
+      "index": 1,
+      "game_turn": 1,
+      "actor_pokemon": null,
+      "move": "电光",
+      "target_pokemon": null,
+      "damage": null,
+      "crit_flag": false,
+      "miss_flag": false,
+      "faint_event": null,
+      "narrative_events": [],
+      "weather_events": [],
+      "terrain_events": [],
+      "mega_events": [],
+      "frame_range": [
+        5580,
+        5580
+      ],
+      "confidence": 0.6787026576697827,
+      "uncertain": true
+    },
+    {
+      "index": 2,
+      "game_turn": 1,
+      "actor_pokemon": null,
+      "move": "愤怒",
+      "target_pokemon": null,
+      "damage": null,
+      "crit_flag": false,
+      "miss_flag": false,
+      "faint_event": null,
+      "narrative_events": [],
+      "weather_events": [],
+      "terrain_events": [],
+      "mega_events": [],
+      "frame_range": [
+        6150,
+        6150
+      ],
+      "confidence": 0.6774953562683529,
+      "uncertain": true
+    },
+    {
+      "index": 3,
+      "game_turn": 1,
+      "actor_pokemon": null,
+      "move": "愤怒",
+      "target_pokemon": null,
+      "damage": null,
+      "crit_flag": false,
+      "miss_flag": false,
+      "faint_event": null,
+      "narrative_events": [],
+      "weather_events": [],
+      "terrain_events": [],
+      "mega_events": [],
+      "frame_range": [
+        6180,
+        6180
+      ],
+      "confidence": 0.6855954605340957,
+      "uncertain": true
+    },
+    {
+      "index": 4,
+      "game_turn": 1,
+      "actor_pokemon": null,
+      "move": "珍藏",
+      "target_pokemon": null,
+      "damage": null,
+      "crit_flag": false,
+      "miss_flag": false,
+      "faint_event": null,
+      "narrative_events": [],
+      "weather_events": [],
+      "terrain_events": [],
+      "mega_events": [],
+      "frame_range": [
+        8070,
+        8070
+      ],
+      "confidence": 0.665040070315202,
+      "uncertain": true
+    },
+    {
+      "index": 5,
+      "game_turn": 1,
+      "actor_pokemon": null,
+      "move": "珍藏",
+      "target_pokemon": null,
+      "damage": null,
+      "crit_flag": false,
+      "miss_flag": false,
+      "faint_event": null,
+      "narrative_events": [],
+      "weather_events": [],
+      "terrain_events": [],
+      "mega_events": [],
+      "frame_range": [
+        8100,
+        8100
+      ],
+      "confidence": 0.6525510216752688,
+      "uncertain": true
+    },
+    {
+      "index": 6,
+      "game_turn": 1,
+      "actor_pokemon": null,
+      "move": "电光",
+      "target_pokemon": null,
+      "damage": null,
+      "crit_flag": false,
+      "miss_flag": false,
+      "faint_event": null,
+      "narrative_events": [],
+      "weather_events": [],
+      "terrain_events": [],
+      "mega_events": [],
+      "frame_range": [
+        8250,
+        8250
+      ],
+      "confidence": 0.6614020198583602,
+      "uncertain": true
+    },
+    {
+      "index": 7,
+      "game_turn": 1,
+      "actor_pokemon": null,
+      "move": null,
+      "target_pokemon": null,
+      "damage": null,
+      "crit_flag": false,
+      "miss_flag": false,
+      "faint_event": null,
+      "narrative_events": [],
+      "weather_events": [],
+      "terrain_events": [],
+      "mega_events": [],
+      "frame_range": [
+        8730,
+        8730
+      ],
+      "confidence": 0.6850428912374708,
+      "uncertain": true
+    },
+    {
+      "index": 8,
+      "game_turn": 1,
+      "actor_pokemon": null,
+      "move": null,
+      "target_pokemon": null,
+      "damage": null,
+      "crit_flag": false,
+      "miss_flag": false,
+      "faint_event": null,
+      "narrative_events": [],
+      "weather_events": [],
+      "terrain_events": [],
+      "mega_events": [],
+      "frame_range": [
+        8760,
+        8760
+      ],
+      "confidence": 0.6808578590552011,
+      "uncertain": true
+    },
+    {
+      "index": 9,
+      "game_turn": 1,
+      "actor_pokemon": null,
+      "move": "愤怒",
+      "target_pokemon": null,
+      "damage": null,
+      "crit_flag": false,
+      "miss_flag": false,
+      "faint_event": null,
+      "narrative_events": [],
+      "weather_events": [],
+      "terrain_events": [],
+      "mega_events": [],
+      "frame_range": [
+        8880,
+        8880
+      ],
+      "confidence": 0.6720151893960105,
+      "uncertain": true
+    },
+    {
+      "index": 10,
+      "game_turn": 1,
+      "actor_pokemon": null,
+      "move": "守住",
+      "target_pokemon": null,
+      "damage": null,
+      "crit_flag": false,
+      "miss_flag": false,
+      "faint_event": null,
+      "narrative_events": [],
+      "weather_events": [],
+      "terrain_events": [],
+      "mega_events": [],
+      "frame_range": [
+        9900,
+        9900
+      ],
+      "confidence": 0.6497437953948975,
+      "uncertain": true
+    },
+    {
+      "index": 11,
+      "game_turn": 1,
+      "actor_pokemon": null,
+      "move": "守住",
+      "target_pokemon": null,
+      "damage": null,
+      "crit_flag": false,
+      "miss_flag": false,
+      "faint_event": null,
+      "narrative_events": [],
+      "weather_events": [],
+      "terrain_events": [],
+      "mega_events": [],
+      "frame_range": [
+        9930,
+        10080
+      ],
+      "confidence": 0.6524561667984182,
+      "uncertain": true
+    },
+    {
+      "index": 12,
+      "game_turn": 1,
+      "actor_pokemon": null,
+      "move": "愤怒",
+      "target_pokemon": null,
+      "damage": null,
+      "crit_flag": false,
+      "miss_flag": false,
+      "faint_event": null,
+      "narrative_events": [],
+      "weather_events": [],
+      "terrain_events": [],
+      "mega_events": [],
+      "frame_range": [
+        10110,
+        10110
+      ],
+      "confidence": 0.6826288749392215,
+      "uncertain": true
+    },
+    {
+      "index": 13,
+      "game_turn": 1,
+      "actor_pokemon": "狠辣椒",
+      "move": "扫墓",
+      "target_pokemon": null,
+      "damage": null,
+      "crit_flag": false,
+      "miss_flag": false,
+      "faint_event": null,
+      "narrative_events": [],
+      "weather_events": [],
+      "terrain_events": [],
+      "mega_events": [],
+      "frame_range": [
+        10200,
+        10260
+      ],
+      "confidence": 0.6838474934879276,
+      "uncertain": true
+    },
+    {
+      "index": 14,
+      "game_turn": 1,
+      "actor_pokemon": null,
+      "move": "扫墓",
+      "target_pokemon": null,
+      "damage": null,
+      "crit_flag": false,
+      "miss_flag": false,
+      "faint_event": null,
+      "narrative_events": [],
+      "weather_events": [],
+      "terrain_events": [],
+      "mega_events": [],
+      "frame_range": [
+        10290,
+        10410
+      ],
+      "confidence": 0.683366565356652,
+      "uncertain": true
+    },
+    {
+      "index": 15,
+      "game_turn": 1,
+      "actor_pokemon": null,
+      "move": "电光",
+      "target_pokemon": null,
+      "damage": null,
+      "crit_flag": false,
+      "miss_flag": false,
+      "faint_event": null,
+      "narrative_events": [],
+      "weather_events": [],
+      "terrain_events": [],
+      "mega_events": [],
+      "frame_range": [
+        10440,
+        10440
+      ],
+      "confidence": 0.6692891865968703,
+      "uncertain": true
+    }
+  ]
+}

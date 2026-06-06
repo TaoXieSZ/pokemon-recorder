@@ -4,34 +4,48 @@
 <meta charset="UTF-8">
 <title>pokemon-recorder dashboard</title>
 <style>
-  body { font: 14px/1.4 -apple-system, system-ui, "Helvetica Neue", sans-serif;
-         margin: 0; background: #0e1116; color: #e6edf3; }
-  header { padding: 16px 24px; border-bottom: 1px solid #30363d; background: #161b22; }
-  header h1 { margin: 0; font-size: 18px; font-weight: 600; }
-  header .meta { color: #8b949e; font-size: 12px; margin-top: 4px; }
+  :root {
+    --bg: #f5f5f5;
+    --panel: #ffffff;
+    --chrome: #e8edf5;
+    --border: #c7cbd3;
+    --border-strong: #8b9bb5;
+    --text: #222222;
+    --muted: #666666;
+    --link: #2f5f9f;
+    --warn-bg: #fff4c2;
+    --bad-bg: #ffd9d9;
+  }
+  body { font: 13px/1.35 Verdana, Arial, sans-serif;
+         margin: 0; background: var(--bg); color: var(--text); }
+  header { padding: 10px 14px; border-bottom: 1px solid var(--border-strong);
+           background: var(--chrome); }
+  header h1 { margin: 0; font-size: 16px; font-weight: 700; }
+  header .meta { color: var(--muted); font-size: 12px; margin-top: 3px; }
   main { padding: 16px 24px; max-width: 1200px; margin: 0 auto; }
   table { border-collapse: collapse; width: 100%; margin-top: 8px; }
-  th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid #21262d; vertical-align: top; }
-  th { color: #8b949e; font-weight: 500; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; }
+  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { background: var(--chrome); color: #333; font-weight: 700; font-size: 12px; }
   tr.row { cursor: pointer; }
-  tr.row:hover { background: #161b22; }
-  .badge { display: inline-block; padding: 2px 8px; border-radius: 12px; font-size: 11px;
-           background: #1f6feb33; color: #79c0ff; margin-right: 4px; }
-  .badge.warn { background: #d2992233; color: #e3b341; }
-  .badge.bad { background: #f8514933; color: #ff7b72; }
+  tr.row:hover { background: #f0f4fb; }
+  .badge { display: inline-block; padding: 1px 6px; border-radius: 3px; font-size: 11px;
+           border: 1px solid var(--border); background: #dce7f7; color: var(--link); margin-right: 4px; }
+  .badge.warn { background: var(--warn-bg); color: #6b5600; }
+  .badge.bad { background: var(--bad-bg); color: #a00000; }
   .pill { display: inline-block; padding: 1px 8px; margin: 1px;
-          border-radius: 999px; background: #30363d; color: #c9d1d9; font-size: 12px; }
-  .empty { color: #8b949e; font-style: italic; }
+          border-radius: 3px; background: #eef2f7; border: 1px solid var(--border);
+          color: var(--text); font-size: 12px; }
+  .empty { color: var(--muted); font-style: italic; }
   #detail { display: none; }
   #detail.active { display: block; }
   #list.hidden { display: none; }
-  button.back { background: none; border: 1px solid #30363d; color: #c9d1d9;
-                padding: 6px 12px; border-radius: 6px; cursor: pointer; margin-bottom: 12px; }
-  button.back:hover { border-color: #58a6ff; color: #58a6ff; }
-  h2 { margin-top: 24px; font-size: 15px; color: #c9d1d9; border-bottom: 1px solid #21262d; padding-bottom: 4px; }
+  button.back { background: #eef2f7; border: 1px solid var(--border-strong);
+                color: var(--link); padding: 4px 10px; border-radius: 3px; cursor: pointer; margin-bottom: 12px; }
+  button.back:hover { border-color: var(--link); color: #173f78; }
+  h2 { margin-top: 20px; font-size: 14px; color: #333; border-bottom: 1px solid var(--border); padding-bottom: 4px; }
   .turns-table td { font-size: 13px; }
   .uncertain { opacity: 0.6; }
-  code { background: #161b22; padding: 2px 6px; border-radius: 4px; color: #79c0ff; }
+  code { background: #eef2f7; padding: 2px 6px; border-radius: 3px; color: var(--link); }
 </style>
 </head>
 <body>
@@ -134,7 +148,7 @@ async function loadDetail(id) {
       Winner: ${b.winner || '<span class="empty">unknown</span>'} ·
       ${b.turns ? b.turns.length : 0} turns ·
       <a href="/replay/${encodeURIComponent(b.id)}" target="_blank"
-         style="color:#58a6ff;text-decoration:none">▶ View as PS replay</a>
+         style="color:#2f5f9f;text-decoration:none">View replay log</a>
     </div>
     ${teamsHtml}
     <h2>Turns</h2>

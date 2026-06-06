@@ -1,0 +1,200 @@
+{
+  "session_id": "20260518T143504Z-frames-23730-ts-791p0",
+  "source_session_json": "knowledge/reports/live-qa-uncertain-events/data/session.json",
+  "source_transcript": "knowledge/reports/live-qa-uncertain-events/data/transcript.md",
+  "start_timestamp": 791.0,
+  "end_timestamp": null,
+  "semantic_event_count": 68,
+  "raw_line_count": 165,
+  "uncertain_count": 1,
+  "kind_counts": {
+    "mega": 2,
+    "move_used": 21,
+    "stat_change": 10,
+    "effect": 35
+  },
+  "uncertain_kind_counts": {
+    "stat_change": 1
+  },
+  "uncertain_events": [
+    {
+      "kind": "stat_change",
+      "frame_index": 40935,
+      "timestamp": 1364.5,
+      "raw_text": [
+        "对手的の的",
+        "速度降低了"
+      ],
+      "actor": null,
+      "move": null,
+      "target": null,
+      "damage": null,
+      "effect": "速度降低了",
+      "uncertain": true,
+      "confidence": 1.0
+    }
+  ],
+  "keyword_events": [
+    {
+      "kind": "move_used",
+      "frame_index": 23805,
+      "timestamp": 793.5,
+      "raw_text": [
+        "对手的烈箭鹰使出了",
+        "快速防守"
+      ],
+      "actor": "烈箭鹰",
+      "move": "快速防守",
+      "target": null,
+      "damage": null,
+      "effect": null,
+      "uncertain": false,
+      "confidence": 1.0
+    },
+    {
+      "kind": "move_used",
+      "frame_index": 25620,
+      "timestamp": 854.0,
+      "raw_text": [
+        "大嘴鸥使出了",
+        "广域防守"
+      ],
+      "actor": "大嘴鸥",
+      "move": "广域防守",
+      "target": null,
+      "damage": null,
+      "effect": null,
+      "uncertain": false,
+      "confidence": 1.0
+    },
+    {
+      "kind": "effect",
+      "frame_index": 25770,
+      "timestamp": 859.0,
+      "raw_text": [
+        "我方周围正受到",
+        "广域防守的保护"
+      ],
+      "actor": null,
+      "move": null,
+      "target": null,
+      "damage": null,
+      "effect": "广域防守的保护",
+      "uncertain": false,
+      "confidence": 1.0
+    },
+    {
+      "kind": "move_used",
+      "frame_index": 25860,
+      "timestamp": 862.0,
+      "raw_text": [
+        "对手的烈箭鹰使出了",
+        "顺风"
+      ],
+      "actor": "烈箭鹰",
+      "move": "顺风",
+      "target": null,
+      "damage": null,
+      "effect": null,
+      "uncertain": false,
+      "confidence": 1.0
+    },
+    {
+      "kind": "effect",
+      "frame_index": 25950,
+      "timestamp": 865.0,
+      "raw_text": [
+        "从对手身后",
+        "吹起了顺风"
+      ],
+      "actor": null,
+      "move": null,
+      "target": null,
+      "damage": null,
+      "effect": "吹起了顺风",
+      "uncertain": false,
+      "confidence": 1.0
+    },
+    {
+      "kind": "move_used",
+      "frame_index": 34095,
+      "timestamp": 1136.5,
+      "raw_text": [
+        "对手的烈箭鹰使出了",
+        "快速防守"
+      ],
+      "actor": "烈箭鹰",
+      "move": "快速防守",
+      "target": null,
+      "damage": null,
+      "effect": null,
+      "uncertain": false,
+      "confidence": 1.0
+    },
+    {
+      "kind": "effect",
+      "frame_index": 34170,
+      "timestamp": 1139.0,
+      "raw_text": [
+        "对手周围正受到",
+        "快速防守的保护"
+      ],
+      "actor": null,
+      "move": null,
+      "target": null,
+      "damage": null,
+      "effect": "快速防守的保护",
+      "uncertain": false,
+      "confidence": 1.0
+    },
+    {
+      "kind": "effect",
+      "frame_index": 35430,
+      "timestamp": 1181.0,
+      "raw_text": [
+        "对手的顺风停止了"
+      ],
+      "actor": null,
+      "move": null,
+      "target": null,
+      "damage": null,
+      "effect": "对手的顺风停止了",
+      "uncertain": false,
+      "confidence": 1.0
+    },
+    {
+      "kind": "stat_change",
+      "frame_index": 40935,
+      "timestamp": 1364.5,
+      "raw_text": [
+        "对手的の的",
+        "速度降低了"
+      ],
+      "actor": null,
+      "move": null,
+      "target": null,
+      "damage": null,
+      "effect": "速度降低了",
+      "uncertain": true,
+      "confidence": 1.0
+    }
+  ],
+  "ui_suppressed_events": [
+    {
+      "kind": "stat_change",
+      "frame_index": 40935,
+      "timestamp": 1364.5,
+      "raw_text": [
+        "对手的の的",
+        "速度降低了"
+      ],
+      "actor": null,
+      "move": null,
+      "target": null,
+      "damage": null,
+      "effect": "速度降低了",
+      "uncertain": true,
+      "confidence": 1.0
+    }
+  ]
+}

@@ -26,7 +26,14 @@ __all__ = ["FrameClass", "classify"]
 
 log = logging.getLogger(__name__)
 
-FrameClass = Literal["IDLE", "TEAM_PREVIEW", "BATTLE_TURN", "BATTLE_RESULT", "OTHER"]
+FrameClass = Literal[
+    "IDLE",
+    "TEAM_PREVIEW",
+    "ACTION_SELECT",
+    "BATTLE_TURN",
+    "BATTLE_RESULT",
+    "OTHER",
+]
 
 _ANCHORS_PROFILE_ENV = "POKEMON_RECORDER_ANCHORS_PROFILE"
 _DEFAULT_ANCHORS_DIR = Path(__file__).parent / "_anchors"
@@ -55,7 +62,7 @@ _LABEL_TO_CLASS: dict[str, FrameClass] = {
     "result_lose": "BATTLE_RESULT",
     "team_preview_lineup": "TEAM_PREVIEW",
     "turn_banner": "BATTLE_TURN",
-    "move_panel_edge": "BATTLE_TURN",
+    "move_panel_edge": "ACTION_SELECT",
     "hp_bar_player1": "BATTLE_TURN",
     "hp_bar_player2": "BATTLE_TURN",
 }
@@ -73,6 +80,9 @@ _CONFIDENCE_THRESHOLD = _OTHER_THRESHOLD  # alias kept for compatibility
 # in-battle frames.  Require a higher floor specifically for RESULT — at the
 # real end-of-battle frame the score is ~0.99, well above this threshold.
 _RESULT_THRESHOLD = 0.7
+_ACTION_SELECT_TEMPLATE_THRESHOLD = 0.6
+_ACTION_SELECT_LIME_RATIO = 0.015
+_ACTION_SELECT_PURPLE_RATIO = 0.05
 
 
 @functools.lru_cache(maxsize=1)
@@ -110,8 +120,11 @@ def classify(frame: np.ndarray) -> tuple[FrameClass, float]:
     best_class: FrameClass = "OTHER"
     best_score = 0.0
 
-    # hp_bar match without turn_banner is lower confidence
+    # HP bars are useful context but are persistent during idle, command, and
+    # connection-wait states.  They must not start turn OCR by themselves.
     hp_match_score = 0.0
+    action_select_score = 0.0
+    turn_banner_score = 0.0
     has_turn_banner = False
 
     for label, template in anchors.items():
@@ -135,6 +148,12 @@ def classify(frame: np.ndarray) -> tuple[FrameClass, float]:
             hp_match_score = max(hp_match_score, score * 0.8)  # lower confidence without turn_banner
         elif label == "turn_banner":
             has_turn_banner = score >= _CONFIDENCE_THRESHOLD
+            turn_banner_score = max(turn_banner_score, score)
+            if score > best_score:
+                best_score = score
+                best_class = mapped
+        elif mapped == "ACTION_SELECT":
+            action_select_score = max(action_select_score, score)
             if score > best_score:
                 best_score = score
                 best_class = mapped
@@ -146,12 +165,49 @@ def classify(frame: np.ndarray) -> tuple[FrameClass, float]:
                 best_score = score
                 best_class = mapped
 
-    # Apply hp_bar boost only if turn_banner not already dominant
-    if hp_match_score > best_score and not has_turn_banner:
-        best_score = hp_match_score
+    action_menu_score = _action_select_color_score(frame)
+    if not has_turn_banner and (
+        action_select_score >= _ACTION_SELECT_TEMPLATE_THRESHOLD or action_menu_score > 0.0
+    ):
+        return "ACTION_SELECT", max(action_select_score, action_menu_score)
+
+    # If a real action banner is visible, prefer it over the persistent
+    # move-selection panel so attack-resolution frames still enter OCR.
+    if has_turn_banner and best_class == "ACTION_SELECT":
+        best_score = max(best_score, turn_banner_score)
         best_class = "BATTLE_TURN"
 
     if best_score < _CONFIDENCE_THRESHOLD:
         return "OTHER", best_score
 
     return best_class, best_score
+
+
+def _action_select_color_score(frame: np.ndarray) -> float:
+    """Detect Champions command UI when template matching misses the panel.
+
+    The command and four-move screens both render a bright lime selection
+    highlight and/or a dense purple panel in the lower-right command region.
+    HP bars also contain lime, so this deliberately ignores the top and
+    bottom-left HUD areas.
+    """
+    if frame.ndim != 3:
+        return 0.0
+    h, w = frame.shape[:2]
+    roi = frame[int(h * 0.45): int(h * 0.95), int(w * 0.52): int(w * 0.99)]
+    if roi.size == 0:
+        return 0.0
+
+    hsv = cv2.cvtColor(roi, cv2.COLOR_BGR2HSV)
+    hue = hsv[:, :, 0]
+    sat = hsv[:, :, 1]
+    val = hsv[:, :, 2]
+
+    lime = ((hue >= 35) & (hue <= 90) & (sat >= 80) & (val >= 120)).mean()
+    purple = ((hue >= 120) & (hue <= 170) & (sat >= 60) & (val >= 80)).mean()
+    if lime < _ACTION_SELECT_LIME_RATIO and purple < _ACTION_SELECT_PURPLE_RATIO:
+        return 0.0
+
+    lime_score = min(1.0, float(lime) / _ACTION_SELECT_LIME_RATIO)
+    purple_score = min(1.0, float(purple) / _ACTION_SELECT_PURPLE_RATIO)
+    return 0.45 + 0.25 * max(lime_score, purple_score)

@@ -368,6 +368,8 @@ UI_LAYOUT: dict[str, tuple[float, float, float, float]] = {
     "pokemon_nameplate_player2": (0.55, 0.02, 0.30, 0.06),
     # Battle result banner (win/loss screen)
     "result_banner": (0.10, 0.30, 0.80, 0.40),
+    # Transient weather/terrain/mega announcement strip near the upper-left.
+    "weather_hud": (0.02, 0.12, 0.55, 0.16),
 }
 
 # Aliases: keep legacy keys pointing to the "active" bars so existing callers

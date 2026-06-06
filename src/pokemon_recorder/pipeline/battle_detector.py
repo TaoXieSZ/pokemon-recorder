@@ -95,7 +95,7 @@ def detect(
         elif state == _State.TEAM_PREVIEW:
             if cls == "TEAM_PREVIEW":
                 team_preview_frames.append(frame_index)
-            elif cls == "BATTLE_TURN":
+            elif cls in ("ACTION_SELECT", "BATTLE_TURN"):
                 start_frame = frame_index
                 last_active_frame = frame_index
                 state = _State.IN_BATTLE
@@ -112,7 +112,7 @@ def detect(
                 state = _State.RESULT
             elif smoothed != "IDLE":
                 # Debounce: tolerate noise inside the battle
-                if cls in ("BATTLE_TURN", "BATTLE_RESULT", "TEAM_PREVIEW"):
+                if cls in ("ACTION_SELECT", "BATTLE_TURN", "BATTLE_RESULT", "TEAM_PREVIEW"):
                     last_active_frame = frame_index
             else:
                 # Smoothed class is IDLE — battle ended unexpectedly

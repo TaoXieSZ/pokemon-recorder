@@ -1,0 +1,3331 @@
+{
+  "id": "20260518T143504Z-frames-23730-ts-791p0",
+  "start_frame": 23730,
+  "start_timestamp": 791.0,
+  "end_frame": null,
+  "end_timestamp": null,
+  "raw_lines": [
+    {
+      "frame_index": 23730,
+      "timestamp": 791.0,
+      "text": "对手的沙奈朵超级进化成了"
+    },
+    {
+      "frame_index": 23730,
+      "timestamp": 791.0,
+      "text": "超级沙奈朵！"
+    },
+    {
+      "frame_index": 23805,
+      "timestamp": 793.5,
+      "text": "对手的烈箭鹰使出了"
+    },
+    {
+      "frame_index": 23805,
+      "timestamp": 793.5,
+      "text": "快速防守！"
+    },
+    {
+      "frame_index": 23970,
+      "timestamp": 799.0,
+      "text": "对手的沙奈朵使出了"
+    },
+    {
+      "frame_index": 23970,
+      "timestamp": 799.0,
+      "text": "巨声！"
+    },
+    {
+      "frame_index": 24090,
+      "timestamp": 803.0,
+      "text": "铝钢桥龙的"
+    },
+    {
+      "frame_index": 24090,
+      "timestamp": 803.0,
+      "text": "防御提高了!"
+    },
+    {
+      "frame_index": 24270,
+      "timestamp": 809.0,
+      "text": "铝钢桥龙使出了"
+    },
+    {
+      "frame_index": 24270,
+      "timestamp": 809.0,
+      "text": "电光束！"
+    },
+    {
+      "frame_index": 24480,
+      "timestamp": 816.0,
+      "text": "铝钢桥龙"
+    },
+    {
+      "frame_index": 24480,
+      "timestamp": 816.0,
+      "text": "吸收了电力！"
+    },
+    {
+      "frame_index": 24525,
+      "timestamp": 817.5,
+      "text": "铝钢桥龙的"
+    },
+    {
+      "frame_index": 24525,
+      "timestamp": 817.5,
+      "text": "特攻提高了！"
+    },
+    {
+      "frame_index": 24540,
+      "timestamp": 818.0,
+      "text": "特攻提高了!"
+    },
+    {
+      "frame_index": 24765,
+      "timestamp": 825.5,
+      "text": "对对手的烈箭鹰"
+    },
+    {
+      "frame_index": 24765,
+      "timestamp": 825.5,
+      "text": "效果绝佳！"
+    },
+    {
+      "frame_index": 24900,
+      "timestamp": 830.0,
+      "text": "对手的烈箭鹰"
+    },
+    {
+      "frame_index": 24900,
+      "timestamp": 830.0,
+      "text": "用气势披带撑住了！"
+    },
+    {
+      "frame_index": 25620,
+      "timestamp": 854.0,
+      "text": "大嘴鸥使出了"
+    },
+    {
+      "frame_index": 25620,
+      "timestamp": 854.0,
+      "text": "广域防守！"
+    },
+    {
+      "frame_index": 25770,
+      "timestamp": 859.0,
+      "text": "我方周围正受到"
+    },
+    {
+      "frame_index": 25770,
+      "timestamp": 859.0,
+      "text": "广域防守的保护！"
+    },
+    {
+      "frame_index": 25860,
+      "timestamp": 862.0,
+      "text": "对手的烈箭鹰使出了"
+    },
+    {
+      "frame_index": 25860,
+      "timestamp": 862.0,
+      "text": "顺风！"
+    },
+    {
+      "frame_index": 25950,
+      "timestamp": 865.0,
+      "text": "从对手身后"
+    },
+    {
+      "frame_index": 25950,
+      "timestamp": 865.0,
+      "text": "吹起了顺风！"
+    },
+    {
+      "frame_index": 26010,
+      "timestamp": 867.0,
+      "text": "对手的沙奈朵使出了"
+    },
+    {
+      "frame_index": 26010,
+      "timestamp": 867.0,
+      "text": "精神强念！"
+    },
+    {
+      "frame_index": 26145,
+      "timestamp": 871.5,
+      "text": "大嘴鸥倒下了！"
+    },
+    {
+      "frame_index": 26145,
+      "timestamp": 871.5,
+      "text": "大嘴鸥倒下了!"
+    },
+    {
+      "frame_index": 26310,
+      "timestamp": 877.0,
+      "text": "铝钢桥龙使出了"
+    },
+    {
+      "frame_index": 26310,
+      "timestamp": 877.0,
+      "text": "加农光炮!"
+    },
+    {
+      "frame_index": 26310,
+      "timestamp": 877.0,
+      "text": "加农光炮！"
+    },
+    {
+      "frame_index": 26430,
+      "timestamp": 881.0,
+      "text": "对对手的沙奈朵"
+    },
+    {
+      "frame_index": 26430,
+      "timestamp": 881.0,
+      "text": "效果绝佳！"
+    },
+    {
+      "frame_index": 26970,
+      "timestamp": 899.0,
+      "text": "上吧！来悲粗茶！"
+    },
+    {
+      "frame_index": 27105,
+      "timestamp": 903.5,
+      "text": "铝钢桥龙喝光了"
+    },
+    {
+      "frame_index": 27105,
+      "timestamp": 903.5,
+      "text": "来悲粗茶泡的茶！"
+    },
+    {
+      "frame_index": 28485,
+      "timestamp": 949.5,
+      "text": "来悲粗茶使出了"
+    },
+    {
+      "frame_index": 28485,
+      "timestamp": 949.5,
+      "text": "守住！"
+    },
+    {
+      "frame_index": 28590,
+      "timestamp": 953.0,
+      "text": "来悲粗茶"
+    },
+    {
+      "frame_index": 28590,
+      "timestamp": 953.0,
+      "text": "摆出了防守的架势！"
+    },
+    {
+      "frame_index": 28650,
+      "timestamp": 955.0,
+      "text": "对手的烈箭鹰使出了"
+    },
+    {
+      "frame_index": 28650,
+      "timestamp": 955.0,
+      "text": "双翼！"
+    },
+    {
+      "frame_index": 28725,
+      "timestamp": 957.5,
+      "text": "在攻击中守护住了自己！"
+    },
+    {
+      "frame_index": 28755,
+      "timestamp": 958.5,
+      "text": "来悲粗茶"
+    },
+    {
+      "frame_index": 28785,
+      "timestamp": 959.5,
+      "text": "对手的沙奈朵使出了"
+    },
+    {
+      "frame_index": 28785,
+      "timestamp": 959.5,
+      "text": "巨声！"
+    },
+    {
+      "frame_index": 28875,
+      "timestamp": 962.5,
+      "text": "在攻击中守护住了自己！"
+    },
+    {
+      "frame_index": 29010,
+      "timestamp": 967.0,
+      "text": "铝钢桥龙的"
+    },
+    {
+      "frame_index": 29010,
+      "timestamp": 967.0,
+      "text": "防御提高了!"
+    },
+    {
+      "frame_index": 29100,
+      "timestamp": 970.0,
+      "text": "铝钢桥龙使出了"
+    },
+    {
+      "frame_index": 29100,
+      "timestamp": 970.0,
+      "text": "电光束！"
+    },
+    {
+      "frame_index": 29295,
+      "timestamp": 976.5,
+      "text": "铝钢桥龙"
+    },
+    {
+      "frame_index": 29295,
+      "timestamp": 976.5,
+      "text": "吸收了电力！"
+    },
+    {
+      "frame_index": 29355,
+      "timestamp": 978.5,
+      "text": "铝钢桥龙的"
+    },
+    {
+      "frame_index": 29355,
+      "timestamp": 978.5,
+      "text": "特攻提高了！"
+    },
+    {
+      "frame_index": 29565,
+      "timestamp": 985.5,
+      "text": "对手的沙奈朵倒下了！"
+    },
+    {
+      "frame_index": 30675,
+      "timestamp": 1022.5,
+      "text": "来悲粗茶使出了"
+    },
+    {
+      "frame_index": 30675,
+      "timestamp": 1022.5,
+      "text": "愤怒粉！"
+    },
+    {
+      "frame_index": 30795,
+      "timestamp": 1026.5,
+      "text": "来悲粗茶"
+    },
+    {
+      "frame_index": 30795,
+      "timestamp": 1026.5,
+      "text": "变得万众瞩目了！"
+    },
+    {
+      "frame_index": 30870,
+      "timestamp": 1029.0,
+      "text": "对手的幽尾玄鱼使出了"
+    },
+    {
+      "frame_index": 30870,
+      "timestamp": 1029.0,
+      "text": "扫墓！"
+    },
+    {
+      "frame_index": 31080,
+      "timestamp": 1036.0,
+      "text": "对来悲粗茶"
+    },
+    {
+      "frame_index": 31080,
+      "timestamp": 1036.0,
+      "text": "效果绝佳！"
+    },
+    {
+      "frame_index": 31155,
+      "timestamp": 1038.5,
+      "text": "佛柑果减轻了"
+    },
+    {
+      "frame_index": 31155,
+      "timestamp": 1038.5,
+      "text": "对来悲粗茶造成的伤害！"
+    },
+    {
+      "frame_index": 31215,
+      "timestamp": 1040.5,
+      "text": "对手的烈箭鹰使出了"
+    },
+    {
+      "frame_index": 31215,
+      "timestamp": 1040.5,
+      "text": "双翼！"
+    },
+    {
+      "frame_index": 31410,
+      "timestamp": 1047.0,
+      "text": "来悲粗茶倒下了！"
+    },
+    {
+      "frame_index": 31425,
+      "timestamp": 1047.5,
+      "text": "来悲粗茶倒下了!"
+    },
+    {
+      "frame_index": 31530,
+      "timestamp": 1051.0,
+      "text": "对来悲粗茶"
+    },
+    {
+      "frame_index": 31530,
+      "timestamp": 1051.0,
+      "text": "效果绝佳！"
+    },
+    {
+      "frame_index": 31650,
+      "timestamp": 1055.0,
+      "text": "铝钢桥龙使出了"
+    },
+    {
+      "frame_index": 31650,
+      "timestamp": 1055.0,
+      "text": "电光束！"
+    },
+    {
+      "frame_index": 31845,
+      "timestamp": 1061.5,
+      "text": "铝钢桥龙"
+    },
+    {
+      "frame_index": 31845,
+      "timestamp": 1061.5,
+      "text": "吸收了电力！"
+    },
+    {
+      "frame_index": 31860,
+      "timestamp": 1062.0,
+      "text": "吸收了电力!"
+    },
+    {
+      "frame_index": 31920,
+      "timestamp": 1064.0,
+      "text": "铝钢桥龙的"
+    },
+    {
+      "frame_index": 31920,
+      "timestamp": 1064.0,
+      "text": "特攻提高了！"
+    },
+    {
+      "frame_index": 32130,
+      "timestamp": 1071.0,
+      "text": "对对手的幽尾玄鱼"
+    },
+    {
+      "frame_index": 32130,
+      "timestamp": 1071.0,
+      "text": "效果绝佳！"
+    },
+    {
+      "frame_index": 32175,
+      "timestamp": 1072.5,
+      "text": "对手的幽尾玄鱼倒下了！"
+    },
+    {
+      "frame_index": 32655,
+      "timestamp": 1088.5,
+      "text": "上吧！长耳兔！"
+    },
+    {
+      "frame_index": 33570,
+      "timestamp": 1119.0,
+      "text": "长耳兔的长耳兔进化石和"
+    },
+    {
+      "frame_index": 33570,
+      "timestamp": 1119.0,
+      "text": "小夫的全一环起了反应！"
+    },
+    {
+      "frame_index": 33870,
+      "timestamp": 1129.0,
+      "text": "长耳兔超级进化成了"
+    },
+    {
+      "frame_index": 33870,
+      "timestamp": 1129.0,
+      "text": "超级长耳兔！"
+    },
+    {
+      "frame_index": 33930,
+      "timestamp": 1131.0,
+      "text": "长耳兔使出了"
+    },
+    {
+      "frame_index": 33930,
+      "timestamp": 1131.0,
+      "text": "守住！"
+    },
+    {
+      "frame_index": 34035,
+      "timestamp": 1134.5,
+      "text": "长耳兔"
+    },
+    {
+      "frame_index": 34035,
+      "timestamp": 1134.5,
+      "text": "摆出了防守的架势！"
+    },
+    {
+      "frame_index": 34095,
+      "timestamp": 1136.5,
+      "text": "对手的烈箭鹰使出了"
+    },
+    {
+      "frame_index": 34095,
+      "timestamp": 1136.5,
+      "text": "快速防守！"
+    },
+    {
+      "frame_index": 34170,
+      "timestamp": 1139.0,
+      "text": "对手周围正受到"
+    },
+    {
+      "frame_index": 34170,
+      "timestamp": 1139.0,
+      "text": "快速防守的保护！"
+    },
+    {
+      "frame_index": 34395,
+      "timestamp": 1146.5,
+      "text": "对铝钢桥龙"
+    },
+    {
+      "frame_index": 34395,
+      "timestamp": 1146.5,
+      "text": "效果绝佳！"
+    },
+    {
+      "frame_index": 34485,
+      "timestamp": 1149.5,
+      "text": "铝钢桥龙的"
+    },
+    {
+      "frame_index": 34485,
+      "timestamp": 1149.5,
+      "text": "防御提高了!"
+    },
+    {
+      "frame_index": 34485,
+      "timestamp": 1149.5,
+      "text": "防御提高了！"
+    },
+    {
+      "frame_index": 34545,
+      "timestamp": 1151.5,
+      "text": "铝钢桥龙使出了"
+    },
+    {
+      "frame_index": 34545,
+      "timestamp": 1151.5,
+      "text": "电光束！"
+    },
+    {
+      "frame_index": 34755,
+      "timestamp": 1158.5,
+      "text": "铝钢桥龙"
+    },
+    {
+      "frame_index": 34755,
+      "timestamp": 1158.5,
+      "text": "吸收了电力!"
+    },
+    {
+      "frame_index": 34755,
+      "timestamp": 1158.5,
+      "text": "吸收了电力！"
+    },
+    {
+      "frame_index": 34800,
+      "timestamp": 1160.0,
+      "text": "铝钢桥龙的"
+    },
+    {
+      "frame_index": 34800,
+      "timestamp": 1160.0,
+      "text": "特攻提高了！"
+    },
+    {
+      "frame_index": 35040,
+      "timestamp": 1168.0,
+      "text": "对对手的钢铠鸦"
+    },
+    {
+      "frame_index": 35040,
+      "timestamp": 1168.0,
+      "text": "效果绝佳！"
+    },
+    {
+      "frame_index": 35130,
+      "timestamp": 1171.0,
+      "text": "对手的钢铠鸦倒下了！"
+    },
+    {
+      "frame_index": 35250,
+      "timestamp": 1175.0,
+      "text": "雨停了!"
+    },
+    {
+      "frame_index": 35250,
+      "timestamp": 1175.0,
+      "text": "雨停了！"
+    },
+    {
+      "frame_index": 35430,
+      "timestamp": 1181.0,
+      "text": "对手的顺风停止了！"
+    },
+    {
+      "frame_index": 35580,
+      "timestamp": 1186.0,
+      "text": "战胜了"
+    },
+    {
+      "frame_index": 35655,
+      "timestamp": 1188.5,
+      "text": "八("
+    },
+    {
+      "frame_index": 38745,
+      "timestamp": 1291.5,
+      "text": "儿派出了洛托姆"
+    },
+    {
+      "frame_index": 38745,
+      "timestamp": 1291.5,
+      "text": "和冻得发抖的！"
+    },
+    {
+      "frame_index": 38970,
+      "timestamp": 1299.0,
+      "text": "开始下雨了!"
+    },
+    {
+      "frame_index": 39750,
+      "timestamp": 1325.0,
+      "text": "大嘴鸥"
+    },
+    {
+      "frame_index": 39750,
+      "timestamp": 1325.0,
+      "text": "回来！"
+    },
+    {
+      "frame_index": 39825,
+      "timestamp": 1327.5,
+      "text": "上吧！巨钳螳螂！"
+    },
+    {
+      "frame_index": 40935,
+      "timestamp": 1364.5,
+      "text": "对手的の的"
+    },
+    {
+      "frame_index": 40935,
+      "timestamp": 1364.5,
+      "text": "速度降低了！"
+    },
+    {
+      "frame_index": 42840,
+      "timestamp": 1428.0,
+      "text": "对手的洛托姆"
+    },
+    {
+      "frame_index": 42840,
+      "timestamp": 1428.0,
+      "text": "在攻击中守护住了自己！"
+    },
+    {
+      "frame_index": 44880,
+      "timestamp": 1496.0,
+      "text": "巨钳螳螂"
+    },
+    {
+      "frame_index": 44880,
+      "timestamp": 1496.0,
+      "text": "被灼伤了！"
+    },
+    {
+      "frame_index": 49575,
+      "timestamp": 1652.5,
+      "text": "铝钢桥龙使出了"
+    },
+    {
+      "frame_index": 49575,
+      "timestamp": 1652.5,
+      "text": "电光束！"
+    },
+    {
+      "frame_index": 51345,
+      "timestamp": 1711.5,
+      "text": "来悲粗茶倒下了！"
+    },
+    {
+      "frame_index": 55335,
+      "timestamp": 1844.5,
+      "text": "对对手的幽尾玄鱼"
+    },
+    {
+      "frame_index": 55335,
+      "timestamp": 1844.5,
+      "text": "效果绝佳！"
+    },
+    {
+      "frame_index": 61035,
+      "timestamp": 2034.5,
+      "text": "上吧！"
+    },
+    {
+      "frame_index": 61035,
+      "timestamp": 2034.5,
+      "text": "巨钳螳螂！"
+    },
+    {
+      "frame_index": 61035,
+      "timestamp": 2034.5,
+      "text": "炽焰咆哮虎！"
+    },
+    {
+      "frame_index": 61035,
+      "timestamp": 2034.5,
+      "text": "上吧！目"
+    },
+    {
+      "frame_index": 61920,
+      "timestamp": 2064.0,
+      "text": "巨钳螳螂的巨钳螳螂进化石和"
+    },
+    {
+      "frame_index": 61920,
+      "timestamp": 2064.0,
+      "text": "小夫的全一环起了反应！"
+    },
+    {
+      "frame_index": 62445,
+      "timestamp": 2081.5,
+      "text": "炽焰咆哮虎使出了"
+    },
+    {
+      "frame_index": 62445,
+      "timestamp": 2081.5,
+      "text": "击掌奇袭！"
+    },
+    {
+      "frame_index": 66000,
+      "timestamp": 2200.0,
+      "text": "来悲粗茶，"
+    },
+    {
+      "frame_index": 66000,
+      "timestamp": 2200.0,
+      "text": "回来！"
+    },
+    {
+      "frame_index": 68535,
+      "timestamp": 2284.5,
+      "text": "巨钳螳螂使出了"
+    },
+    {
+      "frame_index": 68535,
+      "timestamp": 2284.5,
+      "text": "守住！"
+    },
+    {
+      "frame_index": 70590,
+      "timestamp": 2353.0,
+      "text": "对手的幽尾玄鱼的"
+    },
+    {
+      "frame_index": 70590,
+      "timestamp": 2353.0,
+      "text": "攻击降低了！"
+    },
+    {
+      "frame_index": 76740,
+      "timestamp": 2558.0,
+      "text": "对对手的幽尾玄鱼"
+    },
+    {
+      "frame_index": 76740,
+      "timestamp": 2558.0,
+      "text": "效果不好"
+    },
+    {
+      "frame_index": 76740,
+      "timestamp": 2558.0,
+      "text": "效果不好。"
+    },
+    {
+      "frame_index": 82845,
+      "timestamp": 2761.5,
+      "text": "对手的花叶蒂的"
+    },
+    {
+      "frame_index": 88650,
+      "timestamp": 2955.0,
+      "text": "对手的仆刀将军的"
+    },
+    {
+      "frame_index": 88650,
+      "timestamp": 2955.0,
+      "text": "攻击大幅提高了！"
+    },
+    {
+      "frame_index": 90450,
+      "timestamp": 3015.0,
+      "text": "对手的仆刀将军使出了"
+    },
+    {
+      "frame_index": 90450,
+      "timestamp": 3015.0,
+      "text": "守住！"
+    },
+    {
+      "frame_index": 97575,
+      "timestamp": 3252.5,
+      "text": "ken派出了肯泰罗"
+    },
+    {
+      "frame_index": 97575,
+      "timestamp": 3252.5,
+      "text": "和仙子伊布！"
+    },
+    {
+      "frame_index": 99585,
+      "timestamp": 3319.5,
+      "text": "铝钢桥龙使出了"
+    },
+    {
+      "frame_index": 99585,
+      "timestamp": 3319.5,
+      "text": "加农光炮！"
+    },
+    {
+      "frame_index": 104115,
+      "timestamp": 3470.5,
+      "text": "对手的烈咬陆鲨使出了"
+    },
+    {
+      "frame_index": 104115,
+      "timestamp": 3470.5,
+      "text": "踩脚！"
+    },
+    {
+      "frame_index": 107205,
+      "timestamp": 3573.5,
+      "text": "对手的狠辣椒和"
+    },
+    {
+      "frame_index": 107205,
+      "timestamp": 3573.5,
+      "text": "对手的肯泰罗的"
+    }
+  ],
+  "semantic_events": [
+    {
+      "kind": "mega",
+      "frame_index": 23730,
+      "timestamp": 791.0,
+      "raw_text": [
+        "对手的沙奈朵超级进化成了",
+        "超级沙奈朵"
+      ],
+      "actor": null,
+      "move": null,
+      "target": null,
+      "damage": null,
+      "effect": "对手的沙奈朵超级进化成了",
+      "uncertain": false,
+      "confidence": 1.0
+    },
+    {
+      "kind": "move_used",
+      "frame_index": 23805,
+      "timestamp": 793.5,
+      "raw_text": [
+        "对手的烈箭鹰使出了",
+        "快速防守"
+      ],
+      "actor": "烈箭鹰",
+      "move": "快速防守",
+      "target": null,
+      "damage": null,
+      "effect": null,
+      "uncertain": false,
+      "confidence": 1.0
+    },
+    {
+      "kind": "stat_change",
+      "frame_index": 24090,
+      "timestamp": 803.0,
+      "raw_text": [
+        "铝钢桥龙的",
+        "防御提高了"
+      ],
+      "actor": "铝钢桥龙",
+      "move": null,
+      "target": null,
+      "damage": null,
+      "effect": "防御提高了",
+      "uncertain": false,
+      "confidence": 1.0
+    },
+    {
+      "kind": "move_used",
+      "frame_index": 24270,
+      "timestamp": 809.0,
+      "raw_text": [
+        "铝钢桥龙使出了",
+        "电光束"
+      ],
+      "actor": "铝钢桥龙",
+      "move": "电光束",
+      "target": null,
+      "damage": null,
+      "effect": null,
+      "uncertain": false,
+      "confidence": 1.0
+    },
+    {
+      "kind": "effect",
+      "frame_index": 24480,
+      "timestamp": 816.0,
+      "raw_text": [
+        "铝钢桥龙",
+        "吸收了电力"
+      ],
+      "actor": "铝钢桥龙",
+      "move": null,
+      "target": null,
+      "damage": null,
+      "effect": "吸收了电力",
+      "uncertain": false,
+      "confidence": 1.0
+    },
+    {
+      "kind": "stat_change",
+      "frame_index": 24525,
+      "timestamp": 817.5,
+      "raw_text": [
+        "铝钢桥龙的",
+        "特攻提高了"
+      ],
+      "actor": "铝钢桥龙",
+      "move": null,
+      "target": null,
+      "damage": null,
+      "effect": "特攻提高了",
+      "uncertain": false,
+      "confidence": 1.0
+    },
+    {
+      "kind": "effect",
+      "frame_index": 24765,
+      "timestamp": 825.5,
+      "raw_text": [
+        "对对手的烈箭鹰",
+        "效果绝佳"
+      ],
+      "actor": "烈箭鹰",
+      "move": null,
+      "target": null,
+      "damage": null,
+      "effect": "效果绝佳",
+      "uncertain": false,
+      "confidence": 1.0
+    },
+    {
+      "kind": "move_used",
+      "frame_index": 25620,
+      "timestamp": 854.0,
+      "raw_text": [
+        "大嘴鸥使出了",
+        "广域防守"
+      ],
+      "actor": "大嘴鸥",
+      "move": "广域防守",
+      "target": null,
+      "damage": null,
+      "effect": null,
+      "uncertain": false,
+      "confidence": 1.0
+    },
+    {
+      "kind": "effect",
+      "frame_index": 25770,
+      "timestamp": 859.0,
+      "raw_text": [
+        "我方周围正受到",
+        "广域防守的保护"
+      ],
+      "actor": null,
+      "move": null,
+      "target": null,
+      "damage": null,
+      "effect": "广域防守的保护",
+      "uncertain": false,
+      "confidence": 1.0
+    },
+    {
+      "kind": "move_used",
+      "frame_index": 25860,
+      "timestamp": 862.0,
+      "raw_text": [
+        "对手的烈箭鹰使出了",
+        "顺风"
+      ],
+      "actor": "烈箭鹰",
+      "move": "顺风",
+      "target": null,
+      "damage": null,
+      "effect": null,
+      "uncertain": false,
+      "confidence": 1.0
+    },
+    {
+      "kind": "effect",
+      "frame_index": 25950,
+      "timestamp": 865.0,
+      "raw_text": [
+        "从对手身后",
+        "吹起了顺风"
+      ],
+      "actor": null,
+      "move": null,
+      "target": null,
+      "damage": null,
+      "effect": "吹起了顺风",
+      "uncertain": false,
+      "confidence": 1.0
+    },
+    {
+      "kind": "move_used",
+      "frame_index": 26010,
+      "timestamp": 867.0,
+      "raw_text": [
+        "对手的沙奈朵使出了",
+        "精神强念"
+      ],
+      "actor": "沙奈朵",
+      "move": "精神强念",
+      "target": null,
+      "damage": null,
+      "effect": null,
+      "uncertain": false,
+      "confidence": 1.0
+    },
+    {
+      "kind": "effect",
+      "frame_index": 26145,
+      "timestamp": 871.5,
+      "raw_text": [
+        "大嘴鸥倒下了",
+        "大嘴鸥倒下了"
+      ],
+      "actor": "大嘴鸥",
+      "move": null,
+      "target": null,
+      "damage": null,
+      "effect": "大嘴鸥倒下了",
+      "uncertain": false,
+      "confidence": 1.0
+    },
+    {
+      "kind": "move_used",
+      "frame_index": 26310,
+      "timestamp": 877.0,
+      "raw_text": [
+        "铝钢桥龙使出了",
+        "加农光炮"
+      ],
+      "actor": "铝钢桥龙",
+      "move": "加农光炮",
+      "target": null,
+      "damage": null,
+      "effect": null,
+      "uncertain": false,
+      "confidence": 1.0
+    },
+    {
+      "kind": "effect",
+      "frame_index": 26430,
+      "timestamp": 881.0,
+      "raw_text": [
+        "对对手的沙奈朵",
+        "效果绝佳"
+      ],
+      "actor": "沙奈朵",
+      "move": null,
+      "target": null,
+      "damage": null,
+      "effect": "效果绝佳",
+      "uncertain": false,
+      "confidence": 1.0
+    },
+    {
+      "kind": "effect",
+      "frame_index": 26970,
+      "timestamp": 899.0,
+      "raw_text": [
+        "上吧！来悲粗茶"
+      ],
+      "actor": "来悲粗茶",
+      "move": null,
+      "target": null,
+      "damage": null,
+      "effect": "上吧！来悲粗茶",
+      "uncertain": false,
+      "confidence": 1.0
+    },
+    {
+      "kind": "effect",
+      "frame_index": 27105,
+      "timestamp": 903.5,
+      "raw_text": [
+        "铝钢桥龙喝光了",
+        "来悲粗茶泡的茶"
+      ],
+      "actor": "铝钢桥龙",
+      "move": null,
+      "target": null,
+      "damage": null,
+      "effect": "铝钢桥龙喝光了",
+      "uncertain": false,
+      "confidence": 1.0
+    },
+    {
+      "kind": "effect",
+      "frame_index": 27105,
+      "timestamp": 903.5,
+      "raw_text": [
+        "铝钢桥龙喝光了",
+        "来悲粗茶泡的茶"
+      ],
+      "actor": "铝钢桥龙",
+      "move": null,
+      "target": null,
+      "damage": null,
+      "effect": "来悲粗茶泡的茶",
+      "uncertain": false,
+      "confidence": 1.0
+    },
+    {
+      "kind": "move_used",
+      "frame_index": 28485,
+      "timestamp": 949.5,
+      "raw_text": [
+        "来悲粗茶使出了",
+        "守住"
+      ],
+      "actor": "来悲粗茶",
+      "move": "守住",
+      "target": null,
+      "damage": null,
+      "effect": null,
+      "uncertain": false,
+      "confidence": 1.0
+    },
+    {
+      "kind": "effect",
+      "frame_index": 28590,
+      "timestamp": 953.0,
+      "raw_text": [
+        "来悲粗茶",
+        "摆出了防守的架势"
+      ],
+      "actor": "来悲粗茶",
+      "move": null,
+      "target": null,
+      "damage": null,
+      "effect": "摆出了防守的架势",
+      "uncertain": false,
+      "confidence": 1.0
+    },
+    {
+      "kind": "move_used",
+      "frame_index": 28650,
+      "timestamp": 955.0,
+      "raw_text": [
+        "对手的烈箭鹰使出了",
+        "双翼"
+      ],
+      "actor": "烈箭鹰",
+      "move": "双翼",
+      "target": null,
+      "damage": null,
+      "effect": null,
+      "uncertain": false,
+      "confidence": 1.0
+    },
+    {
+      "kind": "effect",
+      "frame_index": 28725,
+      "timestamp": 957.5,
+      "raw_text": [
+        "在攻击中守护住了自己"
+      ],
+      "actor": "在攻击中",
+      "move": null,
+      "target": null,
+      "damage": null,
+      "effect": "在攻击中守护住了自己",
+      "uncertain": false,
+      "confidence": 1.0
+    },
+    {
+      "kind": "stat_change",
+      "frame_index": 29010,
+      "timestamp": 967.0,
+      "raw_text": [
+        "铝钢桥龙的",
+        "防御提高了"
+      ],
+      "actor": "铝钢桥龙",
+      "move": null,
+      "target": null,
+      "damage": null,
+      "effect": "防御提高了",
+      "uncertain": false,
+      "confidence": 1.0
+    },
+    {
+      "kind": "move_used",
+      "frame_index": 29100,
+      "timestamp": 970.0,
+      "raw_text": [
+        "铝钢桥龙使出了",
+        "电光束"
+      ],
+      "actor": "铝钢桥龙",
+      "move": "电光束",
+      "target": null,
+      "damage": null,
+      "effect": null,
+      "uncertain": false,
+      "confidence": 1.0
+    },
+    {
+      "kind": "effect",
+      "frame_index": 29295,
+      "timestamp": 976.5,
+      "raw_text": [
+        "铝钢桥龙",
+        "吸收了电力"
+      ],
+      "actor": "铝钢桥龙",
+      "move": null,
+      "target": null,
+      "damage": null,
+      "effect": "吸收了电力",
+      "uncertain": false,
+      "confidence": 1.0
+    },
+    {
+      "kind": "stat_change",
+      "frame_index": 29355,
+      "timestamp": 978.5,
+      "raw_text": [
+        "铝钢桥龙的",
+        "特攻提高了"
+      ],
+      "actor": "铝钢桥龙",
+      "move": null,
+      "target": null,
+      "damage": null,
+      "effect": "特攻提高了",
+      "uncertain": false,
+      "confidence": 1.0
+    },
+    {
+      "kind": "effect",
+      "frame_index": 29565,
+      "timestamp": 985.5,
+      "raw_text": [
+        "对手的沙奈朵倒下了"
+      ],
+      "actor": "沙奈朵",
+      "move": null,
+      "target": null,
+      "damage": null,
+      "effect": "对手的沙奈朵倒下了",
+      "uncertain": false,
+      "confidence": 1.0
+    },
+    {
+      "kind": "move_used",
+      "frame_index": 30675,
+      "timestamp": 1022.5,
+      "raw_text": [
+        "来悲粗茶使出了",
+        "愤怒粉"
+      ],
+      "actor": "来悲粗茶",
+      "move": "愤怒粉",
+      "target": null,
+      "damage": null,
+      "effect": null,
+      "uncertain": false,
+      "confidence": 1.0
+    },
+    {
+      "kind": "effect",
+      "frame_index": 30795,
+      "timestamp": 1026.5,
+      "raw_text": [
+        "来悲粗茶",
+        "变得万众瞩目了"
+      ],
+      "actor": "来悲粗茶",
+      "move": null,
+      "target": null,
+      "damage": null,
+      "effect": "变得万众瞩目了",
+      "uncertain": false,
+      "confidence": 1.0
+    },
+    {
+      "kind": "move_used",
+      "frame_index": 30870,
+      "timestamp": 1029.0,
+      "raw_text": [
+        "对手的幽尾玄鱼使出了",
+        "扫墓"
+      ],
+      "actor": "幽尾玄鱼",
+      "move": "扫墓",
+      "target": null,
+      "damage": null,
+      "effect": null,
+      "uncertain": false,
+      "confidence": 1.0
+    },
+    {
+      "kind": "effect",
+      "frame_index": 31080,
+      "timestamp": 1036.0,
+      "raw_text": [
+        "对来悲粗茶",
+        "效果绝佳"
+      ],
+      "actor": "来悲粗茶",
+      "move": null,
+      "target": null,
+      "damage": null,
+      "effect": "效果绝佳",
+      "uncertain": false,
+      "confidence": 1.0
+    },
+    {
+      "kind": "move_used",
+      "frame_index": 31215,
+      "timestamp": 1040.5,
+      "raw_text": [
+        "对手的烈箭鹰使出了",
+        "双翼"
+      ],
+      "actor": "烈箭鹰",
+      "move": "双翼",
+      "target": null,
+      "damage": null,
+      "effect": null,
+      "uncertain": false,
+      "confidence": 1.0
+    },
+    {
+      "kind": "effect",
+      "frame_index": 31410,
+      "timestamp": 1047.0,
+      "raw_text": [
+        "来悲粗茶倒下了"
+      ],
+      "actor": "来悲粗茶",
+      "move": null,
+      "target": null,
+      "damage": null,
+      "effect": "来悲粗茶倒下了",
+      "uncertain": false,
+      "confidence": 1.0
+    },
+    {
+      "kind": "effect",
+      "frame_index": 31530,
+      "timestamp": 1051.0,
+      "raw_text": [
+        "对来悲粗茶",
+        "效果绝佳"
+      ],
+      "actor": "来悲粗茶",
+      "move": null,
+      "target": null,
+      "damage": null,
+      "effect": "效果绝佳",
+      "uncertain": false,
+      "confidence": 1.0
+    },
+    {
+      "kind": "move_used",
+      "frame_index": 31650,
+      "timestamp": 1055.0,
+      "raw_text": [
+        "铝钢桥龙使出了",
+        "电光束"
+      ],
+      "actor": "铝钢桥龙",
+      "move": "电光束",
+      "target": null,
+      "damage": null,
+      "effect": null,
+      "uncertain": false,
+      "confidence": 1.0
+    },
+    {
+      "kind": "effect",
+      "frame_index": 31845,
+      "timestamp": 1061.5,
+      "raw_text": [
+        "铝钢桥龙",
+        "吸收了电力"
+      ],
+      "actor": "铝钢桥龙",
+      "move": null,
+      "target": null,
+      "damage": null,
+      "effect": "吸收了电力",
+      "uncertain": false,
+      "confidence": 1.0
+    },
+    {
+      "kind": "stat_change",
+      "frame_index": 31920,
+      "timestamp": 1064.0,
+      "raw_text": [
+        "铝钢桥龙的",
+        "特攻提高了"
+      ],
+      "actor": "铝钢桥龙",
+      "move": null,
+      "target": null,
+      "damage": null,
+      "effect": "特攻提高了",
+      "uncertain": false,
+      "confidence": 1.0
+    },
+    {
+      "kind": "effect",
+      "frame_index": 32130,
+      "timestamp": 1071.0,
+      "raw_text": [
+        "对对手的幽尾玄鱼",
+        "效果绝佳"
+      ],
+      "actor": "幽尾玄鱼",
+      "move": null,
+      "target": null,
+      "damage": null,
+      "effect": "效果绝佳",
+      "uncertain": false,
+      "confidence": 1.0
+    },
+    {
+      "kind": "effect",
+      "frame_index": 32175,
+      "timestamp": 1072.5,
+      "raw_text": [
+        "对手的幽尾玄鱼倒下了"
+      ],
+      "actor": "幽尾玄鱼",
+      "move": null,
+      "target": null,
+      "damage": null,
+      "effect": "对手的幽尾玄鱼倒下了",
+      "uncertain": false,
+      "confidence": 1.0
+    },
+    {
+      "kind": "effect",
+      "frame_index": 32655,
+      "timestamp": 1088.5,
+      "raw_text": [
+        "上吧！长耳兔"
+      ],
+      "actor": "长耳兔",
+      "move": null,
+      "target": null,
+      "damage": null,
+      "effect": "上吧！长耳兔",
+      "uncertain": false,
+      "confidence": 1.0
+    },
+    {
+      "kind": "mega",
+      "frame_index": 33870,
+      "timestamp": 1129.0,
+      "raw_text": [
+        "长耳兔超级进化成了",
+        "超级长耳兔"
+      ],
+      "actor": null,
+      "move": null,
+      "target": null,
+      "damage": null,
+      "effect": "长耳兔超级进化成了",
+      "uncertain": false,
+      "confidence": 1.0
+    },
+    {
+      "kind": "move_used",
+      "frame_index": 33930,
+      "timestamp": 1131.0,
+      "raw_text": [
+        "长耳兔使出了",
+        "守住"
+      ],
+      "actor": "长耳兔",
+      "move": "守住",
+      "target": null,
+      "damage": null,
+      "effect": null,
+      "uncertain": false,
+      "confidence": 1.0
+    },
+    {
+      "kind": "effect",
+      "frame_index": 34035,
+      "timestamp": 1134.5,
+      "raw_text": [
+        "长耳兔",
+        "摆出了防守的架势"
+      ],
+      "actor": "长耳兔",
+      "move": null,
+      "target": null,
+      "damage": null,
+      "effect": "摆出了防守的架势",
+      "uncertain": false,
+      "confidence": 1.0
+    },
+    {
+      "kind": "move_used",
+      "frame_index": 34095,
+      "timestamp": 1136.5,
+      "raw_text": [
+        "对手的烈箭鹰使出了",
+        "快速防守"
+      ],
+      "actor": "烈箭鹰",
+      "move": "快速防守",
+      "target": null,
+      "damage": null,
+      "effect": null,
+      "uncertain": false,
+      "confidence": 1.0
+    },
+    {
+      "kind": "effect",
+      "frame_index": 34170,
+      "timestamp": 1139.0,
+      "raw_text": [
+        "对手周围正受到",
+        "快速防守的保护"
+      ],
+      "actor": null,
+      "move": null,
+      "target": null,
+      "damage": null,
+      "effect": "快速防守的保护",
+      "uncertain": false,
+      "confidence": 1.0
+    },
+    {
+      "kind": "effect",
+      "frame_index": 34395,
+      "timestamp": 1146.5,
+      "raw_text": [
+        "对铝钢桥龙",
+        "效果绝佳"
+      ],
+      "actor": "铝钢桥龙",
+      "move": null,
+      "target": null,
+      "damage": null,
+      "effect": "效果绝佳",
+      "uncertain": false,
+      "confidence": 1.0
+    },
+    {
+      "kind": "stat_change",
+      "frame_index": 34485,
+      "timestamp": 1149.5,
+      "raw_text": [
+        "铝钢桥龙的",
+        "防御提高了",
+        "防御提高了"
+      ],
+      "actor": "铝钢桥龙",
+      "move": null,
+      "target": null,
+      "damage": null,
+      "effect": "防御提高了",
+      "uncertain": false,
+      "confidence": 1.0
+    },
+    {
+      "kind": "move_used",
+      "frame_index": 34545,
+      "timestamp": 1151.5,
+      "raw_text": [
+        "铝钢桥龙使出了",
+        "电光束"
+      ],
+      "actor": "铝钢桥龙",
+      "move": "电光束",
+      "target": null,
+      "damage": null,
+      "effect": null,
+      "uncertain": false,
+      "confidence": 1.0
+    },
+    {
+      "kind": "effect",
+      "frame_index": 34755,
+      "timestamp": 1158.5,
+      "raw_text": [
+        "铝钢桥龙",
+        "吸收了电力",
+        "吸收了电力"
+      ],
+      "actor": "铝钢桥龙",
+      "move": null,
+      "target": null,
+      "damage": null,
+      "effect": "吸收了电力",
+      "uncertain": false,
+      "confidence": 1.0
+    },
+    {
+      "kind": "stat_change",
+      "frame_index": 34800,
+      "timestamp": 1160.0,
+      "raw_text": [
+        "铝钢桥龙的",
+        "特攻提高了"
+      ],
+      "actor": "铝钢桥龙",
+      "move": null,
+      "target": null,
+      "damage": null,
+      "effect": "特攻提高了",
+      "uncertain": false,
+      "confidence": 1.0
+    },
+    {
+      "kind": "effect",
+      "frame_index": 35040,
+      "timestamp": 1168.0,
+      "raw_text": [
+        "对对手的钢铠鸦",
+        "效果绝佳"
+      ],
+      "actor": "钢铠鸦",
+      "move": null,
+      "target": null,
+      "damage": null,
+      "effect": "效果绝佳",
+      "uncertain": false,
+      "confidence": 1.0
+    },
+    {
+      "kind": "effect",
+      "frame_index": 35130,
+      "timestamp": 1171.0,
+      "raw_text": [
+        "对手的钢铠鸦倒下了"
+      ],
+      "actor": "钢铠鸦",
+      "move": null,
+      "target": null,
+      "damage": null,
+      "effect": "对手的钢铠鸦倒下了",
+      "uncertain": false,
+      "confidence": 1.0
+    },
+    {
+      "kind": "effect",
+      "frame_index": 35430,
+      "timestamp": 1181.0,
+      "raw_text": [
+        "对手的顺风停止了"
+      ],
+      "actor": null,
+      "move": null,
+      "target": null,
+      "damage": null,
+      "effect": "对手的顺风停止了",
+      "uncertain": false,
+      "confidence": 1.0
+    },
+    {
+      "kind": "effect",
+      "frame_index": 39750,
+      "timestamp": 1325.0,
+      "raw_text": [
+        "大嘴鸥",
+        "回来"
+      ],
+      "actor": "大嘴鸥",
+      "move": null,
+      "target": null,
+      "damage": null,
+      "effect": "回来",
+      "uncertain": false,
+      "confidence": 1.0
+    },
+    {
+      "kind": "effect",
+      "frame_index": 39825,
+      "timestamp": 1327.5,
+      "raw_text": [
+        "上吧！巨钳螳螂"
+      ],
+      "actor": "巨钳螳螂",
+      "move": null,
+      "target": null,
+      "damage": null,
+      "effect": "上吧！巨钳螳螂",
+      "uncertain": false,
+      "confidence": 1.0
+    },
+    {
+      "kind": "stat_change",
+      "frame_index": 40935,
+      "timestamp": 1364.5,
+      "raw_text": [
+        "对手的の的",
+        "速度降低了"
+      ],
+      "actor": null,
+      "move": null,
+      "target": null,
+      "damage": null,
+      "effect": "速度降低了",
+      "uncertain": true,
+      "confidence": 1.0
+    },
+    {
+      "kind": "effect",
+      "frame_index": 42840,
+      "timestamp": 1428.0,
+      "raw_text": [
+        "对手的洛托姆",
+        "在攻击中守护住了自己"
+      ],
+      "actor": "洛托姆",
+      "move": null,
+      "target": null,
+      "damage": null,
+      "effect": "在攻击中守护住了自己",
+      "uncertain": false,
+      "confidence": 1.0
+    },
+    {
+      "kind": "move_used",
+      "frame_index": 49575,
+      "timestamp": 1652.5,
+      "raw_text": [
+        "铝钢桥龙使出了",
+        "电光束"
+      ],
+      "actor": "铝钢桥龙",
+      "move": "电光束",
+      "target": null,
+      "damage": null,
+      "effect": null,
+      "uncertain": false,
+      "confidence": 1.0
+    },
+    {
+      "kind": "effect",
+      "frame_index": 51345,
+      "timestamp": 1711.5,
+      "raw_text": [
+        "来悲粗茶倒下了"
+      ],
+      "actor": "来悲粗茶",
+      "move": null,
+      "target": null,
+      "damage": null,
+      "effect": "来悲粗茶倒下了",
+      "uncertain": false,
+      "confidence": 1.0
+    },
+    {
+      "kind": "effect",
+      "frame_index": 55335,
+      "timestamp": 1844.5,
+      "raw_text": [
+        "对对手的幽尾玄鱼",
+        "效果绝佳"
+      ],
+      "actor": "幽尾玄鱼",
+      "move": null,
+      "target": null,
+      "damage": null,
+      "effect": "效果绝佳",
+      "uncertain": false,
+      "confidence": 1.0
+    },
+    {
+      "kind": "move_used",
+      "frame_index": 62445,
+      "timestamp": 2081.5,
+      "raw_text": [
+        "炽焰咆哮虎使出了",
+        "击掌奇袭"
+      ],
+      "actor": "炽焰咆哮虎",
+      "move": "击掌奇袭",
+      "target": null,
+      "damage": null,
+      "effect": null,
+      "uncertain": false,
+      "confidence": 1.0
+    },
+    {
+      "kind": "effect",
+      "frame_index": 66000,
+      "timestamp": 2200.0,
+      "raw_text": [
+        "来悲粗茶",
+        "回来"
+      ],
+      "actor": "来悲粗茶",
+      "move": null,
+      "target": null,
+      "damage": null,
+      "effect": "回来",
+      "uncertain": false,
+      "confidence": 1.0
+    },
+    {
+      "kind": "move_used",
+      "frame_index": 68535,
+      "timestamp": 2284.5,
+      "raw_text": [
+        "巨钳螳螂使出了",
+        "守住"
+      ],
+      "actor": "巨钳螳螂",
+      "move": "守住",
+      "target": null,
+      "damage": null,
+      "effect": null,
+      "uncertain": false,
+      "confidence": 1.0
+    },
+    {
+      "kind": "stat_change",
+      "frame_index": 70590,
+      "timestamp": 2353.0,
+      "raw_text": [
+        "对手的幽尾玄鱼的",
+        "攻击降低了"
+      ],
+      "actor": "幽尾玄鱼",
+      "move": null,
+      "target": null,
+      "damage": null,
+      "effect": "攻击降低了",
+      "uncertain": false,
+      "confidence": 1.0
+    },
+    {
+      "kind": "effect",
+      "frame_index": 76740,
+      "timestamp": 2558.0,
+      "raw_text": [
+        "对对手的幽尾玄鱼",
+        "效果不好",
+        "效果不好"
+      ],
+      "actor": "幽尾玄鱼",
+      "move": null,
+      "target": null,
+      "damage": null,
+      "effect": "效果不好",
+      "uncertain": false,
+      "confidence": 1.0
+    },
+    {
+      "kind": "stat_change",
+      "frame_index": 88650,
+      "timestamp": 2955.0,
+      "raw_text": [
+        "对手的仆刀将军的",
+        "攻击大幅提高了"
+      ],
+      "actor": "仆刀将军",
+      "move": null,
+      "target": null,
+      "damage": null,
+      "effect": "攻击大幅提高了",
+      "uncertain": false,
+      "confidence": 1.0
+    },
+    {
+      "kind": "move_used",
+      "frame_index": 90450,
+      "timestamp": 3015.0,
+      "raw_text": [
+        "对手的仆刀将军使出了",
+        "守住"
+      ],
+      "actor": "仆刀将军",
+      "move": "守住",
+      "target": null,
+      "damage": null,
+      "effect": null,
+      "uncertain": false,
+      "confidence": 1.0
+    },
+    {
+      "kind": "move_used",
+      "frame_index": 99585,
+      "timestamp": 3319.5,
+      "raw_text": [
+        "铝钢桥龙使出了",
+        "加农光炮"
+      ],
+      "actor": "铝钢桥龙",
+      "move": "加农光炮",
+      "target": null,
+      "damage": null,
+      "effect": null,
+      "uncertain": false,
+      "confidence": 1.0
+    }
+  ],
+  "hp_observations": [
+    {
+      "frame_index": 24765,
+      "timestamp": 825.5,
+      "side": "player1",
+      "slot": "active",
+      "pokemon": null,
+      "current_hp": null,
+      "max_hp": null,
+      "percent": 25,
+      "confidence": 0.58,
+      "raw_text": [
+        "hp-bar-estimate:59/234"
+      ]
+    },
+    {
+      "frame_index": 25950,
+      "timestamp": 865.0,
+      "side": "player1",
+      "slot": "active",
+      "pokemon": null,
+      "current_hp": null,
+      "max_hp": null,
+      "percent": 21,
+      "confidence": 0.58,
+      "raw_text": [
+        "hp-bar-estimate:48/234"
+      ]
+    },
+    {
+      "frame_index": 26430,
+      "timestamp": 881.0,
+      "side": "player2",
+      "slot": "active",
+      "pokemon": "沙奈朵",
+      "current_hp": null,
+      "max_hp": null,
+      "percent": 9,
+      "confidence": 0.9976176669200261,
+      "raw_text": [
+        "沙奈朵",
+        "9%"
+      ]
+    },
+    {
+      "frame_index": 29595,
+      "timestamp": 986.5,
+      "side": "player2",
+      "slot": "active",
+      "pokemon": "沙奈朵",
+      "current_hp": null,
+      "max_hp": null,
+      "percent": 0,
+      "confidence": 0.9951678415139515,
+      "raw_text": [
+        "沙奈朵",
+        "0%"
+      ]
+    },
+    {
+      "frame_index": 31080,
+      "timestamp": 1036.0,
+      "side": "player1",
+      "slot": "active",
+      "pokemon": "来悲粗茶",
+      "current_hp": 84,
+      "max_hp": 178,
+      "percent": 47,
+      "confidence": 0.9672546113530796,
+      "raw_text": [
+        "来悲粗茶",
+        "84/178"
+      ]
+    },
+    {
+      "frame_index": 31530,
+      "timestamp": 1051.0,
+      "side": "player1",
+      "slot": "active",
+      "pokemon": "来悲粗茶",
+      "current_hp": 0,
+      "max_hp": 178,
+      "percent": 0,
+      "confidence": 0.9700361490249634,
+      "raw_text": [
+        "来悲粗茶",
+        "0/178"
+      ]
+    },
+    {
+      "frame_index": 32130,
+      "timestamp": 1071.0,
+      "side": "player2",
+      "slot": "active",
+      "pokemon": "幽尾玄鱼",
+      "current_hp": null,
+      "max_hp": null,
+      "percent": 0,
+      "confidence": 0.9856950044631958,
+      "raw_text": [
+        "幽尾玄鱼",
+        "0%"
+      ]
+    },
+    {
+      "frame_index": 34395,
+      "timestamp": 1146.5,
+      "side": "player1",
+      "slot": "ally",
+      "pokemon": "铝钢桥龙",
+      "current_hp": 33,
+      "max_hp": 197,
+      "percent": 17,
+      "confidence": 0.9967369139194489,
+      "raw_text": [
+        "铝钢桥龙",
+        "33/197"
+      ]
+    },
+    {
+      "frame_index": 35040,
+      "timestamp": 1168.0,
+      "side": "player2",
+      "slot": "active",
+      "pokemon": "钢铠鸦",
+      "current_hp": null,
+      "max_hp": null,
+      "percent": 0,
+      "confidence": 0.9593473523855209,
+      "raw_text": [
+        "钢铠鸦",
+        "0%"
+      ]
+    },
+    {
+      "frame_index": 40935,
+      "timestamp": 1364.5,
+      "side": "player2",
+      "slot": "active",
+      "pokemon": null,
+      "current_hp": null,
+      "max_hp": null,
+      "percent": 48,
+      "confidence": 0.58,
+      "raw_text": [
+        "hp-bar-estimate:112/234"
+      ]
+    },
+    {
+      "frame_index": 42840,
+      "timestamp": 1428.0,
+      "side": "player2",
+      "slot": "active",
+      "pokemon": null,
+      "current_hp": null,
+      "max_hp": null,
+      "percent": 49,
+      "confidence": 0.58,
+      "raw_text": [
+        "hp-bar-estimate:114/234"
+      ]
+    },
+    {
+      "frame_index": 49575,
+      "timestamp": 1652.5,
+      "side": "player2",
+      "slot": "active",
+      "pokemon": null,
+      "current_hp": null,
+      "max_hp": null,
+      "percent": 48,
+      "confidence": 0.58,
+      "raw_text": [
+        "hp-bar-estimate:112/234"
+      ]
+    },
+    {
+      "frame_index": 55335,
+      "timestamp": 1844.5,
+      "side": "player2",
+      "slot": "active",
+      "pokemon": "幽尾玄鱼",
+      "current_hp": null,
+      "max_hp": null,
+      "percent": 0,
+      "confidence": 0.9860418066382408,
+      "raw_text": [
+        "幽尾玄鱼",
+        "0%"
+      ]
+    },
+    {
+      "frame_index": 68535,
+      "timestamp": 2284.5,
+      "side": "player2",
+      "slot": "ally",
+      "pokemon": null,
+      "current_hp": null,
+      "max_hp": null,
+      "percent": 32,
+      "confidence": 0.58,
+      "raw_text": [
+        "hp-bar-estimate:76/234"
+      ]
+    },
+    {
+      "frame_index": 90450,
+      "timestamp": 3015.0,
+      "side": "player1",
+      "slot": "ally",
+      "pokemon": null,
+      "current_hp": null,
+      "max_hp": null,
+      "percent": 26,
+      "confidence": 0.58,
+      "raw_text": [
+        "hp-bar-estimate:62/234"
+      ]
+    },
+    {
+      "frame_index": 90450,
+      "timestamp": 3015.0,
+      "side": "player2",
+      "slot": "ally",
+      "pokemon": null,
+      "current_hp": null,
+      "max_hp": null,
+      "percent": 41,
+      "confidence": 0.58,
+      "raw_text": [
+        "hp-bar-estimate:97/234"
+      ]
+    }
+  ],
+  "damage_links": [],
+  "state_snapshots": [
+    {
+      "frame_index": 24765,
+      "timestamp": 825.5,
+      "slots": [
+        {
+          "side": "player1",
+          "slot": "active",
+          "pokemon": null,
+          "current_hp": null,
+          "max_hp": null,
+          "percent": 25,
+          "last_damage": null,
+          "last_observed_frame": 24765,
+          "last_observed_timestamp": 825.5,
+          "confidence": 0.58
+        }
+      ],
+      "damage_links": []
+    },
+    {
+      "frame_index": 25950,
+      "timestamp": 865.0,
+      "slots": [
+        {
+          "side": "player1",
+          "slot": "active",
+          "pokemon": null,
+          "current_hp": null,
+          "max_hp": null,
+          "percent": 21,
+          "last_damage": null,
+          "last_observed_frame": 25950,
+          "last_observed_timestamp": 865.0,
+          "confidence": 0.58
+        }
+      ],
+      "damage_links": []
+    },
+    {
+      "frame_index": 26430,
+      "timestamp": 881.0,
+      "slots": [
+        {
+          "side": "player1",
+          "slot": "active",
+          "pokemon": null,
+          "current_hp": null,
+          "max_hp": null,
+          "percent": 21,
+          "last_damage": null,
+          "last_observed_frame": 25950,
+          "last_observed_timestamp": 865.0,
+          "confidence": 0.58
+        },
+        {
+          "side": "player2",
+          "slot": "active",
+          "pokemon": "沙奈朵",
+          "current_hp": null,
+          "max_hp": null,
+          "percent": 9,
+          "last_damage": null,
+          "last_observed_frame": 26430,
+          "last_observed_timestamp": 881.0,
+          "confidence": 0.9976176669200261
+        }
+      ],
+      "damage_links": []
+    },
+    {
+      "frame_index": 29595,
+      "timestamp": 986.5,
+      "slots": [
+        {
+          "side": "player1",
+          "slot": "active",
+          "pokemon": null,
+          "current_hp": null,
+          "max_hp": null,
+          "percent": 21,
+          "last_damage": null,
+          "last_observed_frame": 25950,
+          "last_observed_timestamp": 865.0,
+          "confidence": 0.58
+        },
+        {
+          "side": "player2",
+          "slot": "active",
+          "pokemon": "沙奈朵",
+          "current_hp": null,
+          "max_hp": null,
+          "percent": 0,
+          "last_damage": null,
+          "last_observed_frame": 29595,
+          "last_observed_timestamp": 986.5,
+          "confidence": 0.9951678415139515
+        }
+      ],
+      "damage_links": []
+    },
+    {
+      "frame_index": 31080,
+      "timestamp": 1036.0,
+      "slots": [
+        {
+          "side": "player1",
+          "slot": "active",
+          "pokemon": "来悲粗茶",
+          "current_hp": 84,
+          "max_hp": 178,
+          "percent": 47,
+          "last_damage": null,
+          "last_observed_frame": 31080,
+          "last_observed_timestamp": 1036.0,
+          "confidence": 0.9672546113530796
+        },
+        {
+          "side": "player2",
+          "slot": "active",
+          "pokemon": "沙奈朵",
+          "current_hp": null,
+          "max_hp": null,
+          "percent": 0,
+          "last_damage": null,
+          "last_observed_frame": 29595,
+          "last_observed_timestamp": 986.5,
+          "confidence": 0.9951678415139515
+        }
+      ],
+      "damage_links": []
+    },
+    {
+      "frame_index": 31530,
+      "timestamp": 1051.0,
+      "slots": [
+        {
+          "side": "player1",
+          "slot": "active",
+          "pokemon": "来悲粗茶",
+          "current_hp": 0,
+          "max_hp": 178,
+          "percent": 0,
+          "last_damage": null,
+          "last_observed_frame": 31530,
+          "last_observed_timestamp": 1051.0,
+          "confidence": 0.9700361490249634
+        },
+        {
+          "side": "player2",
+          "slot": "active",
+          "pokemon": "沙奈朵",
+          "current_hp": null,
+          "max_hp": null,
+          "percent": 0,
+          "last_damage": null,
+          "last_observed_frame": 29595,
+          "last_observed_timestamp": 986.5,
+          "confidence": 0.9951678415139515
+        }
+      ],
+      "damage_links": []
+    },
+    {
+      "frame_index": 32130,
+      "timestamp": 1071.0,
+      "slots": [
+        {
+          "side": "player1",
+          "slot": "active",
+          "pokemon": "来悲粗茶",
+          "current_hp": 0,
+          "max_hp": 178,
+          "percent": 0,
+          "last_damage": null,
+          "last_observed_frame": 31530,
+          "last_observed_timestamp": 1051.0,
+          "confidence": 0.9700361490249634
+        },
+        {
+          "side": "player2",
+          "slot": "active",
+          "pokemon": "幽尾玄鱼",
+          "current_hp": null,
+          "max_hp": null,
+          "percent": 0,
+          "last_damage": null,
+          "last_observed_frame": 32130,
+          "last_observed_timestamp": 1071.0,
+          "confidence": 0.9856950044631958
+        }
+      ],
+      "damage_links": []
+    },
+    {
+      "frame_index": 34395,
+      "timestamp": 1146.5,
+      "slots": [
+        {
+          "side": "player1",
+          "slot": "active",
+          "pokemon": "来悲粗茶",
+          "current_hp": 0,
+          "max_hp": 178,
+          "percent": 0,
+          "last_damage": null,
+          "last_observed_frame": 31530,
+          "last_observed_timestamp": 1051.0,
+          "confidence": 0.9700361490249634
+        },
+        {
+          "side": "player1",
+          "slot": "ally",
+          "pokemon": "铝钢桥龙",
+          "current_hp": 33,
+          "max_hp": 197,
+          "percent": 17,
+          "last_damage": null,
+          "last_observed_frame": 34395,
+          "last_observed_timestamp": 1146.5,
+          "confidence": 0.9967369139194489
+        },
+        {
+          "side": "player2",
+          "slot": "active",
+          "pokemon": "幽尾玄鱼",
+          "current_hp": null,
+          "max_hp": null,
+          "percent": 0,
+          "last_damage": null,
+          "last_observed_frame": 32130,
+          "last_observed_timestamp": 1071.0,
+          "confidence": 0.9856950044631958
+        }
+      ],
+      "damage_links": []
+    },
+    {
+      "frame_index": 35040,
+      "timestamp": 1168.0,
+      "slots": [
+        {
+          "side": "player1",
+          "slot": "active",
+          "pokemon": "来悲粗茶",
+          "current_hp": 0,
+          "max_hp": 178,
+          "percent": 0,
+          "last_damage": null,
+          "last_observed_frame": 31530,
+          "last_observed_timestamp": 1051.0,
+          "confidence": 0.9700361490249634
+        },
+        {
+          "side": "player1",
+          "slot": "ally",
+          "pokemon": "铝钢桥龙",
+          "current_hp": 33,
+          "max_hp": 197,
+          "percent": 17,
+          "last_damage": null,
+          "last_observed_frame": 34395,
+          "last_observed_timestamp": 1146.5,
+          "confidence": 0.9967369139194489
+        },
+        {
+          "side": "player2",
+          "slot": "active",
+          "pokemon": "钢铠鸦",
+          "current_hp": null,
+          "max_hp": null,
+          "percent": 0,
+          "last_damage": null,
+          "last_observed_frame": 35040,
+          "last_observed_timestamp": 1168.0,
+          "confidence": 0.9593473523855209
+        }
+      ],
+      "damage_links": []
+    },
+    {
+      "frame_index": 40935,
+      "timestamp": 1364.5,
+      "slots": [
+        {
+          "side": "player1",
+          "slot": "active",
+          "pokemon": "来悲粗茶",
+          "current_hp": 0,
+          "max_hp": 178,
+          "percent": 0,
+          "last_damage": null,
+          "last_observed_frame": 31530,
+          "last_observed_timestamp": 1051.0,
+          "confidence": 0.9700361490249634
+        },
+        {
+          "side": "player1",
+          "slot": "ally",
+          "pokemon": "铝钢桥龙",
+          "current_hp": 33,
+          "max_hp": 197,
+          "percent": 17,
+          "last_damage": null,
+          "last_observed_frame": 34395,
+          "last_observed_timestamp": 1146.5,
+          "confidence": 0.9967369139194489
+        },
+        {
+          "side": "player2",
+          "slot": "active",
+          "pokemon": "钢铠鸦",
+          "current_hp": null,
+          "max_hp": null,
+          "percent": 48,
+          "last_damage": null,
+          "last_observed_frame": 40935,
+          "last_observed_timestamp": 1364.5,
+          "confidence": 0.58
+        }
+      ],
+      "damage_links": []
+    },
+    {
+      "frame_index": 42840,
+      "timestamp": 1428.0,
+      "slots": [
+        {
+          "side": "player1",
+          "slot": "active",
+          "pokemon": "来悲粗茶",
+          "current_hp": 0,
+          "max_hp": 178,
+          "percent": 0,
+          "last_damage": null,
+          "last_observed_frame": 31530,
+          "last_observed_timestamp": 1051.0,
+          "confidence": 0.9700361490249634
+        },
+        {
+          "side": "player1",
+          "slot": "ally",
+          "pokemon": "铝钢桥龙",
+          "current_hp": 33,
+          "max_hp": 197,
+          "percent": 17,
+          "last_damage": null,
+          "last_observed_frame": 34395,
+          "last_observed_timestamp": 1146.5,
+          "confidence": 0.9967369139194489
+        },
+        {
+          "side": "player2",
+          "slot": "active",
+          "pokemon": "钢铠鸦",
+          "current_hp": null,
+          "max_hp": null,
+          "percent": 49,
+          "last_damage": null,
+          "last_observed_frame": 42840,
+          "last_observed_timestamp": 1428.0,
+          "confidence": 0.58
+        }
+      ],
+      "damage_links": []
+    },
+    {
+      "frame_index": 49575,
+      "timestamp": 1652.5,
+      "slots": [
+        {
+          "side": "player1",
+          "slot": "active",
+          "pokemon": "来悲粗茶",
+          "current_hp": 0,
+          "max_hp": 178,
+          "percent": 0,
+          "last_damage": null,
+          "last_observed_frame": 31530,
+          "last_observed_timestamp": 1051.0,
+          "confidence": 0.9700361490249634
+        },
+        {
+          "side": "player1",
+          "slot": "ally",
+          "pokemon": "铝钢桥龙",
+          "current_hp": 33,
+          "max_hp": 197,
+          "percent": 17,
+          "last_damage": null,
+          "last_observed_frame": 34395,
+          "last_observed_timestamp": 1146.5,
+          "confidence": 0.9967369139194489
+        },
+        {
+          "side": "player2",
+          "slot": "active",
+          "pokemon": "钢铠鸦",
+          "current_hp": null,
+          "max_hp": null,
+          "percent": 48,
+          "last_damage": null,
+          "last_observed_frame": 49575,
+          "last_observed_timestamp": 1652.5,
+          "confidence": 0.58
+        }
+      ],
+      "damage_links": []
+    },
+    {
+      "frame_index": 55335,
+      "timestamp": 1844.5,
+      "slots": [
+        {
+          "side": "player1",
+          "slot": "active",
+          "pokemon": "来悲粗茶",
+          "current_hp": 0,
+          "max_hp": 178,
+          "percent": 0,
+          "last_damage": null,
+          "last_observed_frame": 31530,
+          "last_observed_timestamp": 1051.0,
+          "confidence": 0.9700361490249634
+        },
+        {
+          "side": "player1",
+          "slot": "ally",
+          "pokemon": "铝钢桥龙",
+          "current_hp": 33,
+          "max_hp": 197,
+          "percent": 17,
+          "last_damage": null,
+          "last_observed_frame": 34395,
+          "last_observed_timestamp": 1146.5,
+          "confidence": 0.9967369139194489
+        },
+        {
+          "side": "player2",
+          "slot": "active",
+          "pokemon": "幽尾玄鱼",
+          "current_hp": null,
+          "max_hp": null,
+          "percent": 0,
+          "last_damage": null,
+          "last_observed_frame": 55335,
+          "last_observed_timestamp": 1844.5,
+          "confidence": 0.9860418066382408
+        }
+      ],
+      "damage_links": []
+    },
+    {
+      "frame_index": 68535,
+      "timestamp": 2284.5,
+      "slots": [
+        {
+          "side": "player1",
+          "slot": "active",
+          "pokemon": "来悲粗茶",
+          "current_hp": 0,
+          "max_hp": 178,
+          "percent": 0,
+          "last_damage": null,
+          "last_observed_frame": 31530,
+          "last_observed_timestamp": 1051.0,
+          "confidence": 0.9700361490249634
+        },
+        {
+          "side": "player1",
+          "slot": "ally",
+          "pokemon": "铝钢桥龙",
+          "current_hp": 33,
+          "max_hp": 197,
+          "percent": 17,
+          "last_damage": null,
+          "last_observed_frame": 34395,
+          "last_observed_timestamp": 1146.5,
+          "confidence": 0.9967369139194489
+        },
+        {
+          "side": "player2",
+          "slot": "active",
+          "pokemon": "幽尾玄鱼",
+          "current_hp": null,
+          "max_hp": null,
+          "percent": 0,
+          "last_damage": null,
+          "last_observed_frame": 55335,
+          "last_observed_timestamp": 1844.5,
+          "confidence": 0.9860418066382408
+        },
+        {
+          "side": "player2",
+          "slot": "ally",
+          "pokemon": null,
+          "current_hp": null,
+          "max_hp": null,
+          "percent": 32,
+          "last_damage": null,
+          "last_observed_frame": 68535,
+          "last_observed_timestamp": 2284.5,
+          "confidence": 0.58
+        }
+      ],
+      "damage_links": []
+    },
+    {
+      "frame_index": 90450,
+      "timestamp": 3015.0,
+      "slots": [
+        {
+          "side": "player1",
+          "slot": "active",
+          "pokemon": "来悲粗茶",
+          "current_hp": 0,
+          "max_hp": 178,
+          "percent": 0,
+          "last_damage": null,
+          "last_observed_frame": 31530,
+          "last_observed_timestamp": 1051.0,
+          "confidence": 0.9700361490249634
+        },
+        {
+          "side": "player1",
+          "slot": "ally",
+          "pokemon": "铝钢桥龙",
+          "current_hp": null,
+          "max_hp": null,
+          "percent": 26,
+          "last_damage": null,
+          "last_observed_frame": 90450,
+          "last_observed_timestamp": 3015.0,
+          "confidence": 0.58
+        },
+        {
+          "side": "player2",
+          "slot": "active",
+          "pokemon": "幽尾玄鱼",
+          "current_hp": null,
+          "max_hp": null,
+          "percent": 0,
+          "last_damage": null,
+          "last_observed_frame": 55335,
+          "last_observed_timestamp": 1844.5,
+          "confidence": 0.9860418066382408
+        },
+        {
+          "side": "player2",
+          "slot": "ally",
+          "pokemon": null,
+          "current_hp": null,
+          "max_hp": null,
+          "percent": 41,
+          "last_damage": null,
+          "last_observed_frame": 90450,
+          "last_observed_timestamp": 3015.0,
+          "confidence": 0.58
+        }
+      ],
+      "damage_links": []
+    }
+  ],
+  "turns": [
+    {
+      "index": 0,
+      "game_turn": 1,
+      "actor_pokemon": "烈箭鹰",
+      "move": "快速防守",
+      "target_pokemon": null,
+      "damage": null,
+      "crit_flag": false,
+      "miss_flag": false,
+      "faint_event": null,
+      "narrative_events": [],
+      "weather_events": [],
+      "terrain_events": [],
+      "mega_events": [
+        "对手的沙奈朵超级进化成了"
+      ],
+      "frame_range": [
+        23730,
+        23805
+      ],
+      "confidence": 1.0,
+      "uncertain": false
+    },
+    {
+      "index": 1,
+      "game_turn": 1,
+      "actor_pokemon": null,
+      "move": "巨声",
+      "target_pokemon": null,
+      "damage": null,
+      "crit_flag": false,
+      "miss_flag": false,
+      "faint_event": null,
+      "narrative_events": [],
+      "weather_events": [],
+      "terrain_events": [],
+      "mega_events": [],
+      "frame_range": [
+        23970,
+        23970
+      ],
+      "confidence": 0.6528809294007183,
+      "uncertain": true
+    },
+    {
+      "index": 2,
+      "game_turn": 1,
+      "actor_pokemon": null,
+      "move": "电光",
+      "target_pokemon": null,
+      "damage": null,
+      "crit_flag": false,
+      "miss_flag": false,
+      "faint_event": null,
+      "narrative_events": [],
+      "weather_events": [],
+      "terrain_events": [],
+      "mega_events": [],
+      "frame_range": [
+        24270,
+        24270
+      ],
+      "confidence": 0.6791308037936687,
+      "uncertain": true
+    },
+    {
+      "index": 3,
+      "game_turn": 1,
+      "actor_pokemon": null,
+      "move": null,
+      "target_pokemon": null,
+      "damage": null,
+      "crit_flag": false,
+      "miss_flag": false,
+      "faint_event": null,
+      "narrative_events": [
+        "效果绝佳",
+        "效果绝佳！"
+      ],
+      "weather_events": [],
+      "terrain_events": [],
+      "mega_events": [],
+      "frame_range": [
+        24765,
+        24765
+      ],
+      "confidence": 0.6928091651201247,
+      "uncertain": true
+    },
+    {
+      "index": 4,
+      "game_turn": 1,
+      "actor_pokemon": "大嘴鸥",
+      "move": "广域防守",
+      "target_pokemon": null,
+      "damage": null,
+      "crit_flag": false,
+      "miss_flag": false,
+      "faint_event": null,
+      "narrative_events": [],
+      "weather_events": [],
+      "terrain_events": [],
+      "mega_events": [],
+      "frame_range": [
+        25620,
+        25620
+      ],
+      "confidence": 1.0,
+      "uncertain": false
+    },
+    {
+      "index": 5,
+      "game_turn": 1,
+      "actor_pokemon": null,
+      "move": null,
+      "target_pokemon": null,
+      "damage": null,
+      "crit_flag": false,
+      "miss_flag": false,
+      "faint_event": null,
+      "narrative_events": [
+        "吹起了顺风"
+      ],
+      "weather_events": [],
+      "terrain_events": [],
+      "mega_events": [],
+      "frame_range": [
+        25950,
+        25950
+      ],
+      "confidence": 1.0,
+      "uncertain": false
+    },
+    {
+      "index": 6,
+      "game_turn": 1,
+      "actor_pokemon": null,
+      "move": "精神强念",
+      "target_pokemon": null,
+      "damage": null,
+      "crit_flag": false,
+      "miss_flag": false,
+      "faint_event": null,
+      "narrative_events": [],
+      "weather_events": [],
+      "terrain_events": [],
+      "mega_events": [],
+      "frame_range": [
+        26010,
+        26010
+      ],
+      "confidence": 0.6883150826560126,
+      "uncertain": true
+    },
+    {
+      "index": 7,
+      "game_turn": 1,
+      "actor_pokemon": null,
+      "move": "加农光炮",
+      "target_pokemon": null,
+      "damage": null,
+      "crit_flag": false,
+      "miss_flag": false,
+      "faint_event": null,
+      "narrative_events": [],
+      "weather_events": [],
+      "terrain_events": [],
+      "mega_events": [],
+      "frame_range": [
+        26310,
+        26310
+      ],
+      "confidence": 0.6890842318534851,
+      "uncertain": true
+    },
+    {
+      "index": 8,
+      "game_turn": 1,
+      "actor_pokemon": null,
+      "move": null,
+      "target_pokemon": null,
+      "damage": null,
+      "crit_flag": false,
+      "miss_flag": false,
+      "faint_event": null,
+      "narrative_events": [
+        "效果绝佳",
+        "效果绝佳！"
+      ],
+      "weather_events": [],
+      "terrain_events": [],
+      "mega_events": [],
+      "frame_range": [
+        26430,
+        26430
+      ],
+      "confidence": 0.6952901568677691,
+      "uncertain": true
+    },
+    {
+      "index": 9,
+      "game_turn": 1,
+      "actor_pokemon": null,
+      "move": "守住",
+      "target_pokemon": null,
+      "damage": null,
+      "crit_flag": false,
+      "miss_flag": false,
+      "faint_event": null,
+      "narrative_events": [],
+      "weather_events": [],
+      "terrain_events": [],
+      "mega_events": [],
+      "frame_range": [
+        28515,
+        28515
+      ],
+      "confidence": 0.6656661480665206,
+      "uncertain": true
+    },
+    {
+      "index": 10,
+      "game_turn": 1,
+      "actor_pokemon": null,
+      "move": "双翼",
+      "target_pokemon": null,
+      "damage": null,
+      "crit_flag": false,
+      "miss_flag": false,
+      "faint_event": null,
+      "narrative_events": [],
+      "weather_events": [],
+      "terrain_events": [],
+      "mega_events": [],
+      "frame_range": [
+        28650,
+        28650
+      ],
+      "confidence": 0.6414859354496002,
+      "uncertain": true
+    },
+    {
+      "index": 11,
+      "game_turn": 1,
+      "actor_pokemon": null,
+      "move": "巨声",
+      "target_pokemon": null,
+      "damage": null,
+      "crit_flag": false,
+      "miss_flag": false,
+      "faint_event": null,
+      "narrative_events": [],
+      "weather_events": [],
+      "terrain_events": [],
+      "mega_events": [],
+      "frame_range": [
+        28785,
+        28785
+      ],
+      "confidence": 0.6676712695095274,
+      "uncertain": true
+    },
+    {
+      "index": 12,
+      "game_turn": 1,
+      "actor_pokemon": null,
+      "move": "电光",
+      "target_pokemon": null,
+      "damage": null,
+      "crit_flag": false,
+      "miss_flag": false,
+      "faint_event": null,
+      "narrative_events": [],
+      "weather_events": [],
+      "terrain_events": [],
+      "mega_events": [],
+      "frame_range": [
+        29100,
+        29100
+      ],
+      "confidence": 0.6661674618721007,
+      "uncertain": true
+    },
+    {
+      "index": 13,
+      "game_turn": 1,
+      "actor_pokemon": null,
+      "move": null,
+      "target_pokemon": null,
+      "damage": null,
+      "crit_flag": false,
+      "miss_flag": false,
+      "faint_event": "沙奈朵",
+      "narrative_events": [],
+      "weather_events": [],
+      "terrain_events": [],
+      "mega_events": [],
+      "frame_range": [
+        29595,
+        29595
+      ],
+      "confidence": 0.6881875119606653,
+      "uncertain": true
+    },
+    {
+      "index": 14,
+      "game_turn": 1,
+      "actor_pokemon": null,
+      "move": "扫墓",
+      "target_pokemon": null,
+      "damage": null,
+      "crit_flag": false,
+      "miss_flag": false,
+      "faint_event": null,
+      "narrative_events": [],
+      "weather_events": [],
+      "terrain_events": [],
+      "mega_events": [],
+      "frame_range": [
+        30870,
+        30870
+      ],
+      "confidence": 0.6883828087647755,
+      "uncertain": true
+    },
+    {
+      "index": 15,
+      "game_turn": 1,
+      "actor_pokemon": null,
+      "move": null,
+      "target_pokemon": null,
+      "damage": null,
+      "crit_flag": false,
+      "miss_flag": false,
+      "faint_event": null,
+      "narrative_events": [
+        "效果绝佳",
+        "效果绝佳！"
+      ],
+      "weather_events": [],
+      "terrain_events": [],
+      "mega_events": [],
+      "frame_range": [
+        31080,
+        31080
+      ],
+      "confidence": 0.6855071810881297,
+      "uncertain": true
+    },
+    {
+      "index": 16,
+      "game_turn": 1,
+      "actor_pokemon": null,
+      "move": "双翼",
+      "target_pokemon": null,
+      "damage": null,
+      "crit_flag": false,
+      "miss_flag": false,
+      "faint_event": null,
+      "narrative_events": [],
+      "weather_events": [],
+      "terrain_events": [],
+      "mega_events": [],
+      "frame_range": [
+        31215,
+        31215
+      ],
+      "confidence": 0.680840163760715,
+      "uncertain": true
+    },
+    {
+      "index": 17,
+      "game_turn": 1,
+      "actor_pokemon": null,
+      "move": null,
+      "target_pokemon": null,
+      "damage": null,
+      "crit_flag": false,
+      "miss_flag": false,
+      "faint_event": null,
+      "narrative_events": [
+        "效果绝佳",
+        "效果绝佳！"
+      ],
+      "weather_events": [],
+      "terrain_events": [],
+      "mega_events": [],
+      "frame_range": [
+        31530,
+        31530
+      ],
+      "confidence": 0.6720580514892935,
+      "uncertain": true
+    },
+    {
+      "index": 18,
+      "game_turn": 1,
+      "actor_pokemon": null,
+      "move": "电光",
+      "target_pokemon": null,
+      "damage": null,
+      "crit_flag": false,
+      "miss_flag": false,
+      "faint_event": null,
+      "narrative_events": [],
+      "weather_events": [],
+      "terrain_events": [],
+      "mega_events": [],
+      "frame_range": [
+        31650,
+        31650
+      ],
+      "confidence": 0.6755409555215585,
+      "uncertain": true
+    },
+    {
+      "index": 19,
+      "game_turn": 1,
+      "actor_pokemon": "烈箭鹰",
+      "move": "快速防守",
+      "target_pokemon": null,
+      "damage": null,
+      "crit_flag": false,
+      "miss_flag": false,
+      "faint_event": null,
+      "narrative_events": [],
+      "weather_events": [],
+      "terrain_events": [],
+      "mega_events": [],
+      "frame_range": [
+        34095,
+        34170
+      ],
+      "confidence": 1.0,
+      "uncertain": false
+    },
+    {
+      "index": 20,
+      "game_turn": 1,
+      "actor_pokemon": "铝钢桥龙",
+      "move": "电光",
+      "target_pokemon": null,
+      "damage": null,
+      "crit_flag": false,
+      "miss_flag": false,
+      "faint_event": null,
+      "narrative_events": [
+        "效果绝佳",
+        "效果绝佳！"
+      ],
+      "weather_events": [],
+      "terrain_events": [],
+      "mega_events": [],
+      "frame_range": [
+        34395,
+        34545
+      ],
+      "confidence": 0.687381509616971,
+      "uncertain": true
+    },
+    {
+      "index": 21,
+      "game_turn": 1,
+      "actor_pokemon": null,
+      "move": null,
+      "target_pokemon": null,
+      "damage": null,
+      "crit_flag": false,
+      "miss_flag": false,
+      "faint_event": null,
+      "narrative_events": [
+        "效果绝佳！"
+      ],
+      "weather_events": [],
+      "terrain_events": [],
+      "mega_events": [],
+      "frame_range": [
+        35040,
+        35040
+      ],
+      "confidence": 0.6806051487392849,
+      "uncertain": true
+    },
+    {
+      "index": 22,
+      "game_turn": 1,
+      "actor_pokemon": null,
+      "move": null,
+      "target_pokemon": null,
+      "damage": null,
+      "crit_flag": false,
+      "miss_flag": false,
+      "faint_event": null,
+      "narrative_events": [
+        "对手的顺风停止了"
+      ],
+      "weather_events": [],
+      "terrain_events": [],
+      "mega_events": [],
+      "frame_range": [
+        35430,
+        35430
+      ],
+      "confidence": 1.0,
+      "uncertain": false
+    },
+    {
+      "index": 23,
+      "game_turn": 1,
+      "actor_pokemon": null,
+      "move": "电光",
+      "target_pokemon": null,
+      "damage": null,
+      "crit_flag": false,
+      "miss_flag": false,
+      "faint_event": null,
+      "narrative_events": [],
+      "weather_events": [],
+      "terrain_events": [],
+      "mega_events": [],
+      "frame_range": [
+        49575,
+        49575
+      ],
+      "confidence": 0.6800347052514553,
+      "uncertain": true
+    },
+    {
+      "index": 24,
+      "game_turn": 1,
+      "actor_pokemon": null,
+      "move": null,
+      "target_pokemon": null,
+      "damage": null,
+      "crit_flag": false,
+      "miss_flag": false,
+      "faint_event": null,
+      "narrative_events": [
+        "效果绝佳",
+        "效果绝佳！"
+      ],
+      "weather_events": [],
+      "terrain_events": [],
+      "mega_events": [],
+      "frame_range": [
+        55335,
+        55335
+      ],
+      "confidence": 0.6923133838176727,
+      "uncertain": true
+    },
+    {
+      "index": 25,
+      "game_turn": 1,
+      "actor_pokemon": null,
+      "move": "击掌奇袭",
+      "target_pokemon": null,
+      "damage": null,
+      "crit_flag": false,
+      "miss_flag": false,
+      "faint_event": null,
+      "narrative_events": [],
+      "weather_events": [],
+      "terrain_events": [],
+      "mega_events": [],
+      "frame_range": [
+        62445,
+        62445
+      ],
+      "confidence": 0.6850862021744251,
+      "uncertain": true
+    },
+    {
+      "index": 26,
+      "game_turn": 1,
+      "actor_pokemon": null,
+      "move": "守住",
+      "target_pokemon": null,
+      "damage": null,
+      "crit_flag": false,
+      "miss_flag": false,
+      "faint_event": null,
+      "narrative_events": [],
+      "weather_events": [],
+      "terrain_events": [],
+      "mega_events": [],
+      "frame_range": [
+        68535,
+        68535
+      ],
+      "confidence": 0.6443604012330373,
+      "uncertain": true
+    },
+    {
+      "index": 27,
+      "game_turn": 1,
+      "actor_pokemon": null,
+      "move": "守住",
+      "target_pokemon": null,
+      "damage": null,
+      "crit_flag": false,
+      "miss_flag": false,
+      "faint_event": null,
+      "narrative_events": [],
+      "weather_events": [],
+      "terrain_events": [],
+      "mega_events": [],
+      "frame_range": [
+        90450,
+        90450
+      ],
+      "confidence": 0.645457596083482,
+      "uncertain": true
+    }
+  ]
+}

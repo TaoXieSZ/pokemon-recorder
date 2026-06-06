@@ -3,7 +3,7 @@
 Usage::
 
     python -m pokemon_recorder.live --list-devices
-    python -m pokemon_recorder.live --device 1 --anchor-profile live-1080p
+    python -m pokemon_recorder.live --device 1 --anchor-profile livestream
     python -m pokemon_recorder.live --source-file path/to/clip.mp4   # offline test
 
 Exit codes:
@@ -54,7 +54,7 @@ def _build_parser() -> argparse.ArgumentParser:
         default=None,
         metavar="NAME",
         help="Sets POKEMON_RECORDER_ANCHORS_PROFILE for this run "
-        "(e.g. live-1080p). Convenience wrapper around the existing env var.",
+        "(e.g. livestream). Convenience wrapper around the existing env var.",
     )
     p.add_argument(
         "--ocr-fps",
@@ -83,8 +83,29 @@ def _build_parser() -> argparse.ArgumentParser:
         "--overlay-pos",
         default=None,
         metavar="X,Y,W,H",
-        help="Floating overlay position+size in pixels (default top-right of "
-        "primary screen, 360x640).",
+        help="Floating overlay or preview window position+size in pixels. "
+        "Defaults to top-right 360x640 for overlay-only mode, centered "
+        "capture preview for --preview.",
+    )
+    p.add_argument(
+        "--preview",
+        action="store_true",
+        help="Show the captured video and Battle Log in one window. Use this "
+        "for local monitoring or OBS/window capture.",
+    )
+    p.add_argument(
+        "--preview-fps",
+        type=float,
+        default=15.0,
+        metavar="FPS",
+        help="Preview refresh rate when --preview is enabled (default 15).",
+    )
+    p.add_argument(
+        "--live-report-dir",
+        type=Path,
+        default=Path("data/reports/live"),
+        metavar="DIR",
+        help="Directory for live battle transcript backups (default data/reports/live).",
     )
     p.add_argument(
         "--debug-cadence",
@@ -98,6 +119,59 @@ def _build_parser() -> argparse.ArgumentParser:
         help="DEBUG-level logging.",
     )
     return p
+
+
+def _anchors_dir_for_profile(profile: str | None) -> Path:
+    pipeline_dir = Path(__file__).resolve().parents[1] / "pipeline"
+    if profile:
+        return pipeline_dir / f"_anchors_archive_{profile}"
+    return pipeline_dir / "_anchors"
+
+
+def _has_anchor_templates(profile: str | None) -> bool:
+    anchors_dir = _anchors_dir_for_profile(profile)
+    return anchors_dir.is_dir() and any(anchors_dir.glob("*.png"))
+
+
+def _available_anchor_profiles() -> list[str]:
+    pipeline_dir = Path(__file__).resolve().parents[1] / "pipeline"
+    profiles: list[str] = []
+    for path in sorted(pipeline_dir.glob("_anchors_archive_*")):
+        if path.is_dir() and any(path.glob("*.png")):
+            profiles.append(path.name.removeprefix("_anchors_archive_"))
+    if _has_anchor_templates(None):
+        profiles.insert(0, "default")
+    return profiles
+
+
+def _configure_anchor_profile(requested: str | None) -> bool:
+    """Validate or auto-select a usable live anchor profile."""
+    if requested:
+        if not _has_anchor_templates(requested):
+            available = ", ".join(_available_anchor_profiles()) or "(none)"
+            log.error(
+                "Anchor profile %r has no templates. Available profiles: %s",
+                requested,
+                available,
+            )
+            return False
+        os.environ["POKEMON_RECORDER_ANCHORS_PROFILE"] = requested
+        log.info("Anchor profile: %s", requested)
+        return True
+
+    if _has_anchor_templates("livestream"):
+        os.environ["POKEMON_RECORDER_ANCHORS_PROFILE"] = "livestream"
+        log.info("Anchor profile: livestream (auto-selected)")
+        return True
+
+    if _has_anchor_templates(None):
+        os.environ.pop("POKEMON_RECORDER_ANCHORS_PROFILE", None)
+        log.info("Anchor profile: default")
+        return True
+
+    available = ", ".join(_available_anchor_profiles()) or "(none)"
+    log.error("No usable anchor templates found. Available profiles: %s", available)
+    return False
 
 
 def _list_devices() -> int:
@@ -143,15 +217,17 @@ def main(argv: list[str] | None = None) -> int:
         format="%(asctime)s %(levelname)s %(name)s: %(message)s",
     )
 
-    if args.anchor_profile:
-        os.environ["POKEMON_RECORDER_ANCHORS_PROFILE"] = args.anchor_profile
-        log.info("Anchor profile: %s", args.anchor_profile)
-
     if args.list_devices:
         return _list_devices()
 
+    if not _configure_anchor_profile(args.anchor_profile):
+        return 2
+
     if args.ocr_fps < 1.0:
         log.error("--ocr-fps must be at least 1.0.")
+        return 1
+    if args.preview and args.preview_fps <= 0:
+        log.error("--preview-fps must be greater than 0.")
         return 1
 
     if args.device is None and args.source_file is None:

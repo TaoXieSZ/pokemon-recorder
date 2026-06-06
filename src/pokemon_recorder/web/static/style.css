@@ -1,4 +1,18 @@
-/* Pokemon Recorder Dashboard — minimal styles */
+/* Pokemon Recorder Dashboard — compact Showdown-inspired styles */
+
+:root {
+  --bg: #f5f5f5;
+  --panel: #ffffff;
+  --chrome: #e8edf5;
+  --border: #c7cbd3;
+  --border-strong: #8b9bb5;
+  --text: #222222;
+  --muted: #666666;
+  --link: #2f5f9f;
+  --link-hover: #173f78;
+  --danger: #b00000;
+  --row-hover: #f0f4fb;
+}
 
 * {
   box-sizing: border-box;
@@ -7,46 +21,50 @@
 }
 
 body {
-  font-family: system-ui, sans-serif;
-  background: #1a1a2e;
-  color: #eaeaea;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  background: var(--bg);
+  color: var(--text);
+  font: 13px/1.35 Verdana, Arial, sans-serif;
 }
 
 header {
-  background: #16213e;
-  padding: 1rem 1.5rem;
-  border-bottom: 2px solid #0f3460;
+  background: var(--chrome);
+  border-bottom: 1px solid var(--border-strong);
+  padding: 9px 12px;
 }
 
 header h1 {
-  font-size: 1.4rem;
-  color: #e94560;
+  color: var(--text);
+  font-size: 16px;
+  font-weight: 700;
 }
 
 .layout {
   display: flex;
   flex: 1;
+  min-height: 0;
   overflow: hidden;
 }
 
 .sidebar {
-  width: 260px;
-  min-width: 200px;
-  background: #16213e;
-  padding: 1rem;
+  width: 280px;
+  min-width: 220px;
   overflow-y: auto;
-  border-right: 1px solid #0f3460;
+  background: var(--panel);
+  border-right: 1px solid var(--border);
+  padding: 10px;
 }
 
-.sidebar h2 {
-  font-size: 1rem;
-  color: #e94560;
-  margin-bottom: 0.75rem;
+.sidebar h2,
+.turns-pane h2 {
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
 }
 
 #battle-list {
@@ -54,42 +72,45 @@ header h1 {
 }
 
 #battle-list li {
-  padding: 0.5rem 0.75rem;
-  border-radius: 4px;
-  cursor: pointer;
-  font-size: 0.85rem;
-  margin-bottom: 0.25rem;
+  margin-bottom: 3px;
+  padding: 5px 7px;
   border: 1px solid transparent;
-  word-break: break-all;
+  border-radius: 3px;
+  cursor: pointer;
+  font-size: 12px;
+  line-height: 1.3;
+  word-break: break-word;
 }
 
 #battle-list li:hover {
-  background: #0f3460;
-  border-color: #e94560;
+  background: var(--row-hover);
+  border-color: var(--border);
 }
 
 #battle-list li.selected {
-  background: #0f3460;
-  border-color: #e94560;
-  color: #ffffff;
+  background: #dce7f7;
+  border-color: var(--border-strong);
+  color: #173f78;
 }
 
 .detail {
   flex: 1;
   display: flex;
   flex-direction: column;
-  padding: 1rem;
-  gap: 1rem;
+  gap: 10px;
+  min-width: 0;
   overflow: hidden;
+  padding: 10px;
 }
 
 .video-pane {
-  background: #000;
-  border-radius: 6px;
-  overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
+  overflow: hidden;
+  background: #000000;
+  border: 1px solid var(--border-strong);
+  border-radius: 3px;
 }
 
 #player {
@@ -101,51 +122,59 @@ header h1 {
 .turns-pane {
   flex: 1;
   overflow-y: auto;
-}
-
-.turns-pane h2 {
-  font-size: 1rem;
-  color: #e94560;
-  margin-bottom: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 10px;
 }
 
 #turns {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.82rem;
+  font-size: 12px;
 }
 
 #turns th,
 #turns td {
-  padding: 0.4rem 0.6rem;
+  padding: 5px 7px;
   text-align: left;
-  border-bottom: 1px solid #0f3460;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
 }
 
 #turns th {
-  background: #0f3460;
-  color: #e94560;
-  font-weight: 600;
   position: sticky;
   top: 0;
+  z-index: 1;
+  background: var(--chrome);
+  color: #333333;
+  font-weight: 700;
 }
 
 #turns tr:hover td {
-  background: #16213e;
+  background: var(--row-hover);
 }
 
 #turns .seek-btn {
-  background: #e94560;
-  color: #fff;
-  border: none;
+  min-width: 48px;
+  padding: 2px 8px;
+  border: 1px solid var(--border-strong);
   border-radius: 3px;
-  padding: 0.2rem 0.5rem;
+  background: #eef2f7;
+  color: var(--link);
   cursor: pointer;
-  font-size: 0.78rem;
+  font: inherit;
 }
 
 #turns .seek-btn:hover {
-  background: #c73652;
+  border-color: var(--link);
+  color: var(--link-hover);
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.error {
+  color: var(--danger);
 }

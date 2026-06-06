@@ -136,10 +136,16 @@ class CaptureThread(QThread):
     # the OCR consumer is: when capture outpaces consumption, older frames
     # are dropped instead of accumulating in Qt's event queue.
     frameReady = pyqtSignal(int, float)
+    previewFrameReady = pyqtSignal(int, float, object)
     captureStarted = pyqtSignal(str)
     captureFailed = pyqtSignal(str)
 
-    def __init__(self, source: CaptureSource, emit_fps: float = 0.0) -> None:
+    def __init__(
+        self,
+        source: CaptureSource,
+        emit_fps: float = 0.0,
+        preview_fps: float = 0.0,
+    ) -> None:
         super().__init__()
         self._source = source
         self._stop = False
@@ -148,6 +154,7 @@ class CaptureThread(QThread):
         # we keep an emit cap so we do not waste cycles signalling 60 fps
         # when OCR only consumes 2 fps.
         self._emit_period = (1.0 / emit_fps) if emit_fps > 0 else 0.0
+        self._preview_period = (1.0 / preview_fps) if preview_fps > 0 else 0.0
         self._latest: tuple[int, float, np.ndarray] | None = None
         self._latest_mutex = QMutex()
 
@@ -192,9 +199,11 @@ class CaptureThread(QThread):
         is_file = self._source.source_file is not None
         frame_period = 1.0 / fps if (is_file and fps > 0) else 0.0
         wall_start = time.monotonic()
+        first_ts: float | None = None
 
         last_ok = time.monotonic()
         last_emit_ts = -1.0  # sentinel — first frame always emits
+        last_preview_ts = -1.0
         while not self._stop:
             frame = self._source.read()
             if frame is None:
@@ -210,6 +219,8 @@ class CaptureThread(QThread):
                 continue
             last_ok = time.monotonic()
             idx, ts, bgr = frame
+            if first_ts is None:
+                first_ts = ts
             if self._emit_period <= 0 or ts >= last_emit_ts + self._emit_period:
                 # Overwrite the latest-frame slot under mutex; consumers
                 # call ``take_latest()`` to fetch.  Dropping the previous
@@ -222,10 +233,15 @@ class CaptureThread(QThread):
                     self._latest_mutex.unlock()
                 self.frameReady.emit(idx, ts)
                 last_emit_ts = ts
+            if self._preview_period > 0 and (
+                last_preview_ts < 0 or ts >= last_preview_ts + self._preview_period
+            ):
+                self.previewFrameReady.emit(idx, ts, bgr.copy())
+                last_preview_ts = ts
             if frame_period > 0:
                 # Pace by ts so we stay in sync with the file's clock even if
                 # individual reads are jittery.
-                target_wall = wall_start + ts
+                target_wall = wall_start + (ts - first_ts)
                 slack = target_wall - time.monotonic()
                 if slack > 0:
                     time.sleep(min(slack, 0.1))

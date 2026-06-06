@@ -37,6 +37,29 @@ def test_single_battle_basic() -> None:
     assert seg.team_preview_frames == [10, 15], f"team_preview: {seg.team_preview_frames}"
 
 
+def test_action_select_preserves_battle_segment() -> None:
+    """Move-selection frames are in-battle continuity but not turn OCR frames."""
+    stream = [
+        (0, "IDLE", 1.0),
+        (10, "TEAM_PREVIEW", 0.9),
+        (20, "ACTION_SELECT", 0.9),
+        (30, "BATTLE_TURN", 0.9),
+        (40, "ACTION_SELECT", 0.9),
+        (50, "BATTLE_TURN", 0.9),
+        (60, "BATTLE_RESULT", 0.9),
+        (65, "BATTLE_RESULT", 0.9),
+        (70, "IDLE", 0.9),
+        (75, "IDLE", 0.9),
+        (80, "IDLE", 0.9),
+    ]
+
+    segments = detect(stream)
+
+    assert len(segments) == 1
+    assert segments[0].start_frame == 20
+    assert 65 <= segments[0].end_frame <= 70
+
+
 def test_debounce_single_other_inside_battle() -> None:
     """A lone OTHER frame inside a battle must NOT split the segment."""
     stream = [
